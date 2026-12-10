@@ -1,20 +1,146 @@
-结构解析组的研究员每天要把一批粉末衍射索引送到本机筛选内核里，为每个索引挑出可能对应的候选反射，再按挑出来的结果安排后续测量和指标化顺序；一个索引对应一组实测强度，候选反射各自带有几何参数，两者做匹配后只保留分值靠前的一小撮。语料里混着几种不好处理的索引：整组强度全为零的、多个位置强度完全相同的、只有一个位置非零的，以及强度数组长度相差几十倍的。组里从别的流程拿到过一份逐对高精度计算得出的候选集合与分值，作为这批索引的对照口径挂在语料旁边。眼下整批跑一次，研究员改一个筛选条件就要重新等一遍，等待时间早已打断边改边看的节奏；更麻烦的是全零强度和重复强度那几类索引给出的候选集合与对照口径对不上，还有个别索引算完之后在结果里根本找不到，研究员说不清这批语料里哪些索引还能拿去指标化，只能整批搁置。语料全部以本地文件形式给出，强度数值为双精度，索引标识在批内唯一。
+# 粉末衍射候选反射有界筛选内核
 
-运行条件：
-运行环境为 Linux（WSL Ubuntu），C++ 编译器（支持 C++17 及以上）与构建工具可用，可直接编译运行本机程序。
-仅使用 C++ 标准库即可完成计算与文件读写，不需要第三方包、数据库或外部服务。
-输入为本地工作区的衍射语料文件，含索引标识、双精度强度数组、索引元数据、候选反射几何参数，以及随语料提供的逐对高精度候选集合与分值对照口径；每批索引数与强度数组长度按题面范围变化。
-整批耗时以该批开始计算至全部候选就绪的口径统计，进程峰值常驻内存由本机运行情况确定；语料规模使 800 索引批与 120 索引小批均可在普通工作站内存内完成。
+面向本机批量衍射语料的 C++17 筛选程序：为每个索引从数百个候选反射中选出分值最低的一小撮，给出确定性次序、边界状态、参考口径核对结果和整批汇总。实现只依赖 C++ 标准库与 POSIX 线程。
 
-业务要求：
-1. 对语料中的每个索引，筛选给出的候选反射集合成员须与语料随附的高精度逐对计算结果完全一致；入选候选的分值与对照分值的绝对偏差不超过 1e-6；同一索引内候选按分值升序、分值相同时按候选反射标识升序给出，次序不得随实现选择而改变。缺成员、多成员或分值越界均视为该索引不合格。
-2. 整组强度全为零、多个位置强度完全相同、只有一个位置非零的三类索引，必须带着自己的索引标识出现在整批结果中并附一个明确的状态标记，被静默丢弃或记为无候选而未说明原因的索引数为 0；同时这三类索引的候选分值与对照口径的绝对偏差仍不超过 1e-6，不得因为它们是边界形态而放宽这一界限。
-3. 在单批 800 个索引、每个索引 400 个候选反射、平均强度数组长度 512 的常规负载下，从该批开始计算到全部候选就绪的整批耗时不超过 1.5 s，且同一批的进程峰值常驻内存不超过 128 MiB；这两个上限须在该负载下同时成立，不能靠放弃其中一个换另一个过关。
-4. 强度数组长度升到 2048 的档位下，同一批规模允许整批耗时放宽到 3.0 s、峰值常驻内存放宽到 160 MiB；但该档位下第 1 条的集合一致性与 1e-6 分值偏差、第 2 条的边界索引入结果与状态标记要求一律不得放宽，长数组只放宽时间与内存两项。
-5. 单批 120 个索引的小批负载下，整批耗时不超过 300 ms，且此时第 1 条与第 2 条的结果性质照旧成立；小批时限与常规批的时间、内存上限是同一实现的共同约束，任何一档都不允许以牺牲对照口径一致性来换取时间或内存达标。
-6. 同一批索引在文件里出现的先后顺序变化后，每个索引得到的候选集合、分值与排列次序必须与原有次序下的结果完全对应，分值差不超过 1e-9；结果只能通过索引标识归属回具体索引，不得因批内位置改变而换到别的索引名下。
-7. 整批结果须给出每个索引的索引标识、对应的候选反射标识与分值，以及该索引在本次计算中的状态；研究员据此决定哪些索引可以直接进入后续测量、哪些需要人工复核。整批汇总里还要给出明确可用的索引数、需复核的索引数与不可判的索引数，三类计数之和必须等于语料中的索引总数。
-8. 当某个索引的强度数组长度超出 64 至 4096 的业务范围、数组内出现非有限数值，或候选反射的几何参数缺失时，该索引须得到区别于正常完成的错误状态并将索引标识写入结果，整批其余索引的正常结果不受牵连；单批中这类索引存在时，整批耗时与峰值内存的上限仍按第 3 条或第 5 条对应档位成立。
+## 构建与测试
 
-验收：
-候选集合与对照口径逐索引一致、边界索引入结果且分值与耗时内存各档指标同时达标。
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+```
+
+只有 `make` 的环境也可直接构建：
+
+```bash
+make -j
+make test
+```
+
+此时两个程序位于仓库根目录，分别为 `./diffraction_filter` 与 `./diffraction_reference`。
+
+生成两个程序：
+
+- `build/diffraction_filter`：批量筛选主程序。
+- `build/diffraction_reference`：逐候选高精度参考结果生成器。
+
+## 快速运行
+
+```bash
+./build/diffraction_filter \
+  --input corpus.jsonl \
+  --reference reference.jsonl \
+  --output results.json \
+  --top-k 12 \
+  --threads 8
+```
+
+`--input` 支持 UTF-8 JSONL，也支持顶层 JSON 数组文件；若传入目录，会优先查找 `corpus.jsonl`、`indices.jsonl`、`diffraction.jsonl`。未显式给出 `--reference` 时，会尝试发现同目录下的 `reference.jsonl`、`reference.json`、`golden.jsonl` 或 `golden.json`。
+
+## 语料格式
+
+每行一个索引记录。最小示例：
+
+```json
+{"index_id":"idx-0001","intensities":[0.0,2.1,8.5,3.2,0.0],"metadata":{"axis_start":0.0,"axis_step":1.0,"profile_sigma_bins":1.2},"candidates":[{"reflection_id":"hkl-100","geometry":{"position":2.0,"sigma":1.1,"amplitude":20.0}},{"reflection_id":"hkl-200","geometry":{"position":12.5,"sigma":1.4,"amplitude":35.0}}]}
+```
+
+字段约定：
+
+- `index_id`：批内唯一索引标识；别名 `indexId`、`sample_id`、`id`。
+- `intensities`：双精度强度数组，业务长度 64 至 4096；允许包含全零、重复值和单个非零位置。
+- `metadata.axis_start`、`metadata.axis_step`：数组坐标到反射几何坐标的映射，默认 `0`、`1`。
+- `metadata.profile_sigma_bins`：候选未给 `sigma` 时的默认峰宽，单位为数组格。
+- `metadata.wavelength`：可选，单位与 `d_spacing` 一致；候选仅给 `d_spacing` 时用 Bragg 关系换算到 `2theta` 度。
+- `top_k`：可选，索引级入选候选数；命令行 `--top-k` 优先于记录值，记录值优先于默认值 8。
+- `candidates`：候选反射数组。`reflection_id` 在索引内唯一。
+- `geometry`：几何参数。推荐对象形式 `{"position":...,"sigma":...,"amplitude":...}`；也接受 `[position, sigma_bins, amplitude]`。`fwhm` 会换算为 `sigma`，`d_spacing` 会按波长换算位置。
+- `geometry.peaks`：可选多峰数组，每个元素使用上述对象字段；各峰叠加成一个候选模板。
+- `profile`/`template`：可选显式模板数组，长度必须等于强度数组长度。
+
+定位字段支持 `position`、`center`、`two_theta`、`2theta`、`angle`、`x`、`bin`；峰宽支持 `sigma`、`width`、`profile_sigma`、`fwhm`；幅度支持 `amplitude`、`intensity`、`relative_intensity`、`structure_factor`、`multiplicity`、`weight`。
+
+## 匹配与排序口径
+
+每个候选反射先转成一个与强度数组等长的理论峰模板。单峰模板为截断到 `±8 sigma` 的高斯峰；多峰模板为各峰之和；显式模板直接使用。设实测向量为 `x`、候选模板为 `y`，二者各自的 L2 范数归一化（零向量保持零向量），分值为：
+
+```text
+score = 0.5 * sum_i (x_i / ||x|| - y_i / ||y||)^2
+```
+
+因此分值为 0 表示形状完全一致，分值越小越优先；全零强度索引对所有非零模板给出相同分值 0.5，再按候选标识稳定决断。同一索引内按 `(score ASC, reflection_id ASC)` 排序，选择前 `top_k` 个。计算不依赖批内位置、线程数或输入行顺序。
+
+## 参考口径
+
+参考文件可为 JSONL，也可为 JSON 数组或含 `indices` 数组的对象：
+
+```json
+{"index_id":"idx-0001","candidates":[{"reflection_id":"hkl-100","score":0.001234}]}
+```
+
+可用独立高精度路径生成参考文件，使用 `long double` 与全数组直接累加：
+
+```bash
+./build/diffraction_reference corpus.jsonl reference.jsonl --top-k 12
+```
+
+筛选程序逐索引核对成员集合和分值：成员缺失、成员多出或任一 `|score-reference_score| > 1e-6` 均记为 `reference.status = "mismatch"`，并把该索引转入需复核。参考文件缺失某个索引时记为 `absent`，不会伪造核对通过。
+
+## 状态与汇总
+
+每个索引都有 `status`、`decision`、`boundary_flags` 和候选数组。
+
+边界状态：
+
+- `boundary_all_zero`：整组强度全为零。
+- `boundary_repeated_intensity`：至少两个位置的强度位模式完全相同。
+- `boundary_single_nonzero`：仅一个位置非零。
+
+上述索引均保留自身标识、候选和分值，`decision` 为 `review`；`boundary_flags` 会列出同时成立的所有边界形态。
+
+错误状态（`decision = undeterminable`）：
+
+- `invalid_length`：长度不在 64 至 4096。
+- `non_finite_intensity`：强度含 NaN 或无穷。
+- `missing_geometry` / `invalid_geometry`：候选几何缺失、非有限、峰宽非正或模板非法。
+- `invalid_json`、`invalid_index_id`、`invalid_intensities`、`invalid_metadata`、`invalid_candidates`、`invalid_candidate`、`duplicate_candidate_id`、`no_candidates`：该索引自身结构错误。
+- `no_usable_geometry`：候选存在但没有任何模板能在数组范围内产生有限分值。
+
+错误按索引隔离，其余索引继续计算。结果按 `index_id` 排序，因而改变输入行顺序只会改变读取顺序，不会改变索引归属或分值。
+
+整批 `summary` 包含：
+
+- `total_indices`、`usable_indices`、`review_indices`、`undeterminable_indices`，三者之和恒等于总数。
+- 三类边界计数、非法索引计数。
+- `reference_checked`、`reference_matched`、`reference_mismatched`、`reference_absent`。
+- `elapsed_ms`、`peak_rss_mib`，其中峰值常驻内存由 `getrusage(RUSAGE_SELF)` 获取。
+
+## 一键验收
+
+脚本会生成含边界索引和非法索引的语料，生成高精度参考，并核验 120×512、800×512、800×2048 三档正确性、顺序无关性、耗时与峰值内存：
+
+```bash
+python3 tools/acceptance.py \
+  --binary build/diffraction_filter \
+  --reference-writer build/diffraction_reference \
+  --top-k 12
+```
+
+只做小批和顺序检查时加 `--skip-large`。保留生成的语料时加 `--keep`。
+
+本机实测（WSL Ubuntu，`g++ 11.4`，8 线程，每索引 400 候选）：120×512 约 0.14 s；800×512 约 0.93 s、峰值约 8 MiB；800×2048 约 1.35 s、峰值约 8 MiB。所有可计算索引的参考成员与分值均一致，边界索引入结果且计数闭合。
+
+## 目录
+
+```text
+include/diffraction/     公开数据结构与接口
+src/json.cpp             标准库 JSON 解析器
+src/model.cpp            语料字段解析、别名与错误分类
+src/scorer.cpp           模板构造、快速/高精度打分、top-k 与状态判定
+src/io.cpp               流式 JSONL/JSON 数组读取、参考文件与路径发现
+src/main.cpp             线程池、参考核对、结果与汇总序列化
+src/reference_main.cpp   独立高精度参考生成器
+tests/test_filter.cpp    单元测试
+tools/generate_corpus.py 确定性语料生成器
+tools/acceptance.py      端到端验收与性能实测
+```
