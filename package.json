@@ -1,0 +1,24 @@
+{
+  "name": "manuscript-browser",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "generate": "tsx server/generateFixtures.ts",
+    "serve": "tsx server/server.ts",
+    "test": "vitest run",
+    "bench": "tsx scripts/bench-runner.ts",
+    "size": "node scripts/check-size.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "happy-dom": "^15.11.7",
+    "playwright": "^1.49.1",
+    "tsx": "^4.19.2",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^3.0.4"
+  }
+}
