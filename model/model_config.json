@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "model_id": "bindingqc-fixed-20261211",
+  "architecture": "orthogonal-channel-projection -> masked-mean-pool -> multi-task-sigmoid-heads",
+  "multi_task": true,
+  "forward_only": true,
+  "weights_path": "weights.npz",
+  "weights_sha256": "c7329111a267d21fe76ff8a5c65962e4a79c1aa94051787bdc24fdb6bbc170df",
+  "weights_digest": "663277e470fbe1f835eb8b5f14852d08b30bd38507a3f050b40c67eeb72a00fd",
+  "seed": 20261211,
+  "feature_dim": 6,
+  "hidden_dim": 16,
+  "num_classes": 10,
+  "class_names": [
+    "fold_corner",
+    "page_tear",
+    "loose_binding",
+    "cover_warp",
+    "wrinkle",
+    "stain_margin",
+    "trim_misalign",
+    "sew_gap",
+    "glue_bleed",
+    "spine_crack"
+  ],
+  "class_names_zh": [
+    "折角",
+    "撕裂",
+    "装帧松动",
+    "封皮翘曲",
+    "褶皱",
+    "书口污渍",
+    "裁切错位",
+    "针脚脱线",
+    "胶渍洇渗",
+    "书脊开裂"
+  ],
+  "min_valid_steps": 2,
+  "defect_threshold": 0.5,
+  "abstain_threshold": 0.35,
+  "logit_margin": 0.8,
+  "data_scale": 10.0,
+  "mask_semantics": {
+    "normalisation": "per-leaf, valid positions only",
+    "channel_pooling": "masked mean of orthogonal defect channels",
+    "padding": "excluded before projection and pooling",
+    "missing": "excluded from every statistic"
+  }
+}

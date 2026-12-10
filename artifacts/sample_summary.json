@@ -1,0 +1,111 @@
+{
+  "raw_rows": 37,
+  "unique_leaves": 30,
+  "batch_size": 32,
+  "batching": {
+    "batch_sizes": [
+      27,
+      3
+    ],
+    "num_batches": 2,
+    "max_padded_length": 20000,
+    "padding_positions": 64802,
+    "missing_positions": 253,
+    "token_cap": 65536
+  },
+  "comparison": {
+    "reference_available": true,
+    "reference_records": 30,
+    "report_records": 30,
+    "decision_mismatch_count": 0,
+    "triggered_class_mismatch_count": 0,
+    "mismatch_count": 0,
+    "mismatch_ratio": 0.0,
+    "max_class_probability_abs_diff": 0.0,
+    "confidence_limit": 0.0001,
+    "confidence_limit_pass": true,
+    "decision_limit_pass": true,
+    "identity_correct": true,
+    "missing_from_report": [],
+    "extra_in_report": [],
+    "decision_mismatches": [],
+    "triggered_class_mismatches": [],
+    "identity_mismatches": []
+  },
+  "mask_audit": {
+    "valid_positions_total": 50268,
+    "valid_positions_used": 50268,
+    "effective_position_coverage": 1.0,
+    "non_effective_positions_counted": 0,
+    "leaves_dropped": 0,
+    "truncated_positions": 0,
+    "substituted_positions": 0,
+    "padding_positions_excluded": 64802,
+    "missing_positions_excluded": 253
+  },
+  "counts": {
+    "raw_input_rows": 37,
+    "unique_leaves": 30,
+    "duplicate_rows_merged": 7,
+    "duplicate_count_increment": 0,
+    "batch_assignment_conflict_count": 1,
+    "batch_assignment_mismatch_count": 1,
+    "defect_leaf_count": 17,
+    "no_defect_leaf_count": 4,
+    "abstain_leaf_count": 9,
+    "class_triggered_leaf_counts": {
+      "fold_corner": 8,
+      "page_tear": 5,
+      "loose_binding": 5,
+      "cover_warp": 4,
+      "wrinkle": 1,
+      "stain_margin": 1,
+      "trim_misalign": 1,
+      "sew_gap": 4,
+      "glue_bleed": 1,
+      "spine_crack": 1
+    },
+    "class_triggered_leaf_counts_by_index": [
+      8,
+      5,
+      5,
+      4,
+      1,
+      1,
+      1,
+      4,
+      1,
+      1
+    ],
+    "class_count_total": 31,
+    "triggered_class_instances": 31,
+    "class_count_consistent": true,
+    "no_defect_or_abstain_counted_as_defect": 0,
+    "partition_total_matches_unique": true
+  },
+  "no_defect_list_count": 4,
+  "abstain_list_count": 9,
+  "gradient": {
+    "gradient_norm": 0.04098328062115268,
+    "gradient_norm_by_array": {
+      "w1": 2.771926490286747e-05,
+      "b1": 0.0005772700283021775,
+      "w2": 0.02654577626088421,
+      "b2": 0.031218857188180387
+    },
+    "decidable_leaves": 25,
+    "batch_size": 32,
+    "weight_scale": 1.0,
+    "objective": "weighted_mean_binary_cross_entropy",
+    "sample_weight_normalisation": "sum_to_one"
+  },
+  "resource": {
+    "elapsed_seconds": 0.1890001610008767,
+    "peak_rss_mib": 61.296875,
+    "average_length": 1684.0333333333333,
+    "allowed_combo_a_70s_300mib": true,
+    "allowed_combo_b_45s_460mib": true,
+    "any_allowed_combination_pass": true
+  },
+  "pass": true
+}
