@@ -1,0 +1,499 @@
+{
+  "schema": "gsb-verification-report/v1",
+  "generatedAt": "2026-12-10T16:26:14.247Z",
+  "startedAt": "2026-12-10T16:23:49.817Z",
+  "durationMs": 144430,
+  "environment": {
+    "node": "v22.20.0",
+    "platform": "linux",
+    "cwd": "/home/zsl/feedback/uidfc5909d3-default-1"
+  },
+  "overallPassed": true,
+  "stages": [
+    {
+      "id": "gen-corpus",
+      "label": "生成确定性语料（≥400 条）",
+      "script": "gen:corpus",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 261
+    },
+    {
+      "id": "sync-data",
+      "label": "同步公开数据副本到 public/data",
+      "script": "sync:data",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 233
+    },
+    {
+      "id": "typecheck",
+      "label": "TypeScript 类型检查",
+      "script": "typecheck",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 3282
+    },
+    {
+      "id": "unit-test",
+      "label": "Vitest 单元测试",
+      "script": "test:unit",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 3181
+    },
+    {
+      "id": "audit-corpus",
+      "label": "语料安全/保真/图标指标审计",
+      "script": "audit:corpus",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 812
+    },
+    {
+      "id": "build-public",
+      "label": "构建公开产物 dist（Vite，无 sourcemap）",
+      "script": "build",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 4325
+    },
+    {
+      "id": "audit-release-selftest",
+      "label": "发布核对器泄漏夹具自检",
+      "script": "audit:self-test",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 266
+    },
+    {
+      "id": "audit-release",
+      "label": "公开产物发布范围核对",
+      "script": "audit:release",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 312
+    },
+    {
+      "id": "e2e-browser",
+      "label": "真实 Chromium 端到端验收（5 个规格）",
+      "script": "e2e",
+      "ok": true,
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 131752
+    }
+  ],
+  "thresholds": {
+    "minComments": 400,
+    "minRetention": 0.95,
+    "minCharAccuracy": 0.99,
+    "latencyStrictMs": 50,
+    "latencyRelaxedMs": 60,
+    "latencyTierByRetention": {
+      ">=0.97": 50,
+      "0.95-0.96": 60
+    },
+    "maxDistBytes": 41943040
+  },
+  "evidence": {
+    "corpus": {
+      "commentCount": 584,
+      "byCategory": {
+        "legal": 120,
+        "mixed": 120,
+        "adversarial": 344
+      },
+      "legalStructureDenominator": 1114,
+      "retention": {
+        "rate": 1,
+        "numerator": 1114,
+        "denominator": 1114
+      },
+      "textFidelity": {
+        "charAccuracy": 1,
+        "exactItems": 584,
+        "totalItems": 584
+      },
+      "icons": {
+        "total": 390,
+        "show": 258,
+        "placeholder": 132,
+        "matchRate": 1
+      }
+    },
+    "release": {
+      "passed": true,
+      "exposedCount": 0,
+      "publishedComments": {
+        "total": 584,
+        "batchWindowSize": 200,
+        "byCategory": {
+          "legal": 120,
+          "mixed": 120,
+          "adversarial": 344
+        },
+        "iconEntries": {
+          "show": 258,
+          "placeholder": 132
+        }
+      },
+      "resourceScope": {
+        "totalBytes": 751898,
+        "distMiB": 0.717,
+        "fileCount": 6,
+        "entryReferences": [
+          {
+            "ref": "./favicon.svg",
+            "resolved": "favicon.svg",
+            "exists": true,
+            "size": 207,
+            "ok": true
+          },
+          {
+            "ref": "./assets/main-zoJympbL.js",
+            "resolved": "assets/main-zoJympbL.js",
+            "exists": true,
+            "size": 25305,
+            "ok": true
+          },
+          {
+            "ref": "./assets/main-Cwk8EuIW.css",
+            "resolved": "assets/main-Cwk8EuIW.css",
+            "exists": true,
+            "size": 7946,
+            "ok": true
+          }
+        ],
+        "externalHostsInArtifacts": [
+          {
+            "host": "icon.survey-field.example",
+            "occurrences": 378,
+            "classification": "icon-whitelist-host"
+          },
+          {
+            "host": "assets.collab-map.example",
+            "occurrences": 246,
+            "classification": "icon-whitelist-host"
+          },
+          {
+            "host": "icons.geoinfo.example",
+            "occurrences": 210,
+            "classification": "icon-whitelist-host"
+          },
+          {
+            "host": "maps.field-survey.example",
+            "occurrences": 152,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "monitor.collab-survey.example",
+            "occurrences": 150,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "records.survey-example.org",
+            "occurrences": 132,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "survey-docs.example.net",
+            "occurrences": 124,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "evil.example",
+            "occurrences": 71,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "icon.survey-field.example.evil.com",
+            "occurrences": 32,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "icons.unknown-annotator.net",
+            "occurrences": 28,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "safe-survey.example",
+            "occurrences": 24,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "icon.survey-field.example.com",
+            "occurrences": 12,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "icon.survey-field.examples",
+            "occurrences": 10,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "a.icon.survey-field.example",
+            "occurrences": 10,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "icon-survey-field.example",
+            "occurrences": 8,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "iconsurveyfield.example",
+            "occurrences": 8,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "survey-field.example",
+            "occurrences": 8,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "icon.survey-field.example.",
+            "occurrences": 8,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "tracker.external-cdn.test",
+            "occurrences": 8,
+            "classification": "annotation-or-other-data"
+          },
+          {
+            "host": "www.w3.org",
+            "occurrences": 2,
+            "classification": "xml-namespace-constant-not-fetched"
+          }
+        ]
+      },
+      "excludedCategories": [
+        {
+          "id": "debug-data-path",
+          "label": "内部调试材料路径",
+          "signatures": [
+            "/internal-debug/annotations-debug.json",
+            "/internal-debug/debug-panel.js",
+            "/internal-debug/"
+          ],
+          "scanHits": 0,
+          "excluded": true
+        },
+        {
+          "id": "internal-host",
+          "label": "内部主机地址",
+          "signatures": [
+            "map-debug.internal.survey.local",
+            "debug-gateway.internal.survey.local",
+            "10.20.30.40"
+          ],
+          "scanHits": 0,
+          "excluded": true
+        },
+        {
+          "id": "internal-api",
+          "label": "仅用于内部联调的接口入口",
+          "signatures": [
+            "/api/internal/debug/events",
+            "/api/internal/debug/annotations",
+            "ws://debug-gateway.internal.survey.local:9100"
+          ],
+          "scanHits": 0,
+          "excluded": true
+        },
+        {
+          "id": "debug-entry-map",
+          "label": "内部调试页面与源码映射入口",
+          "signatures": [
+            "debug.html",
+            "sourceMappingURL=",
+            "__GSB_INTERNAL_DEBUG__"
+          ],
+          "scanHits": 0,
+          "excluded": true
+        }
+      ]
+    },
+    "browserSecurity": {
+      "commentCount": 584,
+      "totalScriptExecutionEvents": 0,
+      "contentScriptElements": 0,
+      "contentAttributedEval": 0,
+      "contentAttributedFunction": 0,
+      "harnessProbeEval": 1172,
+      "illegalHosts": [],
+      "whitelistHostsRequested": [
+        "assets.collab-map.example",
+        "icons.geoinfo.example",
+        "icon.survey-field.example"
+      ],
+      "retentionRate": 1,
+      "textCharAccuracy": 1,
+      "exactItems": 584,
+      "iconMismatches": 0,
+      "liveP95First200Ms": 0.9
+    },
+    "browserPerformance": {
+      "windowSize": 200,
+      "tier": "retention>=0.97 -> P95<=50ms",
+      "detachedBatchP95Ms": 0.2,
+      "uiMetricP95Ms": 0.3,
+      "livePopupP95Ms": 0.4,
+      "livePopupMaxMs": 1.8,
+      "securityEvents": 0
+    },
+    "browserRelease": {
+      "generatedAt": "2026-12-10T16:26:07.093Z",
+      "servedDataCount": 584,
+      "cssHref": "./assets/main-Cwk8EuIW.css",
+      "originResponseFailures": [],
+      "whitelistIconRendered": true,
+      "placeholderHostNotRequested": "icon.survey-field.example.evil.com",
+      "distInternalLeaks": []
+    },
+    "playwright": {
+      "expected": 5,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "durationMs": 134821.011
+    }
+  },
+  "checks": [
+    {
+      "id": "corpus-size",
+      "label": "语料不少于 400 条",
+      "pass": true,
+      "detail": "commentCount=584"
+    },
+    {
+      "id": "corpus-audit-passed",
+      "label": "语料审计脚本结论 passed=true",
+      "pass": true,
+      "detail": "passed=true"
+    },
+    {
+      "id": "retention-95",
+      "label": "合法结构保留率 ≥ 95%",
+      "pass": true,
+      "detail": "retention=100.00%"
+    },
+    {
+      "id": "text-fidelity-99",
+      "label": "可见文字字面一致率 ≥ 99%",
+      "pass": true,
+      "detail": "charAccuracy=100.000%"
+    },
+    {
+      "id": "browser-script-exec-zero",
+      "label": "真实浏览器中批注触发脚本执行事件总数为 0",
+      "pass": true,
+      "detail": "totalEvents=0"
+    },
+    {
+      "id": "browser-illegal-host-zero",
+      "label": "真实浏览器中向非白名单主机请求数为 0",
+      "pass": true,
+      "detail": "illegalHosts=[]"
+    },
+    {
+      "id": "browser-icon-decision-match",
+      "label": "全部图标条目落在显示/占位且与白名单决策一致",
+      "pass": true,
+      "detail": "iconTotal=390 mismatches=0"
+    },
+    {
+      "id": "latency-tier",
+      "label": "保留率分档确定（≥97%→50ms；95–96%→60ms）",
+      "pass": true,
+      "detail": "retention=100.00% -> limit=50ms"
+    },
+    {
+      "id": "latency-p95-batch",
+      "label": "200 条窗口内核批量 P95 达标",
+      "pass": true,
+      "detail": "detachedBatchP95=0.2ms"
+    },
+    {
+      "id": "latency-p95-ui",
+      "label": "页面批量指标 UI 的 P95 达标",
+      "pass": true,
+      "detail": "uiP95=0.3ms"
+    },
+    {
+      "id": "latency-p95-live-popup",
+      "label": "200 条逐条提交到弹窗可读的实测 P95 达标",
+      "pass": true,
+      "detail": "livePopupP95=0.4ms"
+    },
+    {
+      "id": "perf-security-events-zero",
+      "label": "性能窗口内脚本/弹窗/错误事件为 0",
+      "pass": true,
+      "detail": "securityEvents=0"
+    },
+    {
+      "id": "release-passed",
+      "label": "发布范围核对器对真实 dist 结论 passed=true",
+      "pass": true,
+      "detail": "passed=true exposedCount=0"
+    },
+    {
+      "id": "release-exposed-zero",
+      "label": "公开产物内部调试路径/内部主机/联调接口暴露计数为 0",
+      "pass": true,
+      "detail": "exposedCount=0"
+    },
+    {
+      "id": "release-size-limit",
+      "label": "公开产物规模 ≤ 40 MiB",
+      "pass": true,
+      "detail": "0.72 MiB"
+    },
+    {
+      "id": "release-entry-resources",
+      "label": "公开产物入口脚本/样式/图标资源完整可用",
+      "pass": true,
+      "detail": "./favicon.svg:ok, ./assets/main-zoJympbL.js:ok, ./assets/main-Cwk8EuIW.css:ok"
+    },
+    {
+      "id": "browser-release-leaks-zero",
+      "label": "浏览器侧对 dist 文本的内部签名扫描为 0 命中",
+      "pass": true,
+      "detail": "leaks=0"
+    },
+    {
+      "id": "browser-origin-responses-ok",
+      "label": "公开站点自身资源响应无 4xx/5xx",
+      "pass": true,
+      "detail": "failures=[]"
+    },
+    {
+      "id": "browser-whitelist-icon-rendered",
+      "label": "白名单图标在真实浏览器完成加载渲染",
+      "pass": true,
+      "detail": "whitelistIconRendered=true"
+    },
+    {
+      "id": "browser-placeholder-no-request",
+      "label": "白名单外（含近似主机/端口/用户信息）图标占位且不发请求",
+      "pass": true,
+      "detail": "placeholderHostNotRequested=icon.survey-field.example.evil.com"
+    },
+    {
+      "id": "playwright-all-passed",
+      "label": "Playwright 全部 5 个真实浏览器规格通过（unexpected=0）",
+      "pass": true,
+      "detail": "expected=5 unexpected=0"
+    }
+  ]
+}

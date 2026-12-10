@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-10T16:23:57.556Z",
+  "tool": "scripts/audit-corpus.ts (shared sanitizer core)",
+  "thresholds": {
+    "minComments": 400,
+    "minRetention": 0.95,
+    "minCharAccuracy": 0.99,
+    "minIconDecisionMatch": 1
+  },
+  "passed": true,
+  "corpus": {
+    "commentCount": 584,
+    "byCategory": {
+      "legal": 120,
+      "mixed": 120,
+      "adversarial": 344
+    },
+    "legalStructureDenominator": 1114
+  },
+  "retention": {
+    "rate": 1,
+    "numerator": 1114,
+    "denominator": 1114,
+    "byKind": {
+      "bold": {
+        "labeled": 287,
+        "retained": 287
+      },
+      "link": {
+        "labeled": 291,
+        "retained": 291
+      },
+      "icon": {
+        "labeled": 258,
+        "retained": 258
+      },
+      "ordered-list": {
+        "labeled": 157,
+        "retained": 157
+      },
+      "unordered-list": {
+        "labeled": 121,
+        "retained": 121
+      }
+    },
+    "unmatchedSample": []
+  },
+  "textFidelity": {
+    "charAccuracy": 1,
+    "matchedChars": 21809,
+    "totalExpectedChars": 21809,
+    "exactItems": 584,
+    "totalItems": 584,
+    "exactItemRate": 1,
+    "mismatchSample": []
+  },
+  "icons": {
+    "total": 390,
+    "show": 258,
+    "placeholder": 132,
+    "matchRate": 1,
+    "mismatches": [],
+    "ledgerCountMismatches": []
+  }
+}

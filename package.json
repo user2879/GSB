@@ -1,0 +1,30 @@
+{
+  "name": "gsb-map-annotation-popup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "协作地图注释弹窗：受信富文本渲染组件 + 图标主机精确白名单 + 公开产物发布范围核对",
+  "type": "module",
+  "scripts": {
+    "gen:corpus": "node scripts/generate-corpus.mjs",
+    "sync:data": "node scripts/sync-public-data.mjs",
+    "dev": "vite",
+    "build": "npm run sync:data && tsc --noEmit -p tsconfig.json && vite build --config vite.config.public.ts",
+    "build:debug-entry": "vite build --config vite.config.debug.ts",
+    "preview": "vite preview --config vite.config.public.ts --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:unit": "vitest run",
+    "audit:corpus": "vite-node scripts/audit-corpus.ts",
+    "audit:release": "node scripts/audit-release.mjs",
+    "audit:self-test": "node scripts/audit-release.mjs --self-test",
+    "e2e": "playwright test",
+    "verify": "node scripts/verify-all.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.20.8",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

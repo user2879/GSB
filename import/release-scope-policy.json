@@ -1,0 +1,29 @@
+{
+  "schema": "gsb-release-scope-policy/v1",
+  "updatedAt": "2026-12-10",
+  "maxDistBytes": 41943040,
+  "textExtensions": [".html", ".js", ".css", ".json", ".svg", ".txt", ".map", ".webmanifest"],
+  "forbiddenPathSegments": ["internal-debug", "dist-debug", "node_modules"],
+  "categories": [
+    {
+      "id": "debug-data-path",
+      "label": "内部调试材料路径",
+      "patterns": ["/internal-debug/annotations-debug.json", "/internal-debug/debug-panel.js", "/internal-debug/"]
+    },
+    {
+      "id": "internal-host",
+      "label": "内部主机地址",
+      "patterns": ["map-debug.internal.survey.local", "debug-gateway.internal.survey.local", "10.20.30.40"]
+    },
+    {
+      "id": "internal-api",
+      "label": "仅用于内部联调的接口入口",
+      "patterns": ["/api/internal/debug/events", "/api/internal/debug/annotations", "ws://debug-gateway.internal.survey.local:9100"]
+    },
+    {
+      "id": "debug-entry-map",
+      "label": "内部调试页面与源码映射入口",
+      "patterns": ["debug.html", "sourceMappingURL=", "__GSB_INTERNAL_DEBUG__"]
+    }
+  ]
+}

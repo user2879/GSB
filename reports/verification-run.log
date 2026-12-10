@@ -1,0 +1,188 @@
+
+> gsb-map-annotation-popup@1.0.0 verify
+> node scripts/verify-all.mjs
+
+
+========================================================================
+▶ gen-corpus — 生成确定性语料（≥400 条）
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 gen:corpus
+> node scripts/generate-corpus.mjs
+
+{
+  "comments": 584,
+  "legalStructures": 1114,
+  "icons": 390,
+  "iconShow": 258,
+  "iconPlaceholder": 132,
+  "bytes": 516079
+}
+✔ 阶段 gen-corpus 完成（0.3s）
+
+========================================================================
+▶ sync-data — 同步公开数据副本到 public/data
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 sync:data
+> node scripts/sync-public-data.mjs
+
+synced import/comments.corpus.json -> public/data/comments.corpus.json
+synced import/icon-whitelist.json -> public/data/icon-whitelist.json
+✔ 阶段 sync-data 完成（0.2s）
+
+========================================================================
+▶ typecheck — TypeScript 类型检查
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+✔ 阶段 typecheck 完成（3.3s）
+
+========================================================================
+▶ unit-test — Vitest 单元测试
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v3.2.7 /home/zsl/feedback/uidfc5909d3-default-1
+
+ ✓ tests/host-policy.test.ts (23 tests) 25ms
+ ✓ tests/sanitizer.test.ts (22 tests) 77ms
+ ✓ tests/corpus-metrics.test.ts (5 tests) 210ms
+
+ Test Files  3 passed (3)
+      Tests  50 passed (50)
+   Start at  00:23:54
+   Duration  2.19s (transform 337ms, setup 0ms, collect 891ms, tests 313ms, environment 2.28s, prepare 442ms)
+
+✔ 阶段 unit-test 完成（3.2s）
+
+========================================================================
+▶ audit-corpus — 语料安全/保真/图标指标审计
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 audit:corpus
+> vite-node scripts/audit-corpus.ts
+
+{
+  "passed": true,
+  "comments": 584,
+  "retention": "100.00% (1114/1114)",
+  "charAccuracy": "100.000%",
+  "exactItems": "584/584",
+  "icons": "258 show / 132 placeholder, mismatches=0, ledgerIssues=0"
+}
+✔ 阶段 audit-corpus 完成（0.8s）
+
+========================================================================
+▶ build-public — 构建公开产物 dist（Vite，无 sourcemap）
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 build
+> npm run sync:data && tsc --noEmit -p tsconfig.json && vite build --config vite.config.public.ts
+
+
+> gsb-map-annotation-popup@1.0.0 sync:data
+> node scripts/sync-public-data.mjs
+
+synced import/comments.corpus.json -> public/data/comments.corpus.json
+synced import/icon-whitelist.json -> public/data/icon-whitelist.json
+vite v6.4.6 building for production...
+transforming...
+✓ 12 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 5.65 kB │ gzip: 2.01 kB
+dist/assets/main-Cwk8EuIW.css   7.95 kB │ gzip: 2.52 kB
+dist/assets/main-zoJympbL.js   25.31 kB │ gzip: 9.09 kB
+✓ built in 420ms
+✔ 阶段 build-public 完成（4.3s）
+
+========================================================================
+▶ audit-release-selftest — 发布核对器泄漏夹具自检
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 audit:self-test
+> node scripts/audit-release.mjs --self-test
+
+SELF-TEST OK: 核对器在泄漏夹具上识别出 10 条暴露（debug-data-path, debug-data-path, internal-host, internal-host, internal-host, internal-api, debug-entry-map, debug-entry-map, debug-data-path, debug-data-path）
+✔ 阶段 audit-release-selftest 完成（0.3s）
+
+========================================================================
+▶ audit-release — 公开产物发布范围核对
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 audit:release
+> node scripts/audit-release.mjs
+
+{
+  "passed": true,
+  "exposedCount": 0,
+  "distBytes": 751898,
+  "distMiB": 0.72,
+  "entryResourcesComplete": true,
+  "publishedComments": 584,
+  "report": "reports/release-scope-report.md"
+}
+✔ 阶段 audit-release 完成（0.3s）
+
+========================================================================
+▶ e2e-browser — 真实 Chromium 端到端验收（5 个规格）
+========================================================================
+
+> gsb-map-annotation-popup@1.0.0 e2e
+> playwright test
+
+[WebServer] 
+[WebServer] > gsb-map-annotation-popup@1.0.0 preview
+[WebServer] > vite preview --config vite.config.public.ts --port 4173 --strictPort
+[WebServer] 
+[WebServer] (node:19369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]   ➜  Local:   http://127.0.0.1:4173/
+
+Running 5 tests using 1 worker
+
+(node:19392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium-real] › e2e/popup.spec.ts:187:3 › 真实浏览器：注释弹窗安全与保真验收 › 全量 584 条逐条进入真实弹窗：脚本执行 0、非法主机请求 0、指标达标 (50.7s)
+  ✓  2 [chromium-real] › e2e/popup.spec.ts:293:3 › 真实浏览器：注释弹窗安全与保真验收 › 200 条同一批量窗口 P95 <= 50ms（保留率 >=97% 严档） (1.6s)
+  ✓  3 [chromium-real] › e2e/popup.spec.ts:343:3 › 真实浏览器：注释弹窗安全与保真验收 › 顺序/位置无关：逐条结果在多种排列与 200 批量窗口下文字与结构类别一致 (1.1m)
+  ✓  4 [chromium-real] › e2e/popup.spec.ts:401:3 › 真实浏览器：注释弹窗安全与保真验收 › 公开产物中脚本/样式/数据完整，合法内容与白名单图标真实呈现，占位图标不发请求 (1.4s)
+  ✓  5 [chromium-real] › e2e/popup.spec.ts:509:3 › 真实浏览器：注释弹窗安全与保真验收 › 高危对抗单条在独立页面中提交：脚本执行事件为 0 (6.5s)
+
+  5 passed (2.2m)
+✔ 阶段 e2e-browser 完成（131.8s）
+
+========================================================================
+▶ 验收闸门汇总
+========================================================================
+✅ corpus-size                  commentCount=584
+✅ corpus-audit-passed          passed=true
+✅ retention-95                 retention=100.00%
+✅ text-fidelity-99             charAccuracy=100.000%
+✅ browser-script-exec-zero     totalEvents=0
+✅ browser-illegal-host-zero    illegalHosts=[]
+✅ browser-icon-decision-match  iconTotal=390 mismatches=0
+✅ latency-tier                 retention=100.00% -> limit=50ms
+✅ latency-p95-batch            detachedBatchP95=0.2ms
+✅ latency-p95-ui               uiP95=0.3ms
+✅ latency-p95-live-popup       livePopupP95=0.4ms
+✅ perf-security-events-zero    securityEvents=0
+✅ release-passed               passed=true exposedCount=0
+✅ release-exposed-zero         exposedCount=0
+✅ release-size-limit           0.72 MiB
+✅ release-entry-resources      ./favicon.svg:ok, ./assets/main-zoJympbL.js:ok, ./assets/main-Cwk8EuIW.css:ok
+✅ browser-release-leaks-zero   leaks=0
+✅ browser-origin-responses-ok  failures=[]
+✅ browser-whitelist-icon-rendered whitelistIconRendered=true
+✅ browser-placeholder-no-request placeholderHostNotRequested=icon.survey-field.example.evil.com
+✅ playwright-all-passed        expected=5 unexpected=0
+
+总体结论：ALL CHECKS PASSED
+报告：reports/verification-report.json / reports/verification-report.md
+FINAL_VERIFY_EXIT=0

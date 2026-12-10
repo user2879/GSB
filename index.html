@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>外业协作注释站 · 地图批注弹窗（公开成果）</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.2 8 12 8 12s8-6.8 8-12c0-4.4-3.6-8-8-8zm0 11.5A3.5 3.5 0 1 1 12 6.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <h1>外业移动测绘 · 协作注释站</h1>
+            <p class="subtitle">管线井 / 边坡点位批注复核 · 受信渲染弹窗 · 公开成果构建</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-batch-200" class="btn btn-primary" type="button" data-testid="btn-batch-200">批量提交 200 条窗口</button>
+          <button id="btn-batch-all" class="btn" type="button" data-testid="btn-batch-all">全量提交 584 条</button>
+          <button id="btn-shuffle" class="btn" type="button" data-testid="btn-shuffle">随机顺序复核</button>
+        </div>
+      </header>
+
+      <section class="metric-bar" data-testid="metric-bar" aria-live="polite">
+        <div class="metric"><span class="metric-label">语料条数</span><strong data-testid="metric-count">–</strong></div>
+        <div class="metric"><span class="metric-label">合法结构保留率</span><strong data-testid="metric-retention">–</strong></div>
+        <div class="metric"><span class="metric-label">逐字一致率</span><strong data-testid="metric-text">–</strong></div>
+        <div class="metric"><span class="metric-label">图标 显示/占位</span><strong data-testid="metric-icons">–</strong></div>
+        <div class="metric"><span class="metric-label">200 窗口 P95</span><strong data-testid="metric-p95">–</strong></div>
+        <div class="metric metric-status"><span class="metric-label">安全事件</span><strong data-testid="metric-security">待运行</strong></div>
+      </section>
+
+      <main class="layout">
+        <section class="map-panel" aria-label="测绘地图">
+          <div class="panel-head">
+            <h2>测绘地图</h2>
+            <span class="panel-hint">点击点位查看该对象的批注；点击左侧条目可逐条打开弹窗</span>
+          </div>
+          <div class="map-canvas" id="map-canvas" data-testid="map-canvas">
+            <svg class="map-layer" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0" y="0" width="100" height="62" fill="#eef3ee"/>
+              <path d="M0 18 H100 M0 38 H100 M20 0 V62 M55 0 V62 M80 0 V62" stroke="#d7e0d7" stroke-width="0.4"/>
+              <path d="M-2 50 C20 44 35 58 55 50 S85 40 102 46" fill="none" stroke="#b9d4e6" stroke-width="2.4"/>
+              <path d="M0 12 L100 26" stroke="#c9c2b2" stroke-width="1.6" stroke-dasharray="2 1.4"/>
+              <path d="M10 62 L40 30 L70 62" fill="none" stroke="#d8d2c2" stroke-width="1.2"/>
+              <circle cx="42" cy="58" r="1.4" fill="#c9c2b2"/>
+              <circle cx="71" cy="24" r="1.2" fill="#c9c2b2"/>
+            </svg>
+            <div class="map-markers" id="map-markers"></div>
+            <div class="map-legend">
+              <span><i class="dot dot-pipe"></i>管线井</span>
+              <span><i class="dot dot-slope"></i>边坡点</span>
+              <span><i class="dot dot-valve"></i>阀门/监测</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="list-panel" aria-label="批注列表">
+          <div class="panel-head">
+            <h2>批注队列</h2>
+            <input id="comment-filter" class="filter-input" type="search" placeholder="筛选编号 / 对象 / 文字" data-testid="comment-filter" />
+          </div>
+          <ol class="comment-list" id="comment-list" data-testid="comment-list"></ol>
+        </aside>
+      </main>
+    </div>
+
+    <div class="popup-backdrop" id="popup-backdrop" hidden>
+      <section class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" data-testid="comment-popup">
+        <header class="popup-head">
+          <div>
+            <h2 id="popup-title" data-testid="popup-title">批注复核</h2>
+            <p class="popup-meta" data-testid="popup-meta"></p>
+          </div>
+          <div class="popup-nav">
+            <button type="button" class="btn btn-small" id="btn-prev" data-testid="btn-prev">上一条</button>
+            <button type="button" class="btn btn-small" id="btn-next" data-testid="btn-next">下一条</button>
+            <button type="button" class="btn btn-small btn-danger" id="btn-close" data-testid="btn-close" aria-label="关闭弹窗">关闭</button>
+          </div>
+        </header>
+        <div class="popup-body">
+          <article class="comment-content gsb-comment-content" id="comment-content" data-testid="comment-content"></article>
+          <footer class="popup-foot">
+            <span id="popup-icons" data-testid="popup-icons"></span>
+            <span class="popup-latency" id="popup-latency" data-testid="popup-latency"></span>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="./src/app/main.ts"></script>
+  </body>
+</html>

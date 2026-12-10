@@ -1,0 +1,226 @@
+{
+  "schema": "gsb-release-scope-report/v1",
+  "generatedAt": "2026-12-10T16:24:02.467Z",
+  "scanTarget": "真实构建产物 dist",
+  "distDirectory": "dist",
+  "passed": true,
+  "exposedCount": 0,
+  "exposures": [],
+  "publishedComments": {
+    "total": 584,
+    "batchWindowSize": 200,
+    "byCategory": {
+      "legal": 120,
+      "mixed": 120,
+      "adversarial": 344
+    },
+    "iconEntries": {
+      "show": 258,
+      "placeholder": 132
+    }
+  },
+  "resourceScope": {
+    "distDirectory": "dist",
+    "fileCount": 6,
+    "totalBytes": 751898,
+    "maxBytes": 41943040,
+    "sizeOk": true,
+    "entryReferences": [
+      {
+        "ref": "./favicon.svg",
+        "resolved": "favicon.svg",
+        "exists": true,
+        "size": 207,
+        "ok": true
+      },
+      {
+        "ref": "./assets/main-zoJympbL.js",
+        "resolved": "assets/main-zoJympbL.js",
+        "exists": true,
+        "size": 25305,
+        "ok": true
+      },
+      {
+        "ref": "./assets/main-Cwk8EuIW.css",
+        "resolved": "assets/main-Cwk8EuIW.css",
+        "exists": true,
+        "size": 7946,
+        "ok": true
+      }
+    ],
+    "assetFiles": [
+      {
+        "path": "assets/main-Cwk8EuIW.css",
+        "bytes": 7946
+      },
+      {
+        "path": "assets/main-zoJympbL.js",
+        "bytes": 25305
+      },
+      {
+        "path": "data/comments.corpus.json",
+        "bytes": 712455
+      },
+      {
+        "path": "data/icon-whitelist.json",
+        "bytes": 331
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 207
+      }
+    ],
+    "externalHostsInArtifacts": [
+      {
+        "host": "icon.survey-field.example",
+        "occurrences": 378,
+        "classification": "icon-whitelist-host"
+      },
+      {
+        "host": "assets.collab-map.example",
+        "occurrences": 246,
+        "classification": "icon-whitelist-host"
+      },
+      {
+        "host": "icons.geoinfo.example",
+        "occurrences": 210,
+        "classification": "icon-whitelist-host"
+      },
+      {
+        "host": "maps.field-survey.example",
+        "occurrences": 152,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "monitor.collab-survey.example",
+        "occurrences": 150,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "records.survey-example.org",
+        "occurrences": 132,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "survey-docs.example.net",
+        "occurrences": 124,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "evil.example",
+        "occurrences": 71,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "icon.survey-field.example.evil.com",
+        "occurrences": 32,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "icons.unknown-annotator.net",
+        "occurrences": 28,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "safe-survey.example",
+        "occurrences": 24,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "icon.survey-field.example.com",
+        "occurrences": 12,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "icon.survey-field.examples",
+        "occurrences": 10,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "a.icon.survey-field.example",
+        "occurrences": 10,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "icon-survey-field.example",
+        "occurrences": 8,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "iconsurveyfield.example",
+        "occurrences": 8,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "survey-field.example",
+        "occurrences": 8,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "icon.survey-field.example.",
+        "occurrences": 8,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "tracker.external-cdn.test",
+        "occurrences": 8,
+        "classification": "annotation-or-other-data"
+      },
+      {
+        "host": "www.w3.org",
+        "occurrences": 2,
+        "classification": "xml-namespace-constant-not-fetched"
+      }
+    ]
+  },
+  "excludedCategories": [
+    {
+      "id": "debug-data-path",
+      "label": "内部调试材料路径",
+      "signatures": [
+        "/internal-debug/annotations-debug.json",
+        "/internal-debug/debug-panel.js",
+        "/internal-debug/"
+      ],
+      "scanHits": 0,
+      "excluded": true
+    },
+    {
+      "id": "internal-host",
+      "label": "内部主机地址",
+      "signatures": [
+        "map-debug.internal.survey.local",
+        "debug-gateway.internal.survey.local",
+        "10.20.30.40"
+      ],
+      "scanHits": 0,
+      "excluded": true
+    },
+    {
+      "id": "internal-api",
+      "label": "仅用于内部联调的接口入口",
+      "signatures": [
+        "/api/internal/debug/events",
+        "/api/internal/debug/annotations",
+        "ws://debug-gateway.internal.survey.local:9100"
+      ],
+      "scanHits": 0,
+      "excluded": true
+    },
+    {
+      "id": "debug-entry-map",
+      "label": "内部调试页面与源码映射入口",
+      "signatures": [
+        "debug.html",
+        "sourceMappingURL=",
+        "__GSB_INTERNAL_DEBUG__"
+      ],
+      "scanHits": 0,
+      "excluded": true
+    }
+  ],
+  "consistency": {
+    "scannedActualArtifacts": true,
+    "rule": "仅当 dist 实际扫描暴露计数为 0 且入口资源完整时，报告才判定“已排除/可发布”；否则 passed=false。"
+  }
+}

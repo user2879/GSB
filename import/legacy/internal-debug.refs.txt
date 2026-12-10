@@ -1,0 +1,10 @@
+# 整改前在公开产物 dist/ 中翻到的内部调试材料引用（核对脚本的特征来源）
+/assets/debug-[hash].js 中包含：
+  https://map-debug.internal.survey.local
+  http://10.20.30.40:8080
+  wss://debug-gateway.internal.survey.local:9100
+  /api/internal/debug/events
+  /internal-debug/annotations-debug.json
+dist/debug.html
+dist/internal-debug/annotations-debug.json
+assets/index-[hash].js.map 中包含 src/internal/debug/config.ts 等源码路径
