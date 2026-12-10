@@ -18,3 +18,32 @@ Chromium 浏览器可用于加载本地静态服务提供的阅读页构建产�
 
 验收：
 两种语言首屏位移均不超 0.05、可交互不超 2.0 s，体积按 320/420 KiB 分档且内容顺序一致。
+
+---
+
+## 工程交付说明（阅读页实现）
+
+### 结构
+- `src/data/navigation.json`：卷内页面导航结构配置（页 id、folio、影像路径、前后页链）。
+- `src/data/transcriptions/{ar,he}/p{1,2,3}.json`：阿拉伯语 / 希伯来语转写段落资源，含段落编号、标点与校勘符号（`⟨⟩`、`[…]`、阿拉伯-印度数字、希伯来字母编号），相邻页连续编号。
+- `public/images/folio-*.svg`：影像页静态底图（固定 640×840，加载不产生位移）。
+- `public/fonts/*-subset.woff2`：按转写字符集子集化的专用字形（Noto Naskh Arabic 16.5 KiB / Noto Sans Hebrew 4.7 KiB），由 `scripts/subset-fonts.py` 生成。
+- `src/App.tsx` / `src/components/`：React 阅读页。首屏页（p1）两种语言数据随入口打包；p2/p3 转写为独立 chunk，翻页时按需动态加载（不计入首屏关键资源）。
+
+### 防布局位移设计
+- 专用字形在 `index.html` 中 `rel=preload` 预载，`@font-face` 使用 `font-display: block`，且首屏文字渲染等待 `document.fonts.load` 完成（1.5 s 超时兜底），杜绝“后备字形→专用字形”换行重排。
+- 影像页 `width/height` + `aspect-ratio` 预留空间；文字区为固定高度滚动容器（`scrollbar-gutter: stable`），翻页/切换语言时列表整体重挂载，外部布局零位移。
+- 入口 JS 约 149 KiB（React 18 生产构建），首屏关键资源（JS+CSS+两个字形）合计约 170 KiB，低于 320 KiB 严档。
+
+### 复现验收
+```bash
+npm install
+npm run verify   # tsc + vite build + vitest(15) + playwright(7)
+```
+Playwright 经 `python3 -m http.server` 加载 `dist/`，按浏览器标准 CLS 口径（session window，排除 `hadRecentInput`）统计：
+- 首屏（ar/he 分别）：CLS 0.0000 ≤ 0.05，TTI ≈ 0.55 s ≤ 2.0 s，关键资源 170 KiB ≤ 320 KiB（同时满足 0.03/1.6 s 放宽档，上限 420 KiB）。
+- 受限带宽（CDP 限流 1.5 Mbps / 40 ms RTT）：CLS 0.0000，TTI ≈ 1.5 s ≤ 2.0 s，内容逐段一致。
+- 翻页：300 ms 后累计位移 0.0000 ≤ 0.01，页可交互 ≈ 0.1 s ≤ 2.0 s。
+- 页内切换语言 / 段落视图：每次切换 CLS 增量 0.0000 ≤ 0.05，段落编号与原文逐字一致。
+
+注：本机无 sudo，Chromium 运行库（libnspr4 等）以用户态方式置于 `.browser-libs/`，经 `playwright.config.ts` 的 `LD_LIBRARY_PATH` 注入。

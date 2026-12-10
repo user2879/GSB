@@ -1,0 +1,161 @@
+@font-face {
+  font-family: 'Naskh';
+  src: url('/fonts/naskh-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'HebrewGlyphs';
+  src: url('/fonts/hebrew-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --header-h: 56px;
+  --ink: #2b2418;
+  --paper: #f5efe0;
+  --panel: #fbf7ec;
+  --edge: #cfc3a4;
+  --accent: #6d5522;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#root { min-height: 100vh; }
+
+.reader {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.reader-header {
+  height: var(--header-h);
+  flex: 0 0 var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+  font-family: 'Segoe UI', 'DejaVu Sans', sans-serif;
+}
+
+.reader-header .title {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reader-header .folio {
+  font-size: 13px;
+  color: var(--accent);
+  min-width: 96px;
+}
+
+.nav-group { display: flex; gap: 6px; align-items: center; }
+
+.nav-btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 72px;
+  min-height: 32px;
+}
+.nav-btn:hover:not(:disabled) { background: #f0e8d4; }
+.nav-btn:disabled { opacity: 0.4; cursor: default; }
+.nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.reader-body {
+  flex: 1 1 auto;
+  direction: ltr;
+  display: grid;
+  grid-template-columns: minmax(280px, 42%) 1fr;
+  gap: 0;
+  min-height: 0;
+}
+
+.image-pane {
+  border-inline-end: 1px solid var(--edge);
+  background: #e3d9c2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow: auto;
+}
+
+.image-pane img {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 640 / 840;
+  height: auto;
+  display: block;
+  background: #e8dcc0;
+  border: 1px solid var(--edge);
+  box-shadow: 0 2px 10px rgba(60, 45, 15, 0.25);
+}
+
+.text-pane {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 20px 28px 48px;
+  background: var(--panel);
+  min-height: 0;
+}
+
+.text-pane[data-lang='ar'] { font-family: 'Naskh', 'DejaVu Sans', serif; }
+.text-pane[data-lang='he'] { font-family: 'HebrewGlyphs', 'DejaVu Sans', serif; }
+
+.text-pane .para-list { margin: 0; }
+
+.text-pane .para {
+  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+.text-pane .pnum {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-inline-end: 0.5em;
+  font-size: 0.72em;
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  text-align: center;
+  padding: 0 0.3em;
+  vertical-align: middle;
+  background: #fff;
+}
+
+.text-pane .continuous {
+  font-size: 21px;
+  line-height: 2.1;
+  text-align: justify;
+}
+.text-pane .continuous .cpara { margin-inline-end: 0.4em; }
+.text-pane .continuous .pnum { margin-inline: 0 0.35em; }
+
+.text-pane .loading-note {
+  font-family: 'Segoe UI', 'DejaVu Sans', sans-serif;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 24px 0;
+}
