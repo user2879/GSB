@@ -18,3 +18,12 @@ Chromium 可访问本地静态服务托管的构建产物，视口覆盖 480×90
 
 验收：
 单元归属与版面完整零差错，耗时与内存、体积与可交互按允许组合成立且公开路径零暴露。
+
+## 本地运行与验收
+
+- 安装依赖：`npm ci`（或 `npm install`）。
+- 开发预览：`npm run dev`，默认地址 `http://127.0.0.1:5188`。
+- 构建并托管公开产物：`npm run build` 后执行 `npm run serve:public`，默认地址 `http://127.0.0.1:4188`；静态服务只暴露 `dist/`，并拒绝调试映射、源目录索引、`sourcemap`、`src/` 与 `import/` 等路径。
+- 一键全量验收：`npm run verify`，依次执行语料审计、TypeScript 检查、Vitest、生产构建、发布范围审计、Chromium E2E 与独立性能矩阵。
+- 分项验收：`npm run typecheck`、`npm run test:unit`、`npm run audit:corpus`、`npm run audit:release`、`npm run e2e`、`npm run perf:matrix`。
+- 最新汇总见 `reports/verification-summary.md` 与 `reports/verification-summary.json`；明细见 `reports/browser-verification.json`、`reports/performance-matrix.json`、`reports/release-scope-report.json` 和 `reports/corpus-metrics.json`。

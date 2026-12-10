@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-12-10T22:14:53.417Z",
+  "methodology": "Fresh Chromium server per sample; first readable timestamp from page performance clock; peak renderer VmRSS from /proc tree sampled at 50ms.",
+  "passed": true,
+  "rows": [
+    {
+      "docId": "FEAT-SINGLE-01",
+      "title": "单格稿·六点单元与批注",
+      "bytes": 5133,
+      "band": "le128",
+      "gridRows": 1,
+      "gridCols": 1,
+      "units": 1,
+      "samples": 5,
+      "timingsMs": [
+        220.3,
+        205.5,
+        203.2,
+        228.9,
+        195
+      ],
+      "p95Ms": 228.9,
+      "maxMs": 228.89999999850988,
+      "peakRendererRssMiB": 155.3,
+      "peakTreeRssMiB": 949.7,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-900ms-384MiB",
+        "limits": {
+          "timeStrictSec": 0.9,
+          "rssStrictMiB": 384,
+          "timeHardSec": 1.2,
+          "rssHardMiB": 448
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "FEAT-TINY-4K",
+      "title": "最小稿·单格四 KiB 边界",
+      "bytes": 4464,
+      "band": "le128",
+      "gridRows": 1,
+      "gridCols": 1,
+      "units": 1,
+      "samples": 5,
+      "timingsMs": [
+        203.3,
+        208.3,
+        250.1,
+        195.6,
+        194
+      ],
+      "p95Ms": 250.1,
+      "maxMs": 250.10000000149012,
+      "peakRendererRssMiB": 155.7,
+      "peakTreeRssMiB": 953.4,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-900ms-384MiB",
+        "limits": {
+          "timeStrictSec": 0.9,
+          "rssStrictMiB": 384,
+          "timeHardSec": 1.2,
+          "rssHardMiB": 448
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "BATCH-003",
+      "title": "连续预览批次稿 003",
+      "bytes": 123552,
+      "band": "le128",
+      "gridRows": 2,
+      "gridCols": 126,
+      "units": 209,
+      "samples": 5,
+      "timingsMs": [
+        509.8,
+        494.3,
+        520.6,
+        507.9,
+        523.2
+      ],
+      "p95Ms": 523.2,
+      "maxMs": 523.1999999992549,
+      "peakRendererRssMiB": 206.7,
+      "peakTreeRssMiB": 1013.9,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-900ms-384MiB",
+        "limits": {
+          "timeStrictSec": 0.9,
+          "rssStrictMiB": 384,
+          "timeHardSec": 1.2,
+          "rssHardMiB": 448
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "BATCH-026",
+      "title": "连续预览批次稿 026",
+      "bytes": 129141,
+      "band": "le128",
+      "gridRows": 10,
+      "gridCols": 6,
+      "units": 37,
+      "samples": 5,
+      "timingsMs": [
+        284,
+        292.5,
+        301.2,
+        309,
+        302.3
+      ],
+      "p95Ms": 309,
+      "maxMs": 309,
+      "peakRendererRssMiB": 170.7,
+      "peakTreeRssMiB": 969.3,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-900ms-384MiB",
+        "limits": {
+          "timeStrictSec": 0.9,
+          "rssStrictMiB": 384,
+          "timeHardSec": 1.2,
+          "rssHardMiB": 448
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "FEAT-MIXED-LARGE",
+      "title": "混合形态大稿·全要素",
+      "bytes": 471181,
+      "band": "128-512",
+      "gridRows": 40,
+      "gridCols": 8,
+      "units": 216,
+      "samples": 5,
+      "timingsMs": [
+        517.7,
+        527.6,
+        562.2,
+        600.6,
+        563.8
+      ],
+      "p95Ms": 600.6,
+      "maxMs": 600.6000000014901,
+      "peakRendererRssMiB": 204.5,
+      "peakTreeRssMiB": 1004,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-2400ms-512MiB",
+        "limits": {
+          "timeStrictSec": 2.4,
+          "rssStrictMiB": 512,
+          "timeOuterSec": 3,
+          "rssOuterMiB": 576
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "FEAT-SKEW-ROWS-420X2",
+      "title": "极不均衡·420 行 2 列",
+      "bytes": 457513,
+      "band": "128-512",
+      "gridRows": 420,
+      "gridCols": 2,
+      "units": 771,
+      "samples": 5,
+      "timingsMs": [
+        1059.2,
+        997.3,
+        960.8,
+        989.1,
+        1034.8
+      ],
+      "p95Ms": 1059.2,
+      "maxMs": 1059.199999999255,
+      "peakRendererRssMiB": 249.1,
+      "peakTreeRssMiB": 1047.9,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-2400ms-512MiB",
+        "limits": {
+          "timeStrictSec": 2.4,
+          "rssStrictMiB": 512,
+          "timeOuterSec": 3,
+          "rssOuterMiB": 576
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "FEAT-SKEW-ROWS-420X3",
+      "title": "极不均衡·420 行 3 列",
+      "bytes": 457259,
+      "band": "128-512",
+      "gridRows": 420,
+      "gridCols": 3,
+      "units": 771,
+      "samples": 5,
+      "timingsMs": [
+        1021,
+        1039.3,
+        1099.4,
+        1109.9,
+        1059.6
+      ],
+      "p95Ms": 1109.9,
+      "maxMs": 1109.8999999985099,
+      "peakRendererRssMiB": 265.3,
+      "peakTreeRssMiB": 1064.4,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-2400ms-512MiB",
+        "limits": {
+          "timeStrictSec": 2.4,
+          "rssStrictMiB": 512,
+          "timeOuterSec": 3,
+          "rssOuterMiB": 576
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "FEAT-SKEW-COLS-2X260",
+      "title": "极不均衡·2 行 260 列",
+      "bytes": 248652,
+      "band": "128-512",
+      "gridRows": 2,
+      "gridCols": 260,
+      "units": 420,
+      "samples": 5,
+      "timingsMs": [
+        679.9,
+        681.5,
+        756.1,
+        685,
+        708.9
+      ],
+      "p95Ms": 756.1,
+      "maxMs": 756.1000000014901,
+      "peakRendererRssMiB": 225,
+      "peakTreeRssMiB": 1027.4,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-2400ms-512MiB",
+        "limits": {
+          "timeStrictSec": 2.4,
+          "rssStrictMiB": 512,
+          "timeOuterSec": 3,
+          "rssOuterMiB": 576
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "FEAT-SKEW-COLS-2X320",
+      "title": "极不均衡·2 行 320 列",
+      "bytes": 306534,
+      "band": "128-512",
+      "gridRows": 2,
+      "gridCols": 320,
+      "units": 518,
+      "samples": 5,
+      "timingsMs": [
+        796.1,
+        789.5,
+        817.4,
+        744.4,
+        838.4
+      ],
+      "p95Ms": 838.4,
+      "maxMs": 838.4000000022352,
+      "peakRendererRssMiB": 241.7,
+      "peakTreeRssMiB": 1049.8,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-2400ms-512MiB",
+        "limits": {
+          "timeStrictSec": 2.4,
+          "rssStrictMiB": 512,
+          "timeOuterSec": 3,
+          "rssOuterMiB": 576
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "docId": "BATCH-002",
+      "title": "连续预览批次稿 002",
+      "bytes": 410854,
+      "band": "128-512",
+      "gridRows": 398,
+      "gridCols": 2,
+      "units": 693,
+      "samples": 5,
+      "timingsMs": [
+        874.2,
+        885.5,
+        913.5,
+        955.8,
+        1006.8
+      ],
+      "p95Ms": 1006.8,
+      "maxMs": 1006.8000000007451,
+      "peakRendererRssMiB": 237.3,
+      "peakTreeRssMiB": 1035.7,
+      "verdict": {
+        "pass": true,
+        "combo": "strict-2400ms-512MiB",
+        "limits": {
+          "timeStrictSec": 2.4,
+          "rssStrictMiB": 512,
+          "timeOuterSec": 3,
+          "rssOuterMiB": 576
+        }
+      },
+      "pageErrors": []
+    }
+  ]
+}

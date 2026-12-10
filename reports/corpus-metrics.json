@@ -1,0 +1,113 @@
+{
+  "generatedBy": "scripts/audit-corpus.mjs",
+  "passed": true,
+  "corpus": {
+    "count": 122,
+    "featureCount": 22,
+    "batchCount": 100,
+    "totalBytes": 12291645,
+    "batchTotalBytes": 9958249,
+    "bandCounts": {
+      "le128": 100,
+      "128-512": 22
+    },
+    "minBytes": 4464,
+    "maxBytes": 471181,
+    "tagCoverage": [
+      "annotation",
+      "batch",
+      "colspan",
+      "conflict",
+      "consistent-repeat",
+      "duplicate",
+      "eight-dot",
+      "empty-col",
+      "empty-row",
+      "large",
+      "merge",
+      "merge-near",
+      "mixed",
+      "orphan-annotation",
+      "ratio-gt-100",
+      "reload-canary",
+      "rowspan",
+      "security-adversarial",
+      "single-cell",
+      "single-cell-multi",
+      "six-dot",
+      "size-boundary",
+      "skew-cols",
+      "skew-rows",
+      "small"
+    ]
+  },
+  "whitelist": {
+    "glyphCount": 274,
+    "manuscriptCount": 122
+  },
+  "referenceStats": {
+    "conflictCells": 29,
+    "conflictDecls": 69,
+    "orphanAnnotations": 52,
+    "mergedCells": 130,
+    "units": 13518,
+    "annotations": 407,
+    "unbound": 0
+  },
+  "checks": [
+    {
+      "id": "doc-count",
+      "label": "语料文档总数为 122（22 特征 + 100 批次）",
+      "pass": true,
+      "detail": "count=122"
+    },
+    {
+      "id": "batch-count",
+      "label": "连续预览批次恰好 100 份",
+      "pass": true,
+      "detail": "batch=100"
+    },
+    {
+      "id": "batch-size",
+      "label": "批次合计不超过 20 MiB",
+      "pass": true,
+      "detail": "9.50 MiB"
+    },
+    {
+      "id": "size-range",
+      "label": "每份稿子在 4 KiB..512 KiB",
+      "pass": true,
+      "detail": "min=4464 max=471181"
+    },
+    {
+      "id": "shape-coverage",
+      "label": "任务书要求的全部形态标签均有语料",
+      "pass": true,
+      "detail": "missing=none"
+    },
+    {
+      "id": "whitelist-glyph-files",
+      "label": "白名单字形文件存在且哈希一致",
+      "pass": true,
+      "detail": "glyphs=274 errors=0"
+    },
+    {
+      "id": "whitelist-manuscripts",
+      "label": "白名单稿件条目与文件字节/哈希一致",
+      "pass": true,
+      "detail": "docs=122 errors=0"
+    },
+    {
+      "id": "referenced-glyphs-whitelisted",
+      "label": "稿件引用的每个字形都在白名单中",
+      "pass": true,
+      "detail": "referenced=274 unlisted=0"
+    },
+    {
+      "id": "reference-binding-zero",
+      "label": "参考解析器对全部语料无未挂接批注",
+      "pass": true,
+      "detail": "unbound=0"
+    }
+  ]
+}

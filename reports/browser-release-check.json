@@ -1,0 +1,139 @@
+{
+  "exposureProbes": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    },
+    {
+      "path": "/index.html",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    },
+    {
+      "path": "/data/manifest.json",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    },
+    {
+      "path": "/data/resource-whitelist.json",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    },
+    {
+      "path": "/glyphs/g6-1.svg",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    },
+    {
+      "path": "/internal/debug-mapping.json",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/data/internal/debug-mapping.json",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/debug/debug-mapping.json",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/internal/source-directory-index.json",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/data/source-directory-index.json",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/src/internal/debug/main.ts",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/debug.html",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/import/internal/debug-mapping.json",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/assets/index-Bn3OR2Eu.js.map",
+      "status": 404,
+      "expected": "404/403",
+      "pass": true
+    },
+    {
+      "path": "/assets/index-B5gxAZRU.js",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    },
+    {
+      "path": "/assets/style-B9rwL2QM.css",
+      "status": 200,
+      "expected": "200",
+      "pass": true
+    }
+  ],
+  "exposurePass": true,
+  "reload": [
+    {
+      "docId": "FEAT-SINGLE-01",
+      "signatureEqual": true,
+      "pathSetEqual": true,
+      "requestCount": 9,
+      "pass": true
+    },
+    {
+      "docId": "FEAT-MERGE-NEAR",
+      "signatureEqual": true,
+      "pathSetEqual": true,
+      "requestCount": 32,
+      "pass": true
+    },
+    {
+      "docId": "FEAT-RELOAD-CANARY",
+      "signatureEqual": true,
+      "pathSetEqual": true,
+      "requestCount": 20,
+      "pass": true
+    }
+  ],
+  "geometry": {
+    "maxAbsDx": 0,
+    "maxAbsDy": 0,
+    "pass": true,
+    "checkCount": 26
+  },
+  "narrowScroll": {
+    "docId": "FEAT-SKEW-COLS-2X260",
+    "scrollable": true,
+    "scrollWidth": 41086,
+    "clientWidth": 462,
+    "lastColReachable": true,
+    "signatureUnchanged": true,
+    "pass": true
+  }
+}

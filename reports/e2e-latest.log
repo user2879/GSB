@@ -1,0 +1,26 @@
+
+> gsb-braille-proof-layout@1.0.0 e2e
+> node scripts/e2e-browser.mjs
+
+[e2e] server http://127.0.0.1:43898; chromium /home/zsl/.feedback/runtime-home/2b1450651135cf7d0e5a24c65e5eae1060161e8726acf5da0a03bf18ac06103e/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+[perf] FEAT-SINGLE-01 le128 P95=281ms peakRendererRSS=354.6MiB
+[perf] FEAT-CONFLICT-CORE le128 P95=428ms peakRendererRSS=267.6MiB
+[perf] BATCH-019 le128 P95=342ms peakRendererRSS=267.6MiB
+[perf] FEAT-MIXED-LARGE 128-512 P95=654ms peakRendererRSS=267.6MiB
+[perf] FEAT-MIXED-LARGE 128-512 P95=681ms peakRendererRSS=267.6MiB
+
+[e2e] summary
+  corpus docs: 122/122 attributionErrors=0 missing=0 annotationMisplaced=0
+  geometry checks=26 maxDx=0px maxDy=0px pass=true
+  narrowScroll pass=true
+  security scriptEvents=0 eval=802(app=0,driver=802) Function=0 illegalHosts=0 nonWhitelist=0 pageErrors=0
+  glyphs rendered 129/129
+  exposure probes pass=true (16/16)
+  perf FEAT-SINGLE-01 [le128] P95=280.5ms peakRSS=354.6MiB
+  perf FEAT-CONFLICT-CORE [le128] P95=427.8ms peakRSS=267.6MiB
+  perf BATCH-019 [le128] P95=342.4ms peakRSS=267.6MiB
+  perf FEAT-MIXED-LARGE [128-512] P95=654.4ms peakRSS=267.6MiB
+  perf FEAT-MIXED-LARGE [128-512] P95=681.1ms peakRSS=267.6MiB
+  batch TTI P95=249.2ms bundle=175.99KiB; run ok=100/100
+  reload: FEAT-SINGLE-01:true FEAT-MERGE-NEAR:true FEAT-RELOAD-CANARY:true
+  OVERALL passed=true

@@ -1,0 +1,125 @@
+
+> gsb-braille-proof-layout@1.0.0 verify
+> node scripts/verify-all.mjs
+
+
+=== verify: corpus oracle audit ===
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "doc-count",
+      "pass": true,
+      "detail": "count=122"
+    },
+    {
+      "id": "batch-count",
+      "pass": true,
+      "detail": "batch=100"
+    },
+    {
+      "id": "batch-size",
+      "pass": true,
+      "detail": "9.50 MiB"
+    },
+    {
+      "id": "size-range",
+      "pass": true,
+      "detail": "min=4464 max=471181"
+    },
+    {
+      "id": "shape-coverage",
+      "pass": true,
+      "detail": "missing=none"
+    },
+    {
+      "id": "whitelist-glyph-files",
+      "pass": true,
+      "detail": "glyphs=274 errors=0"
+    },
+    {
+      "id": "whitelist-manuscripts",
+      "pass": true,
+      "detail": "docs=122 errors=0"
+    },
+    {
+      "id": "referenced-glyphs-whitelisted",
+      "pass": true,
+      "detail": "referenced=274 unlisted=0"
+    },
+    {
+      "id": "reference-binding-zero",
+      "pass": true,
+      "detail": "unbound=0"
+    }
+  ],
+  "referenceStats": {
+    "conflictCells": 29,
+    "conflictDecls": 69,
+    "orphanAnnotations": 52,
+    "mergedCells": 130,
+    "units": 13518,
+    "annotations": 407,
+    "unbound": 0
+  }
+}
+
+=== verify: TypeScript typecheck ===
+
+> gsb-braille-proof-layout@1.0.0 typecheck
+> tsc --noEmit
+
+
+=== verify: Vitest unit/oracle tests ===
+
+> gsb-braille-proof-layout@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v2.1.9 /home/zsl/feedback/uidfc5909d3-default-8
+
+ ✓ tests/public-policy.test.ts (2 tests) 5ms
+ ✓ tests/layout.test.ts (10 tests) 22ms
+ ✓ tests/corpus-oracle.test.ts (126 tests) 1253ms
+
+ Test Files  3 passed (3)
+      Tests  138 passed (138)
+   Start at  05:57:18
+   Duration  2.24s (transform 294ms, setup 0ms, collect 641ms, tests 1.28s, environment 1ms, prepare 460ms)
+
+
+=== verify: production build and public data sync ===
+
+> gsb-braille-proof-layout@1.0.0 build
+> npm run sync:data && tsc --noEmit && vite build
+
+
+> gsb-braille-proof-layout@1.0.0 sync:data
+> node scripts/sync-public-data.mjs
+
+sync: 122 manuscripts, 274 glyphs -> public/
+vite v5.4.21 building for production...
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.52 kB │ gzip:  0.37 kB
+dist/assets/style-B9rwL2QM.css    9.09 kB │ gzip:  2.68 kB
+dist/assets/index-B5gxAZRU.js   169.39 kB │ gzip: 55.58 kB
+✓ built in 1.36s
+
+=== verify: public release scope audit ===
+# 公开产物发布范围核对
+
+- 结论：**通过 ✅**
+- dist 文件数：402，总体积 12.309 MiB
+- 公开脚本+样式体积：175.99 KiB（JS 167.1 KiB + CSS 8.9 KiB；严档 340 KiB / 松档 460 KiB）
+- sourcemap 文件：0
+- 禁用路径命中：0
+- 内部源路径/入口名签名命中：0
+- index.html 内联手写脚本段：0；外部脚本：./assets/index-B5gxAZRU.js；样式：./assets/style-B9rwL2QM.css
+- 白名单字形缺失：0；白名单稿件缺失：0
+
+
+[verify-all] summary written to reports/verification-summary.json and reports/verification-summary.md
+[verify-all] OVERALL passed=true

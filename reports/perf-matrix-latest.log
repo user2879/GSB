@@ -1,0 +1,66 @@
+
+> gsb-braille-proof-layout@1.0.0 perf:matrix
+> node scripts/perf-matrix.mjs
+
+[perf-matrix] server http://127.0.0.1:44900; chromium /home/zsl/.feedback/runtime-home/2b1450651135cf7d0e5a24c65e5eae1060161e8726acf5da0a03bf18ac06103e/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome; lib=/home/zsl/feedback/uidfc5909d3-default-8/.browser-libs-root/usr/lib/x86_64-linux-gnu
+  FEAT-SINGLE-01 sample 1/5: 406.2ms renderer=150.6MiB
+  FEAT-SINGLE-01 sample 2/5: 346.9ms renderer=152.5MiB
+  FEAT-SINGLE-01 sample 3/5: 360.7ms renderer=151.3MiB
+  FEAT-SINGLE-01 sample 4/5: 319.5ms renderer=151.8MiB
+  FEAT-SINGLE-01 sample 5/5: 273.5ms renderer=151.9MiB
+[perf-matrix] FEAT-SINGLE-01 [le128] P95=406.2ms max=406.19999999925494ms renderer=152.5MiB tree=951MiB combo=strict-900ms-384MiB pass=true
+  FEAT-TINY-4K sample 1/5: 336.3ms renderer=151.5MiB
+  FEAT-TINY-4K sample 2/5: 329.4ms renderer=151.9MiB
+  FEAT-TINY-4K sample 3/5: 308.9ms renderer=152.3MiB
+  FEAT-TINY-4K sample 4/5: 288.4ms renderer=151.7MiB
+  FEAT-TINY-4K sample 5/5: 278.9ms renderer=152.2MiB
+[perf-matrix] FEAT-TINY-4K [le128] P95=336.3ms max=336.29999999701977ms renderer=152.3MiB tree=949MiB combo=strict-900ms-384MiB pass=true
+  BATCH-003 sample 1/5: 692.5ms renderer=203.7MiB
+  BATCH-003 sample 2/5: 769.0ms renderer=204.5MiB
+  BATCH-003 sample 3/5: 823.2ms renderer=204.8MiB
+  BATCH-003 sample 4/5: 685.0ms renderer=197.5MiB
+  BATCH-003 sample 5/5: 845.9ms renderer=205MiB
+[perf-matrix] BATCH-003 [le128] P95=845.9ms max=845.8999999985099ms renderer=205MiB tree=1014.6MiB combo=strict-900ms-384MiB pass=true
+  BATCH-026 sample 1/5: 735.0ms renderer=165.7MiB
+  BATCH-026 sample 2/5: 577.0ms renderer=166.7MiB
+  BATCH-026 sample 3/5: 853.6ms renderer=168.1MiB
+  BATCH-026 sample 4/5: 551.0ms renderer=166.8MiB
+  BATCH-026 sample 5/5: 505.0ms renderer=167MiB
+[perf-matrix] BATCH-026 [le128] P95=853.6ms max=853.6000000014901ms renderer=168.1MiB tree=966.7MiB combo=strict-900ms-384MiB pass=true
+  FEAT-MIXED-LARGE sample 1/5: 848.6ms renderer=205.1MiB
+  FEAT-MIXED-LARGE sample 2/5: 723.1ms renderer=205.5MiB
+  FEAT-MIXED-LARGE sample 3/5: 1000.9ms renderer=200.7MiB
+  FEAT-MIXED-LARGE sample 4/5: 664.5ms renderer=199.2MiB
+  FEAT-MIXED-LARGE sample 5/5: 989.7ms renderer=206MiB
+[perf-matrix] FEAT-MIXED-LARGE [128-512] P95=1000.9ms max=1000.9000000022352ms renderer=206MiB tree=1009.9MiB combo=strict-2400ms-512MiB pass=true
+  FEAT-SKEW-ROWS-420X2 sample 1/5: 2051.8ms renderer=249.8MiB
+  FEAT-SKEW-ROWS-420X2 sample 2/5: 1563.2ms renderer=246.8MiB
+  FEAT-SKEW-ROWS-420X2 sample 3/5: 1629.5ms renderer=247.3MiB
+  FEAT-SKEW-ROWS-420X2 sample 4/5: 1641.6ms renderer=250.7MiB
+  FEAT-SKEW-ROWS-420X2 sample 5/5: 1179.4ms renderer=246.6MiB
+[perf-matrix] FEAT-SKEW-ROWS-420X2 [128-512] P95=2051.8ms max=2051.800000000745ms renderer=250.7MiB tree=1049.5MiB combo=strict-2400ms-512MiB pass=true
+  FEAT-SKEW-ROWS-420X3 sample 1/5: 1236.1ms renderer=256.9MiB
+  FEAT-SKEW-ROWS-420X3 sample 2/5: 1184.4ms renderer=256.6MiB
+  FEAT-SKEW-ROWS-420X3 sample 3/5: 1254.1ms renderer=258.2MiB
+  FEAT-SKEW-ROWS-420X3 sample 4/5: 1188.1ms renderer=257.5MiB
+  FEAT-SKEW-ROWS-420X3 sample 5/5: 1235.0ms renderer=257.2MiB
+[perf-matrix] FEAT-SKEW-ROWS-420X3 [128-512] P95=1254.1ms max=1254.0999999977648ms renderer=258.2MiB tree=1055.7MiB combo=strict-2400ms-512MiB pass=true
+  FEAT-SKEW-COLS-2X260 sample 1/5: 844.8ms renderer=218.4MiB
+  FEAT-SKEW-COLS-2X260 sample 2/5: 860.4ms renderer=218.9MiB
+  FEAT-SKEW-COLS-2X260 sample 3/5: 814.6ms renderer=217.9MiB
+  FEAT-SKEW-COLS-2X260 sample 4/5: 990.9ms renderer=218.8MiB
+  FEAT-SKEW-COLS-2X260 sample 5/5: 902.0ms renderer=218.2MiB
+[perf-matrix] FEAT-SKEW-COLS-2X260 [128-512] P95=990.9ms max=990.8999999985099ms renderer=218.9MiB tree=1022.2MiB combo=strict-2400ms-512MiB pass=true
+  FEAT-SKEW-COLS-2X320 sample 1/5: 1162.0ms renderer=229.3MiB
+  FEAT-SKEW-COLS-2X320 sample 2/5: 980.2ms renderer=228.7MiB
+  FEAT-SKEW-COLS-2X320 sample 3/5: 1102.0ms renderer=238.5MiB
+  FEAT-SKEW-COLS-2X320 sample 4/5: 1529.2ms renderer=238.6MiB
+  FEAT-SKEW-COLS-2X320 sample 5/5: 1144.6ms renderer=238MiB
+[perf-matrix] FEAT-SKEW-COLS-2X320 [128-512] P95=1529.2ms max=1529.199999999255ms renderer=238.6MiB tree=1047.3MiB combo=strict-2400ms-512MiB pass=true
+  BATCH-002 sample 1/5: 1466.3ms renderer=235.5MiB
+  BATCH-002 sample 2/5: 1848.8ms renderer=235.2MiB
+  BATCH-002 sample 3/5: 1741.2ms renderer=238.5MiB
+  BATCH-002 sample 4/5: 1466.6ms renderer=235.4MiB
+  BATCH-002 sample 5/5: 1001.8ms renderer=234.9MiB
+[perf-matrix] BATCH-002 [128-512] P95=1848.8ms max=1848.7999999970198ms renderer=238.5MiB tree=1038.3MiB combo=strict-2400ms-512MiB pass=true
+[perf-matrix] OVERALL passed=true; report=reports/performance-matrix.json

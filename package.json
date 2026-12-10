@@ -1,0 +1,35 @@
+{
+  "name": "gsb-braille-proof-layout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "盲文校对稿点阵表格排版与印前复核台：声明归并、冲突裁决、批注挂接、双视口几何稳定与公开产物零暴露",
+  "scripts": {
+    "gen:corpus": "node scripts/generate-corpus.mjs",
+    "sync:data": "node scripts/sync-public-data.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5188 --strictPort",
+    "build": "npm run sync:data && tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "audit:corpus": "node scripts/audit-corpus.mjs",
+    "audit:release": "node scripts/audit-release.mjs",
+    "serve:public": "node scripts/serve-public.mjs 4188",
+    "e2e": "node scripts/e2e-browser.mjs",
+    "perf:matrix": "node scripts/perf-matrix.mjs",
+    "verify": "node scripts/verify-all.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.65.2",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

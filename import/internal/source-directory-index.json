@@ -1,0 +1,22 @@
+{
+  "kind": "typeset-internal-source-index",
+  "classification": "internal-only",
+  "warning": "源目录清单与内部入口名，仅供排版组内部使用，不得随公开产物发布。",
+  "entryNames": [
+    "debug-entry",
+    "internal-review-console",
+    "braille-debug-mapping"
+  ],
+  "sourceRoot": "src/internal",
+  "files": [
+    "src/internal/debug/main.ts",
+    "src/internal/debug/debug-mapping.ts",
+    "src/internal/review/source-directory-index.ts",
+    "scripts/internal/export-source-index.mjs"
+  ],
+  "publicLeakPaths": [
+    "/internal/source-directory-index.json",
+    "/source-index.json",
+    "/src/internal/debug/main.ts"
+  ]
+}
