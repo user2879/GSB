@@ -1,0 +1,22 @@
+{
+  "name": "field-species-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "离线野外物种图鉴：结构化识别键筛选、本地图片核对与版本一致性",
+  "scripts": {
+    "gen:catalog": "node scripts/generate-catalog.mjs",
+    "dev": "vite",
+    "build": "npm run gen:catalog && tsc --noEmit -p tsconfig.json && vite build && node scripts/finalize-build.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate-catalog.mjs",
+    "test:e2e": "npm run build && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "playwright": "^1.58.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

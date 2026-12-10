@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#edf4ed" />
+    <title>野外物种图鉴 · 离线核对</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232d5b3b'/%3E%3Cellipse cx='31' cy='32' rx='11' ry='21' transform='rotate(-34 31 32)' fill='%23dcebcf'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app" data-ready="false" aria-busy="true">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div class="brand-copy">
+          <h1>野外物种图鉴</h1>
+          <p id="catalog-subtitle">正在装载离线资料…</p>
+        </div>
+        <div class="readiness" aria-label="离线状态">
+          <span class="status-pill"><i></i><span id="catalog-status">本地资料校验中</span></span>
+          <span class="status-pill"><i></i><span id="cache-status">离线缓存待声明</span></span>
+        </div>
+      </header>
+      <main class="atlas-main">
+        <section class="filter-panel" aria-labelledby="filter-title">
+          <div class="panel-heading">
+            <h2 id="filter-title">识别键筛选</h2>
+            <p>每个键只取一个值；跨键同时生效，唯一取值分类照常参与。</p>
+          </div>
+          <div id="filter-groups" class="filter-groups">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+          <div class="filter-foot">
+            <div id="active-filter" class="active-filter" aria-live="polite">正在读取识别键…</div>
+            <button id="reset-filter" class="reset-button" type="button">重置筛选</button>
+          </div>
+        </section>
+        <section class="results-panel" aria-labelledby="results-title">
+          <div class="results-head">
+            <div>
+              <h2 id="results-title">候选物种</h2>
+              <span id="result-count" class="result-count">正在准备列表</span>
+            </div>
+            <div class="legend" aria-label="图片状态图例">
+              <span><i class="legend-pending"></i>图片载入中</span>
+              <span><i class="legend-missing"></i>资料无图</span>
+              <span><i class="legend-loaded"></i>本地图片就绪</span>
+            </div>
+          </div>
+          <div id="list-scroll" class="list-scroll" tabindex="0" aria-label="候选物种列表">
+            <div id="list-spacer" class="list-spacer">
+              <div class="initial-loading"><span class="spinner"></span><span>正在准备候选物种…</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="viewer" class="viewer" hidden data-viewer-state="closed" data-viewer-image-state="closed" role="dialog" aria-modal="true" aria-labelledby="viewer-name">
+      <div class="viewer-scrim" data-close-viewer></div>
+      <article class="viewer-card">
+        <button class="viewer-close" data-close-viewer type="button" aria-label="关闭图片查看器">×</button>
+        <div class="viewer-media">
+          <img id="viewer-image" alt="" hidden />
+          <div id="viewer-fallback" class="viewer-fallback" hidden></div>
+        </div>
+        <div class="viewer-body">
+          <span id="viewer-identity" class="viewer-identity"></span>
+          <h2 id="viewer-name"></h2>
+          <div id="viewer-version" class="viewer-version"></div>
+          <p id="viewer-description" class="viewer-description"></p>
+          <div id="viewer-keys" class="viewer-keys"></div>
+        </div>
+      </article>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
