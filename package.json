@@ -1,0 +1,22 @@
+{
+  "name": "nursery-observation-deck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "水产育苗车间观察台：多时段、池批次、水色健康色阶与阶段符号的本地静态巡视界面",
+  "scripts": {
+    "gen:data": "node scripts/generate-data.mjs",
+    "dev": "vite",
+    "build": "npm run gen:data && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "test:e2e": "npm run build && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "playwright": "^1.58.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
