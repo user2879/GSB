@@ -1,0 +1,378 @@
+@font-face {
+  font-family: "Device Console CJK";
+  src: url("/assets/wqy-microhei-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #17202b;
+  --muted: #536274;
+  --paper: #f7f8fa;
+  --surface: #ffffff;
+  --line: #cfd7e1;
+  --accent: #145c8e;
+  --accent-soft: #e7f2fa;
+  --warning: #8a4b00;
+  --warning-soft: #fff4e2;
+  font-family: "Device Console CJK", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #f0a400;
+  outline-offset: 3px;
+}
+
+strong,
+b {
+  font-weight: 750;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+mark {
+  padding: 0 0.12em;
+  border-radius: 0.15em;
+  background: #fff1a8;
+  color: inherit;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-header__inner,
+main,
+.site-footer__inner {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.site-header__inner {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.site-brand {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-thickness: 0.16em;
+}
+
+main {
+  padding-block: 28px 54px;
+}
+
+.breadcrumbs {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.breadcrumbs li {
+  display: inline;
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-inline: 0.55em;
+  color: #8793a1;
+}
+
+.device-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 5vw, 44px);
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--accent);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: linear-gradient(135deg, var(--accent-soft), transparent 58%);
+  box-shadow: 0 10px 32px rgb(23 32 43 / 8%);
+}
+
+.device-hero h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.device-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+.device-hero__meta div {
+  display: flex;
+  gap: 8px;
+}
+
+.device-hero__meta dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.device-hero__meta dd {
+  margin: 0;
+}
+
+.section-card {
+  margin-top: 24px;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.section-card > :first-child {
+  margin-top: 0;
+}
+
+.section-card h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.3;
+}
+
+.section-card h3 {
+  margin: 1.6em 0 0.55em;
+  font-size: 1.12rem;
+}
+
+.section-card h4 {
+  margin: 1.35em 0 0.45em;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.section-card p {
+  max-width: 78ch;
+}
+
+.note {
+  padding: 12px 16px;
+  border-left: 4px solid var(--warning);
+  background: var(--warning-soft);
+  color: #54330b;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overscroll-behavior-inline: contain;
+}
+
+.parameter-table,
+.overview-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.parameter-table caption,
+.overview-table caption {
+  padding: 12px 14px;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: left;
+}
+
+.parameter-table th,
+.parameter-table td,
+.overview-table th,
+.overview-table td {
+  padding: 11px 13px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.parameter-table thead th,
+.overview-table thead th {
+  border-top: 0;
+  background: #edf2f7;
+  color: #273547;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.parameter-table tbody th,
+.overview-table tbody th {
+  width: 18%;
+  background: #fbfcfd;
+  color: #273547;
+  white-space: nowrap;
+}
+
+.parameter-table tbody tr:nth-child(even) td,
+.overview-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.link-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.25rem;
+}
+
+.link-list li::marker {
+  color: var(--accent);
+}
+
+.page-id {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.site-footer__inner {
+  padding-block: 22px;
+}
+
+@media (max-width: 640px) {
+  .site-header__inner,
+  main,
+  .site-footer__inner {
+    width: min(100% - 24px, 1120px);
+  }
+
+  .site-header__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  .site-nav ul {
+    gap: 6px 14px;
+  }
+
+  main {
+    padding-block: 18px 36px;
+  }
+
+  .device-hero,
+  .section-card {
+    border-radius: 10px;
+  }
+
+  .section-card {
+    padding: 18px 15px;
+  }
+
+  .parameter-table,
+  .overview-table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 0.82rem;
+  }
+
+  .parameter-table th,
+  .parameter-table td,
+  .overview-table th,
+  .overview-table td {
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .parameter-table thead th,
+  .parameter-table tbody th,
+  .overview-table thead th,
+  .overview-table tbody th {
+    white-space: normal;
+  }
+
+  .parameter-table tbody th,
+  .overview-table tbody th {
+    width: 19%;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .breadcrumbs {
+    display: none;
+  }
+
+  main {
+    width: 100%;
+    padding: 0;
+  }
+
+  .section-card,
+  .device-hero {
+    border-color: #999;
+    box-shadow: none;
+  }
+}
+:root {

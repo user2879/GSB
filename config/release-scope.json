@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "release": "2026.12.11-r1",
+  "description": "发布组维护的对外发布范围。publicPatterns 之外、或同时命中 internalPatterns 的资源默认收敛。",
+  "publicPatterns": [
+    "/index.html",
+    "/configuration.html",
+    "/devices/*.html",
+    "/assets/shared.css",
+    "/assets/device-console.js",
+    "/assets/public-mark.svg",
+    "/assets/wqy-microhei-subset.woff2"
+  ],
+  "internalPatterns": [
+    "/**/*.map",
+    "/internal/**",
+    "/assets/internal-preview.js",
+    "/assets/zero-reference.css",
+    "/build-manifest.json"
+  ],
+  "debugArtifacts": [
+    "/**/*.map"
+  ],
+  "internalAddressPrefixes": [
+    "{{BUILD_ROOT}}/",
+    "/internal/",
+    "https://preview.internal.example/"
+  ],
+  "internalPreviewEntries": [
+    "/internal/preview/calibration.html"
+  ],
+  "fallbacks": {
+    "/internal/preview/calibration.html": "/configuration.html#calibration",
+    "/assets/public-mark.svg": "/assets/public-mark.svg"
+  }
+}

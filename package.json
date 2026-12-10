@@ -1,0 +1,33 @@
+{
+  "name": "device-console-publication",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "设备控制说明站的生产构建、出站公开面判定与浏览器一致性验收",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:80": "node scripts/build.mjs --pages 80",
+    "build:200": "node scripts/build.mjs --pages 200",
+    "publish": "node scripts/publish.mjs",
+    "release": "node scripts/build.mjs && node scripts/publish.mjs",
+    "start": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "verify": "node scripts/verify-browser.mjs",
+    "report": "node scripts/report.mjs",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test": "node scripts/acceptance.mjs",
+    "acceptance": "node scripts/acceptance.mjs"
+  },
+  "dependencies": {
+    "parse5": "^7.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "playwright": "1.65.2",
+    "typescript": "^5.8.0"
+  }
+}
