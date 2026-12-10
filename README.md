@@ -19,3 +19,68 @@
 
 验收：
 400 至 800 条、两视口下脚本执行与清单外请求为 0，落成与归属逐条一致，公开产物无调试映射或内部路径，各项指标共同达标。
+
+---
+
+## 交付实现
+
+本工作区已补齐为可直接构建、只读托管的前端工程。运行时没有框架依赖，生产环境的脚本与样式保持很小的首屏体积；工况正文使用上下文安全的模板展开、白名单 IR 和逐节点 DOM 构建，不把资料文本二次解释成可执行 HTML。
+
+### 运行命令
+
+```bash
+npm install
+npm run gen:corpus      # 可选：重新生成可复现的 480 条演示语料
+npm run build           # 同步数据、类型检查、生产构建到 dist/
+npm run serve           # 在 127.0.0.1:4173 只读托管 dist/
+npm test                # Vitest：安全展开、重复属性、主机策略、结构保留
+npm run audit:release   # 扫描 dist/ 的映射、内部路径、体积和预算
+npm run verify:browser  # 真实 Chromium 两视口验收
+npm run verify          # 串行执行以上全部检查
+```
+
+### 数据与落成规则
+
+- 语料入口为 `data/work-conditions.source.json`，也可用 `WORK_CONDITIONS_FILE` 指向其他文件。主机清单入口为 `data/host-allowlist.json`，也可用 `HOST_ALLOWLIST_FILE` 覆盖。
+- 构建前，`scripts/prepare-data.mjs` 把语料与主机清单同步到 `public/data/`。运行时只通过同源 `fetch` 读取，不请求外部数据接口。
+- 模板占位支持 `{{opening}}`、`{{waterLevel}}` 等形式，键名大小写不敏感；占位值可以继续引用占位，嵌套上限为 12 层。正文上下文与属性值上下文分别转义，占位值不能创建标签、属性、事件处理器或协议地址。
+- 重复属性遵循浏览器 HTML 解析规则：同名属性首次出现者生效，后续声明被忽略。`class`、`title` 及不同大小写的同名属性都按这一规则处理。
+- 安全白名单保留列表、嵌套列表、表格、单元格合并声明和常见行内强调；未知但无害的包装元素解包留文，`script`、`style`、`iframe`、`svg`、`object`、`embed`、表单控件、事件属性、`style` 属性与嵌入内容在进入 DOM 前移除。
+- 图片和链接分别使用 `imageHosts`、`linkHosts` 精确主机匹配；不进行子域或后缀匹配，带用户信息、非默认端口或非 HTTP(S) 协议的地址一律拒绝。`sameOriginImagePrefixes` 只允许明确列出的同源图片目录与图片扩展名。
+- 规范格式与字段别名见 `data/README.md`。语料期望结果保存在 `data/expected-corpus.json`，浏览器验收逐条核对卡片来源、声明文字、必需属性、重复属性、空条目、单文本节点与结构最低保留量。
+
+### 看板呈现
+
+- 每张卡片在开度与水位两个读数下分别显示该条目的资料来源编号与位置；卡片头部再次显示完整来源标记。内容重复的条目仍使用各自唯一的来源键，不会被去重。
+- 卡片头部、两列读数区和操作提示区使用固定高度与同一间距。1366×768 与 480×900 两视口下，提示区相对卡片顶部的实测偏差为 0.06 px。
+- 语料规模超过 900,000 字符时，全部卡片、单元格和结构仍保留在 DOM 中，正文分区启用标准 `content-visibility` 延迟排版；首帧就绪后逐批转为完整排版，避免一次长任务，也避免滚动时因估算高度产生位移。较小的语料一次完成排版。
+- 中文字体随构建产物自托管为 `public/fonts/wqy-microhei.woff2`（文泉驿微米黑，Apache-2.0 或 GPLv3+ 字体例外；版权与许可见 `public/fonts/LICENSE-WQY-MicroHei.txt`）。页面不依赖系统 CJK 字体或外部字体 CDN。
+- 生产入口带严格 CSP：只允许同源脚本/样式/连接，禁止内联脚本、内联样式、对象、框架、Worker 和不明确的 base URI；服务器另加 `X-Frame-Options: DENY`、`nosniff`、`no-referrer` 和只读 GET/HEAD 限制。
+
+### 构建与发布范围
+
+- Vite 生产构建关闭 sourcemap、关闭 CSS 拆分并固定为无调试入口的资源命名；`dist/` 只包含页面、哈希脚本/样式、语料、主机清单、示意图、图标和自托管字体。
+- `scripts/audit-release.mjs` 会拒绝任何 `*.map`、调试命名文件、构建机绝对目录、内部预览入口、`sourceMappingURL` 或内联脚本/样式，并检查 40 MiB 总产物和首屏 JS+CSS 预算。
+- `scripts/serve.mjs` 只响应 GET/HEAD，不提供目录列表，未知路径返回 404；文本资源按 `gzip` 传输。
+
+### 实测结果
+
+以下数据由 `npm run verify` 在当前 480 条语料上生成。800 条边界回归另存于 `reports/browser-verification-800.json`。
+
+| 项目 | 1366×768 | 480×900 |
+| --- | ---: | ---: |
+| 渲染卡片 | 480 | 480 |
+| 内容触发脚本/对话框 | 0 / 0 | 0 / 0 |
+| 外部请求 / 清单外请求 | 0 / 0 | 0 / 0 |
+| 落成差异 / 重复属性差异 | 0 / 0 | 0 / 0 |
+| 导航至可交互 | 约 1.1–1.4 s | 约 1.1–1.8 s |
+| 稳态 JS 堆 | 约 5 MiB | 约 5 MiB |
+| 初始及浏览累计 CLS | 0 | 0 |
+| 卡片到提示区位置偏差 | 0.06 px | 0.06 px |
+
+当前构建首屏 JS+CSS 约 30 KiB（gzip 约 10 KiB），总 `dist/` 约 3 MiB；Source map、绝对构建目录和内部预览入口命中均为 0。完整机器可读结果见：
+
+- `reports/browser-verification.json`
+- `reports/release-audit.json`
+- `reports/corpus-summary.json`
+- `reports/board-1366x768.png`、`reports/board-480x900.png`

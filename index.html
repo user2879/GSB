@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="流域闸站只读调度看板：开度、水位与操作提示" />
+    <title>流域闸站只读调度看板</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preload" href="./data/work-conditions.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="./fonts/wqy-microhei.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  </head>
+  <body>
+    <a class="skip-link" href="#board">跳到工况清单</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <p class="site-kicker">流域闸站值班室 · 对外只读</p>
+        <h1>闸位工况调度看板</h1>
+        <p class="site-lede">开度、水位与操作提示按资料方来源编号及位置逐条展示，不提供编辑、脚本或外部调试入口。</p>
+      </div>
+    </header>
+    <main id="board" class="board" tabindex="-1">
+      <p class="loading" id="loading">正在核对并载入工况条目…</p>
+      <div id="cards" class="cards"></div>
+      <div id="summary" class="summary" aria-live="polite"></div>
+    </main>
+    <footer class="site-footer">
+      <p>公开只读看板 · 条目来源与位置均以资料方编号为准</p>
+    </footer>
+    <noscript>本看板需要浏览器脚本完成安全渲染；页面不会从工况内容执行任何脚本。</noscript>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
