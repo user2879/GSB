@@ -1,0 +1,94 @@
+{
+  "records": 4000,
+  "batch_size": 32,
+  "batching": {
+    "batch_sizes_observed": [
+      32
+    ],
+    "max_batch_size_observed": 32,
+    "max_padded_length": 1536,
+    "average_input_length": 512.0
+  },
+  "comparison": {
+    "reference_available": true,
+    "reference_records": 4000,
+    "report_records": 4000,
+    "status_mismatch_count": 0,
+    "status_mismatch_ratio": 0.0,
+    "status_mismatch_limit": 0.001,
+    "status_limit_pass": true,
+    "max_confidence_abs_diff": 3.3306690738754696e-16,
+    "confidence_limit": 0.0001,
+    "confidence_limit_pass": true,
+    "max_pooled_abs_diff": 3.3306690738754696e-16,
+    "pooled_limit": 0.0001,
+    "pooled_limit_pass": true,
+    "undefined_pooled_pairs": 4,
+    "identity_mismatch_count": 0,
+    "identity_correct": true,
+    "missing_from_report": [],
+    "extra_in_report": [],
+    "status_mismatches": [],
+    "identity_mismatches": []
+  },
+  "mask_audit": {
+    "valid_positions_total": 1538129,
+    "valid_positions_used": 1538129,
+    "effective_position_coverage": 1.0,
+    "non_effective_positions_counted": 0,
+    "devices_with_non_effective_positions_counted": 0,
+    "missing_positions_excluded": 509871,
+    "padding_positions_excluded": 710432,
+    "truncated_positions": 0,
+    "substituted_positions": 0,
+    "devices_dropped": 0,
+    "devices_padded_with_other_device_values": 0
+  },
+  "follow_up": {
+    "direct": 998,
+    "review": 2995,
+    "undecidable": 7,
+    "total": 4000,
+    "sum_matches_input": true
+  },
+  "resource": {
+    "elapsed_seconds": 3.456671855999957,
+    "peak_rss_mib": 59.30859375,
+    "limits": {
+      "band": "average_length_512",
+      "primary": {
+        "seconds": 120.0,
+        "peak_rss_mib": 384.0
+      },
+      "relaxed_memory_high_seconds": 150.0,
+      "tight_time_memory_mib": 300.0,
+      "tight_time_seconds": 90.0
+    },
+    "pass": {
+      "base_pass": true,
+      "relaxed_memory_band_pass": false,
+      "fast_time_band_pass": true,
+      "any_allowed_combination_pass": true
+    }
+  },
+  "pass": true,
+  "benchmark": {
+    "devices": 4000,
+    "target_average_length": 512,
+    "actual_average_length": 512.0,
+    "batch_size": 32,
+    "corpus": {
+      "records": 4000,
+      "total_positions": 2048000,
+      "total_valid_positions": 1538129,
+      "average_length": 512.0,
+      "min_length": 0,
+      "max_length": 1536,
+      "sha256": "c7e2c71c218c7f7a249da92fdac7e95f467f76177fb964aeabbfee44635a064a",
+      "path": "artifacts/bench_512/corpus_512.jsonl"
+    },
+    "reference": "artifacts/bench_512/reference_512.jsonl",
+    "report": "artifacts/bench_512/report_512.json",
+    "wall_seconds_including_generation_and_reference": 9.38033397199979
+  }
+}

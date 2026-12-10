@@ -1,19 +1,149 @@
-状态监测算法员维护一条按期运行的批量推断流水线：把车间设备的振动周期序列按批送入一套固定结构与固定权重、只做前向计算的状态判别模型，输出每台设备本巡检时段的状态判定与置信度，分析员据这份结果决定哪些设备要安排上门复核。此前分析员是按设备逐条送推断的，后来因为设备数涨到数千、逐条调用太慢，改成了同批拼接推断。改完以后问题集中暴露出来：同一台设备在不同批里的判定开始整体偏移，缺测段落在序列首部的设备和落在尾部的设备偏移方向还相反；整段缺测以及只采到一个有效周期的设备被安安静静判成了某个具体状态，分析员照清单去现场却发现设备根本没采到数据；平均序列长度抬到两千个周期时，一批要等几分钟才出结果，观察进程时内存还在往上走。监测组手里还留着一份早先逐条单样本口径跑出来的逐设备判定与池化统计，作为对照材料，分析员现在既定的要求是：新的批量口径必须能和这份旧口径逐台对上，同时长序列批次也得在可接受的等待与内存内跑完。
+# vibstate：设备振动周期批量状态判别器
 
-运行条件：
-运行环境为 Linux（WSL Ubuntu），Python 解释器可用，PyTorch 与 NumPy 已可用，无需另行配置外部服务。
-输入为本地工作区中符合题面定义的设备振动语料与固定权重模型配置，以及监测组早先逐条单样本口径取得的逐设备判定与池化统计对照结果；这些资料均由本地文件读取。
-资源条件为可用内存不超过 1 GiB，运行时间按题目给出的两档负载计，不依赖网络、GPU 或外部账号。
+`vibstate` 是一条本地、确定性、仅前向的批量推断流水线。它把每台设备一个巡检时段的振动周期序列按批送入固定结构、固定权重的状态判别模型，输出按 `(device_id, inspection_period)` 稳定归属的状态、置信度、池化值及待跟进清单。
 
-业务要求：
-1. 在批次规模 8 至 64、序列长度覆盖整段缺测、仅一个有效周期、数十至数千个周期的语料上，批量推断给出的逐设备状态判定与逐条单样本口径对照结果不一致的设备占比不超过 0.1%，同批设备的置信度绝对差不超过 1e-4；这两项须在同一批次配置下同时成立，任一单项达标不得以另一项越界为代价。
-2. 逐设备池化值（该设备全部有效周期的聚合量）与旧口径对应设备的绝对差不超过 1e-4，且序列长度从数十增至数千、缺测段分别位于首部、中部与尾部时该界限均成立；不得靠截短长序列尾部、丢弃短序列或以同批其他设备的值补位来取得该结果，被丢弃或补位的设备数为 0。
-3. 缺测位置与为凑齐同批长度而补齐的位置一律不进入池化、归一化与置信度统计，有效位置覆盖率为 100%，被计入统计的非有效位置数为 0；该结果在缺测段位于首部、中部、尾部以及同批混排长短序列时都成立。
-4. 每条输出的状态判定与置信度按设备编号与巡检时段归属的正确率为 100%，设备编号重复出现或相邻编号前缀相同时不得串台；整段缺测与仅一个有效周期的设备在输出中以不可判状态出现，被判成任一具体状态或被归到相邻设备的设备数为 0。
-5. 在 4000 台设备、平均序列长度 512、批规模 32 的负载下整批推断耗时不超过 120 s 且进程峰值常驻内存不超过 384 MiB；平均序列长度升至 2048 时耗时上限放宽至 300 s、峰值内存上限放宽至 640 MiB；两个档位下前四条要求的数值与归属界限均不放宽。
-6. 峰值常驻内存处于对应档位上限 80% 至 100% 区间时，512 长度档整批耗时 150 s 以内、2048 长度档 380 s 以内仍属达标；对应档位耗时分别低于 90 s 与 220 s 时，峰值常驻内存不超过 300 MiB 与 480 MiB；任一组结果组合均须同时满足判定不一致占比与置信度差、掩码统计口径的界限。
-7. 同一语料在任意批次规模与序列投送顺序下，逐设备状态判定与按设备编号、巡检时段的归属差异数为 0，池化值之间的绝对差不超过 1e-4，且不得通过丢弃、截断或合并设备记录取得该一致性。
-8. 整批结果按设备归集为待跟进清单，每台设备给出设备编号、巡检时段、状态判定与置信度，清单中可直接处理的设备数、需复核的设备数与不可判设备数之和等于语料中的设备总数；同时给出不可判设备与计入统计的非有效位置所属设备的明细，分析员据此区分补采与复核。
+组件只依赖 Python 3.10+ 与 NumPy，不需要网络、GPU、数据库或外部账号。默认把 BLAS/OMP 数值线程限制为 1，以稳定控制峰值常驻内存；显式设置同名环境变量可覆盖该默认值。
 
-验收：
-判定不一致占比、置信度与池化偏差、掩码与归属结果在两档负载下同时成立，长序列档的耗时与峰值内存按允许组合达标。
+## 快速开始
+
+```bash
+python -m vibstate all --root . --batch-size 32
+python -m pytest -q
+```
+
+`all` 会生成固定权重模型、覆盖边界条件的样例语料、逐条单样本参考结果和批量推断报告。也可分步执行：
+
+```bash
+python -m vibstate init-model --out model
+python -m vibstate generate --kind sample --out data/sample
+python -m vibstate reference \
+  --corpus data/sample/corpus.jsonl \
+  --config model/model_config.json \
+  --out data/sample/reference.jsonl
+python -m vibstate run \
+  --corpus data/sample/corpus.jsonl \
+  --config model/model_config.json \
+  --reference data/sample/reference.jsonl \
+  --out artifacts/sample_report.json \
+  --batch-size 32
+```
+
+两档完整资源验证：
+
+```bash
+python -m vibstate benchmark --out artifacts/bench_512 \
+  --devices 4000 --average-length 512 --batch-size 32
+
+python -m vibstate benchmark --out artifacts/bench_2048 \
+  --devices 4000 --average-length 2048 --batch-size 32
+```
+
+`benchmark` 在独立子进程中执行纯推断并记录该进程的耗时与 `ru_maxrss`，因此生成语料、生成参考结果和比较清单不会被误算进推理资源指标。
+
+## 输入语料
+
+语料为 UTF-8 JSONL，一行对应一条设备巡检记录。规范字段如下：
+
+```json
+{
+  "device_id": "DEV-000017",
+  "inspection_period": "2026-12-11T00:00/2026-12-11T04:00",
+  "values": [1.23, 1.19, null, 1.25],
+  "mask": [true, true, false, true]
+}
+```
+
+- `device_id`：设备编号，按原字符串保存，不做前缀拆分。
+- `inspection_period`：巡检时段标识，与设备编号共同构成默认稳定身份。
+- `values`：按物理周期位置排列的一维振动值。缺测位置可为 `null` 或数值，但必须与 `mask` 对齐。
+- `mask`：一维布尔或 0/1 数组。`false` 为缺测；没有 `mask` 时以 `values` 中有限值推断有效位。
+- `record_id`：可选。若同一 `(device_id, inspection_period)` 确实存在多条独立记录，必须提供唯一 `record_id`，防止静默合并。
+- `missing_spans` / `missing_indices`：可选，分别用半开区间 `[start, end)` 或下标进一步声明缺测；它们只会把位置标为无效，不能把无效位置重新标为有效。
+- `values_path` / `mask_path`：可选，相对于语料文件目录的 `.npy` 或单数组 `.npz` 路径。
+
+解析器也接受常见别名（例如 `sequence`、`valid_mask`、`period_id`），方便接入已有导出文件。重复且无法区分的稳定身份会直接报错，不会把两条设备记录合并。
+
+## 固定模型
+
+`model/model_config.json` 与 `model/weights.npz` 固定结构和权重。模型只做前向计算：
+
+1. 仅在每台设备自己的有效周期上计算均值、标准差与相邻周期差分；缺测和批内补齐不参与任何归一化统计。
+2. 每个有效位置形成 6 维特征，经固定投影与 `tanh` 得到隐表示。
+3. 对有效位置做掩码均值池化，与有效周期上的均值/标准差一起进入固定线性分类头。
+4. 稳定 softmax 得到状态概率与置信度。
+5. 有效周期少于 2 个时不执行任何“猜一个类别”的替代，统一输出 `state = "undecidable"`、`status = "undecidable"`、`confidence = 0.0`。
+
+权重文件同时受 SHA-256 和数组内容摘要校验。加载后数组只读，推理过程不更新参数。
+
+## 掩码与池化口径
+
+批处理会把变长序列补齐到批内最大长度，但补齐值在以下所有环节之前已被掩码排除：
+
+- 逐设备均值、方差和标准化；
+- 相邻周期差分与特征投影；
+- 隐表示池化；
+- 置信度与状态统计。
+
+因此批大小、同批长短混排和投送顺序不会改变单台设备的结果。报告中的关键审计项包括：
+
+- `effective_position_coverage = 1.0`：全部有效位置都参与池化；
+- `non_effective_positions_counted = 0`：缺测位与补齐位计入统计的数量为 0；
+- `devices_dropped = 0`、`truncated_positions = 0`、`substituted_positions = 0`：不丢设备、不截长序列、不用邻设备值补位；
+- `padding_positions_excluded` / `missing_positions_excluded`：被排除的补齐位和缺测位数量；
+- `invalid_positions_counted_by_device = []`：若存在违规，逐设备列出；
+- `undecidable_devices`：整段缺测和仅一个有效周期的设备明细。
+
+## 输出
+
+`run` 生成完整 JSON 报告，主要字段：
+
+- `results`：逐设备结果，含 `device_id`、`inspection_period`、`record_key`、`state`/`status`、`confidence`、`pooled_value`、`valid_cycles`、`ignored_invalid_positions`、`decision` 等；
+- `follow_up`：`direct`、`review`、`undecidable` 三类计数及总和校验；
+- `follow_up_list`：每台设备的编号、巡检时段、状态、置信度与处理分类；
+- `undecidable_devices`：不可判设备明细，供分析员安排补采；
+- `invalid_positions_counted_by_device`：计入统计的非有效位置所属设备明细，正常应为空；
+- `mask_audit`：有效位置覆盖率、补位/缺测排除量与丢弃/截断/补位审计；
+- `comparison`：相对逐条单样本参考口径的状态不一致数/占比、最大置信度差、最大池化值差和身份错配数；
+- `resource`：纯推断耗时、进程峰值 RSS 及允许资源组合判定；
+- `model`：模型结构、权重摘要和只前向标记。
+
+设备结果按 `(device_id, inspection_period, record_id, record_key)` 的稳定顺序输出。相同语料在不同批规模或投送顺序下，按稳定键比较的逐设备结果一致。
+
+## 命令摘要
+
+| 命令 | 作用 |
+| --- | --- |
+| `python -m vibstate init-model` | 生成固定结构与固定权重 |
+| `python -m vibstate generate` | 生成边界样例或 4000 台基准语料 |
+| `python -m vibstate reference` | 逐条、无补齐地生成旧口径参考 |
+| `python -m vibstate run` | 流式批推断、对齐参考并输出报告 |
+| `python -m vibstate compare` | 将已有报告逐设备对照参考 |
+| `python -m vibstate verify` | 复核报告的资源、掩码、归属和数值界限 |
+| `python -m vibstate benchmark` | 在独立进程跑完整资源档并写摘要 |
+| `python -m vibstate all` | 一键生成样例、参考、批量报告 |
+
+## 目录
+
+```text
+vibstate/
+  schema.py        语料解析、稳定身份、重复身份拒绝
+  model.py         固定权重加载、批量/单样本前向、不可判规则
+  pipeline.py      流式批处理、参考比较、掩码审计、待跟进清单
+  generate.py      确定性边界样例与资源档语料
+  cli.py           命令行入口
+model/             固定模型配置与权重
+data/sample/       边界样例语料与逐条参考结果
+tests/             验收测试
+artifacts/         样例报告、两档基准摘要与报告
+```
+
+## 实测结果
+
+当前实现的两档结果如下，完整数据见 `artifacts/bench_512/summary_512.json`、`artifacts/bench_2048/summary_2048.json` 和 `VERIFICATION.md`：
+
+| 负载 | 纯推断耗时 | 峰值 RSS | 状态不一致 | 最大置信度差 | 最大池化差 | 有效覆盖率 | 非有效位计入 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4000 台 / 平均 512 / 批 32 | 3.46 s | 59.3 MiB | 0 | 3.4e-16 | 3.4e-16 | 100% | 0 |
+| 4000 台 / 平均 2048 / 批 32 | 14.20 s | 130.6 MiB | 0 | 7.8e-16 | 8.9e-16 | 100% | 0 |
+
+两档均落在“耗时低位、内存低位”的允许组合内，且判定、置信度、池化、掩码与归属界限同时成立。

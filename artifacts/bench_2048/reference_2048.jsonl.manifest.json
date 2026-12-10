@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reference_kind": "single_record_no_padding",
+  "model": {
+    "model_id": "vibstate-fixed-20261211",
+    "architecture": "feature-projection -> masked-mean-pool -> linear-head",
+    "feature_dim": 6,
+    "hidden_dim": 24,
+    "num_states": 4,
+    "class_names": [
+      "normal",
+      "imbalance",
+      "loose_mount",
+      "overheat"
+    ],
+    "min_valid_cycles": 2,
+    "direct_confidence": 0.45,
+    "review_margin": 0.05,
+    "data_scale": 10.0,
+    "forward_only": true,
+    "weights_sha256": "fe82e0f48630ee2c5e438796c387a5ba5a8972231afa167dfd8aa0136c6e2383",
+    "weights_digest": "91f34c8b1920d7bca388f52f4e0fc9d7ce9fb7bfc96be02dc44abb3de06320eb"
+  },
+  "corpus": "artifacts/bench_2048/corpus_2048.jsonl",
+  "records": 4000,
+  "max_valid_cycles": 4912,
+  "output": "artifacts/bench_2048/reference_2048.jsonl"
+}

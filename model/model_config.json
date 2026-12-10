@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model_id": "vibstate-fixed-20261211",
+  "architecture": "feature-projection -> masked-mean-pool -> linear-head",
+  "forward_only": true,
+  "weights_path": "weights.npz",
+  "weights_sha256": "fe82e0f48630ee2c5e438796c387a5ba5a8972231afa167dfd8aa0136c6e2383",
+  "weights_digest": "91f34c8b1920d7bca388f52f4e0fc9d7ce9fb7bfc96be02dc44abb3de06320eb",
+  "seed": 20261211,
+  "feature_dim": 6,
+  "hidden_dim": 24,
+  "num_states": 4,
+  "class_names": [
+    "normal",
+    "imbalance",
+    "loose_mount",
+    "overheat"
+  ],
+  "min_valid_cycles": 2,
+  "direct_confidence": 0.45,
+  "review_margin": 0.05,
+  "data_scale": 10.0,
+  "mask_semantics": {
+    "normalisation": "per-device, valid positions only",
+    "pooling": "masked mean over valid positions only",
+    "padding": "excluded before projection and pooling",
+    "missing": "excluded from every statistic"
+  }
+}
