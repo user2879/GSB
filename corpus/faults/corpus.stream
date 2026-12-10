@@ -1,0 +1,29 @@
+FULL|BAD-1|t|r|d|m
+bad = x\q
+#-----
+FULL|OK-AFTER-1|2026-12-11T22:00:00Z|10h00m|+10d00m|20.00
+k = alive
+#-----
+FULL|BAD-2|t|r|d|m
+lone = \uD800 tail
+#-----
+UPD|BAD-3||||
+lone = \uDC00
+#-----
+FULL|BAD-4|t|r|d|m
+ = novalue
+#-----
+FULL|BAD-5|t|r|d|m
+ke	y = v
+#-----
+FULL|BAD-6|t|r|d|m
+k = v
+FULL|OK-AFTER-2|2026-12-11T22:10:00Z|11h00m|+11d00m|19.50
+k = resynced
+#-----
+WEIRD|BAD-7|garbage
+k = v
+#-----
+FULL|OK-AFTER-3|2026-12-11T22:20:00Z|12h00m|+12d00m|18.80
+k = fine
+#-----
