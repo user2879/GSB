@@ -20,3 +20,94 @@ Chromium 可用，视口条件覆盖 480×900 与 1280×800。
 
 验收：
 长文本谱粘贴须满足首句可见、静默期与交互响应分档界限，乐句与练习进度对应无误。
+
+---
+
+## 交付实现
+
+本仓库现为一版可直接托管的合奏练习页。页面使用纯 TypeScript + Vite，无运行时框架依赖；
+练习进度、短谱与 400 KiB 回归谱都保存在本地，构建后由同仓静态服务直接托管。
+
+### 运行
+
+```bash
+npm install
+npm test                 # 解析、连音、长单行、进度保持与缺失进度单测
+npm run build            # 同步 data/ 到 public/data/，类型检查并构建到 dist/
+# 终端 A：静态托管 dist/
+npm run serve            # http://127.0.0.1:5179/
+# 终端 B：真实 Chromium 验收
+npx playwright install chromium   # 若本机尚未安装 Playwright 浏览器
+npm run bench
+```
+
+`npm run verify` 会串行执行夹具生成、单元测试、生产构建和浏览器验收。
+
+### 输入格式
+
+页面接受直接粘贴的短谱纯文本，也接受包含 `text`/`score` 与 `phrases` 的 JSON。文本格式以
+显式乐句头和数字小节标记为主；其他常见写法也做了兼容：
+
+```text
+@@phrase id=phrase-b title="对答发展" start="起 · B" end="止 · B"
+[9] S: G4 A4 B4 C#5 ~
+[9] A: E4 F#4 G4 G4
+[10] T: A3 A3 G3 G3
+...
+[16] S: E4 F#4 G4 A4 |
+
+@@phrase id=phrase-c title="合奏收束"
+...
+```
+
+- 支持 `[12]`、`【12】`、`(12)`、`m.12`、`第12小节`、`|12|` 等小节标记，显示时保留原序号。
+- 普通换行不断句；空行或显式乐句头产生乐句边界。空行本身不产生乐句。
+- 行尾 `~`、`～`、`⌒`、`‿`、`_` 或斜线视为连音，跨空行时仍归入起始乐句。
+- 超过 24 KiB 且带至少 33 个小节标记的单行会按 32 小节切片，所有切片沿用原小节号。
+- 没有显式 `id` 时按标题与首末小节生成稳定标识；显式 `id` 优先。
+- `data/progress.json` 中 `phraseId` + `measure` 为粘贴前进度；查询参数 `?progress=<url>`
+  可指定另一份同结构进度文件。
+
+### 页面行为
+
+- 粘贴事件同步给出“已收到 N KiB”状态，并立即换入等高的首句占位；首句在下一帧优先落屏，
+  其余乐句按每帧约 7 ms 的预算流式解析、每批最多 192 张批量插入。
+- 当前练习面板与乐句列表分离：粘贴期间进度锚点固定在原位置，完成后按乐句 `id` 重新绑定，
+  小节号原样保留。原乐句不在新文本中时，锚点进入 `missing` 状态并显示明确警告，不会改指其他句。
+- 播放、上一句、下一句与小节切换在列表流式生成期间保持可点；每张卡片也有小节按钮和“练这一句”。
+- 卡片使用 `content-visibility`，列表采用块流而非网格，避免离屏卡片参与整表行尺寸计算；
+  全量乐句仍在 8 s 内插入 DOM，切换激活卡时只更新新旧两张卡片。
+- 自托管文泉驿微米黑字体，无外部字体、接口或账号依赖。
+
+### 本地语料与验证结果
+
+- `data/score-short.txt`：1024 B，含三句、多声部、跨行连音与空行。
+- `data/score-400k.txt`：约 405 KB，含 584 个实际呈现乐句、多声部、空行、跨行连音和超长单行。
+- `data/phrase-segments.json`：由解析器生成的逐句分段真值。
+- 实际验收报告在 `reports/benchmark.json`，两视口截图在 `reports/`。
+
+当前 Chromium 实测（详见 `reports/benchmark.json`）：
+
+| 项目 | 1280×800 | 480×900 |
+| --- | ---: | ---: |
+| 400 KiB 首句可见 | 41.2 ms | 43.9 ms |
+| 400 KiB 全量乐句 | 196.5 ms | 210.1 ms |
+| 粘贴期最长无可见变化 | 53.9 ms | 49.6 ms |
+| 1 KiB 首句可见 | 12.6 ms | 5.4 ms |
+| 首屏 JS+CSS | 46.7 KiB | 46.7 KiB |
+| 重复脚本/样式下载 | 0 B | 0 B |
+| 粘贴进度保持 | phrase-b / 第 13 小节 | phrase-b / 第 13 小节 |
+| 首句与进度锚点位移 | 0 px / 0 px | 0 px / 0 px |
+
+交互采样 P95 为 49.3 ms（首句小于 150 ms 档，界值 250 ms）。`reports/benchmark.json` 保存逐视口完整数值。
+生产产物中首屏只请求哈希化
+JS、CSS、自托管字体与一份进度 JSON，未预先请求长谱或分段真值文件。
+
+### 可观测接口
+
+页面公开 `window.__practicePage` 与 `window.__practiceMetrics`，用于课堂终端自动化和人工复核：
+
+- `ingestText(text)`、`loadShortSample()`、`loadLongSample()`；
+- `getPhrases()`、`getProgress()`、`setProgress(phraseId, measure)`、`getStatus()`、`getMetrics()`；
+- DOM 钩子：`score-input`、`paste-status`、`phrase-item`、`phrase-title`、`measure-number`、
+  `phrase-start`、`phrase-end`、`progress-marker`、`progress-warning`、`play-toggle`、`next-phrase` 等。

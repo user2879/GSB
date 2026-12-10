@@ -1,0 +1,26 @@
+{
+  "name": "ensemble-practice-paste",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local ensemble practice page with incremental score paste rendering and phrase-stable practice progress",
+  "scripts": {
+    "dev": "node scripts/prepare-data.mjs && vite",
+    "build": "node scripts/prepare-data.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "serve": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "fixtures": "node scripts/generate-fixtures.mjs && vite-node scripts/write-segments.ts",
+    "bench": "node scripts/benchmark.mjs",
+    "verify": "npm run fixtures && npm test && npm run build && npm run bench"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "playwright": "^1.58.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-node": "^3.2.4",
+    "vitest": "^3.0.5"
+  }
+}
