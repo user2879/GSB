@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-12T00:32:53+0800",
+  "quick": false,
+  "checks": [
+    {
+      "name": "release_build",
+      "ok": true,
+      "detail": "/home/zsl/feedback/uidfc5909d3-default-36/build"
+    },
+    {
+      "name": "unit_tests",
+      "ok": true,
+      "detail": "0.124s"
+    },
+    {
+      "name": "edge_corpus_independent_verify",
+      "ok": true,
+      "detail": "VERIFY_OK images=14 regions=54 judgeable=52 recheck=25 invalid=206 dist_hash=0x828cd683c83cb4f0 recheck_hash=0x23c344e6b7dde94c"
+    },
+    {
+      "name": "invalid_counts_and_fixed_truncation",
+      "ok": true,
+      "detail": "invalid=206 written=64 truncated=142"
+    },
+    {
+      "name": "single_64x64_batch",
+      "ok": true,
+      "detail": "VERIFY_OK images=1 regions=3 judgeable=3 recheck=2 invalid=0 dist_hash=0xbe8c95fac8274fab recheck_hash=0x84bdfc7acbf64411"
+    },
+    {
+      "name": "chunk_boundary_invariance",
+      "ok": true,
+      "detail": "chunks=1,37,257,4MiB,64MiB hash=0xb3ad7f1699230fcf"
+    },
+    {
+      "name": "chunk_boundary_output_bytes",
+      "ok": true,
+      "detail": "all tables byte-identical"
+    },
+    {
+      "name": "reuse_without_state_leak",
+      "ok": true,
+      "detail": "single/smoke/single hashes match; current RSS KiB=3972,4824,4784"
+    },
+    {
+      "name": "performance_4m",
+      "ok": true,
+      "detail": "elapsed=5.320s peak_rss=21MiB partitions=96000 tier=6s/96MiB"
+    },
+    {
+      "name": "performance_64m",
+      "ok": true,
+      "detail": "elapsed=4.594s peak_rss=75MiB partitions=96000 tier=6s/96MiB"
+    },
+    {
+      "name": "stress_boundary_invariance",
+      "ok": true,
+      "detail": "hash=0xc274277e9ebd93a8"
+    },
+    {
+      "name": "stress_granularity_preserved",
+      "ok": true,
+      "detail": "partitions=96000"
+    }
+  ],
+  "ok": true
+}
