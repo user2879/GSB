@@ -19,3 +19,57 @@
 
 验收：
 跨文件投递记录与代理核对逐条一致，拆条、串接与替换字符为零；192 MiB 内耗时不超过 35 s。
+
+---
+
+## 实现
+
+本仓库给出 `delivery-kernel`：逐字节状态机把轮转目录还原为单一逻辑流，
+在完整结束行处原子提交投递；大型记录缓冲超过 4 MiB 后自动溢写到匿名临时
+文件，因此常驻内存不随轮转文件个数或单个超大嵌套块线性上涨。完整线格式、
+转义词法、错误类别和 JSONL 字段见 [`SPEC.md`](SPEC.md)。
+
+### 构建与测试
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+`build/delivery-kernel` 是主程序，同时生成兼容入口 `build/kernel`。
+
+### 运行
+
+```bash
+./build/delivery-kernel \
+  --input /path/to/rotations \
+  --out /path/to/out \
+  --feed byte            # 或 bytes:1048576 / chunk:1024 / file
+```
+
+也支持 `delivery-kernel ROTATION_DIR OUT_DIR [mode]`。默认输入按文件名自然
+排序；可用 `--sort lex` 改为字典序。`--rescan` 会在处理完后继续接纳运行时
+新出现的轮转文件；`--unlink-consumed` 在打开后删除已消费文件，用于验证
+清理后的跨文件续接；`--no-raw` 可省略 `raw_record` 字段。
+
+输出：
+
+- `deliveries.jsonl`：投递标识、嵌套参数、状态消息、结束状态、原文、起止
+  文件与文件内偏移，以及跨切分不变逻辑偏移；
+- `errors.jsonl`：坏转义、非法结束、孤立代理、结构错误和未闭合等显式类别；
+- `pending.jsonl`：原子更新的挂起投递当前位置；
+- `pending-history.jsonl`：处理过程中的挂起快照历史；
+- `summary.json`：计数、耗时与峰值 RSS。
+
+### 独立语料与验收
+
+```bash
+python3 tools/gen_corpus.py all --out corpus/generated
+python3 tools/verify.py --quick       # 功能/故障/挂起/清理续接
+python3 tools/verify.py --full        # 另跑 160 MiB 双到达形态与内存/时间门限
+```
+
+`gen_corpus.py` 直接记录写入值与原文哈希，不调用 C++ 解析器，作为独立核对
+口径。`verify.py` 会生成多套切分位置，逐条核对识别值、嵌套参数、结束状态、
+原文、文件归属和偏移，并比较逐字节与 1 MiB 突发两种到达形态。
