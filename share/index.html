@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>共享谱页 · 区级合唱团联盟</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/scorebook-cjk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body data-surface="public">
+    <a class="skip-link" href="#main-content">跳到谱页内容</a>
+    <div class="site-shell">
+      <header class="masthead">
+        <p class="eyebrow">区级合唱团联盟 · 谱务组</p>
+        <h1>共享谱页</h1>
+        <p class="lede">各分团已发布的谱页、图注与范唱附件。页面只读，筛选仅作用于已发布内容。</p>
+      </header>
+      <main id="main-content" class="page-main">
+        <section class="toolbar" aria-label="筛选已发布谱页">
+          <div class="field field--branch">
+            <label for="branch-filter">分团</label>
+            <select id="branch-filter" disabled><option value="">正在载入…</option></select>
+          </div>
+          <div class="field field--voice">
+            <label for="voice-filter">声部标记</label>
+            <select id="voice-filter" disabled><option value="">全部声部</option></select>
+          </div>
+          <div class="field field--keyword">
+            <label for="keyword-filter">图注关键词</label>
+            <input id="keyword-filter" type="search" autocomplete="off" placeholder="如：返场、女高音" disabled />
+          </div>
+          <button id="clear-filters" class="text-button" type="button" disabled>清除筛选</button>
+        </section>
+        <section class="release-strip" aria-live="polite">
+          <p id="result-summary">正在载入共享谱页…</p>
+          <p id="loading-detail" class="muted">只从本站读取已发布清单。</p>
+        </section>
+        <section id="score-list" class="score-list" aria-label="共享谱页列表" aria-busy="true"></section>
+        <p id="empty-state" class="empty-state" hidden>没有符合当前筛选条件的已发布谱页。</p>
+      </main>
+      <footer class="site-footer">
+        <p>共享谱页仅提供谱例查看与附件下载；未发布片段以编号占位，不提供任何可点击目标。</p>
+      </footer>
+    </div>
+    <noscript><p class="noscript">此只读分享页需要启用 JavaScript 才能安全呈现谱页。</p></noscript>
+    <script type="module" src="/src/public/main.ts"></script>
+  </body>
+</html>

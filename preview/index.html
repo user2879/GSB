@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>只读预览 · 区级合唱团联盟谱务组</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/scorebook-cjk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body data-surface="preview">
+    <a class="skip-link" href="#main-content">跳到谱页内容</a>
+    <div class="site-shell">
+      <header class="masthead masthead--preview">
+        <p class="eyebrow">区级合唱团联盟 · 谱务组内部复核</p>
+        <h1>只读预览</h1>
+        <p class="lede">按原始片段顺序逐条核对可见文字、行内标记、图注、示意小图与附件落定目标。此页不提供编辑操作。</p>
+      </header>
+      <main id="main-content" class="page-main">
+        <section class="release-strip release-strip--preview" aria-live="polite">
+          <p id="result-summary">正在载入待复核片段…</p>
+          <p id="loading-detail" class="muted">净化、主机策略与附件归属均在本地完成。</p>
+        </section>
+        <section id="score-list" class="score-list score-list--preview" aria-label="只读片段列表" aria-busy="true"></section>
+        <p id="empty-state" class="empty-state" hidden>没有可显示的片段。</p>
+      </main>
+      <footer class="site-footer">
+        <p>拒绝项只保留片段编号与说明；合法片段继续按原顺序排布，不因同批对抗写法整块退化。</p>
+      </footer>
+    </div>
+    <noscript><p class="noscript">此只读预览页需要启用 JavaScript。</p></noscript>
+    <script type="module" src="/src/preview/main.ts"></script>
+  </body>
+</html>
