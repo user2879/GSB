@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>巡堤离线检索台</title>
+    <script type="module" crossorigin src="./assets/index-CxO57ToF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-Cgc0zRLU.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>巡堤离线检索台</h1>
+      <div id="index-state" class="index-state" role="status">正在装载本地索引…</div>
+    </header>
+
+    <main>
+      <section class="coverage card" aria-labelledby="coverage-title">
+        <h2 id="coverage-title">本地索引覆盖范围</h2>
+        <div id="coverage-body" class="coverage-body">
+          <p class="muted">索引装载后显示已同步的站点范围与时间范围。</p>
+        </div>
+      </section>
+
+      <section class="filters card" aria-labelledby="filters-title">
+        <h2 id="filters-title">组合查询</h2>
+        <form id="query-form" class="filter-grid">
+          <label class="field">
+            <span>站点名（原文字面匹配，可留空）</span>
+            <input id="station-name" list="station-list" type="text" autocomplete="off"
+              placeholder="例如：北闸 3 号站" />
+            <datalist id="station-list"></datalist>
+          </label>
+          <label class="field">
+            <span>桩号下限（米，闭区间）</span>
+            <input id="stake-min" type="number" step="0.01" inputmode="decimal" placeholder="如 1200.00" />
+          </label>
+          <label class="field">
+            <span>桩号上限（米，闭区间）</span>
+            <input id="stake-max" type="number" step="0.01" inputmode="decimal" placeholder="如 2400.00" />
+          </label>
+          <label class="field">
+            <span>时间窗起（含该秒）</span>
+            <input id="time-min" type="datetime-local" step="1" />
+          </label>
+          <label class="field">
+            <span>时间窗止（含该秒）</span>
+            <input id="time-max" type="datetime-local" step="1" />
+          </label>
+          <div class="field actions">
+            <button id="submit-btn" type="submit" disabled>查询</button>
+            <button id="reset-btn" type="button" disabled>重置</button>
+          </div>
+        </form>
+        <p id="form-hint" class="form-hint" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="results card" aria-labelledby="results-title">
+        <div class="results-head">
+          <h2 id="results-title">命中记录</h2>
+          <div id="result-summary" class="result-summary"></div>
+        </div>
+
+        <div id="status-loading" class="status status-loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p>查询进行中，输入框仍可继续键入调整条件。</p>
+        </div>
+
+        <div id="status-empty" class="status status-empty" hidden>
+          <p><strong>本次查询无命中。</strong></p>
+          <p id="empty-explain" class="muted"></p>
+        </div>
+
+        <div id="status-error" class="status status-error" hidden>
+          <p id="error-text"></p>
+        </div>
+
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>站点编号</th>
+                <th>中文站名</th>
+                <th>桩号（米）</th>
+                <th>观测时刻</th>
+                <th>水位（米）</th>
+                <th>闸门开度（米）</th>
+              </tr>
+            </thead>
+            <tbody id="result-body"></tbody>
+          </table>
+        </div>
+
+        <nav id="pager" class="pager" aria-label="命中记录分页" hidden>
+          <button id="prev-page" type="button">上一页</button>
+          <span id="page-info"></span>
+          <button id="next-page" type="button">下一页</button>
+        </nav>
+      </section>
+    </main>
+
+  </body>
+</html>

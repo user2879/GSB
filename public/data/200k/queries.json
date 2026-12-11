@@ -1,0 +1,156 @@
+[
+  {
+    "id": "Q01-endpoint-stake",
+    "desc": "桩号闭区间端点必须命中",
+    "station": "北闸 3 号站",
+    "stationId": 0,
+    "stakeMin": 505,
+    "stakeMax": 1089.8199462890625,
+    "timeMin": null,
+    "timeMax": null,
+    "expectedCount": 8353
+  },
+  {
+    "id": "Q02-time-boundary",
+    "desc": "时间窗起止秒均为闭区间",
+    "station": "东堤 一号 闸",
+    "stationId": 1,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1718899200,
+    "timeMax": 1718906400,
+    "expectedCount": 9
+  },
+  {
+    "id": "Q03-dup-same-second",
+    "desc": "同秒重复上报全部保留并按 seq 归属",
+    "station": "团结 防洪闸 站",
+    "stationId": 12,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1720022900,
+    "timeMax": 1720022900,
+    "expectedCount": 3
+  },
+  {
+    "id": "Q04-missing-gate",
+    "desc": "缺闸门开度记录照常命中并标明缺失",
+    "station": "北闸 3 号站",
+    "stationId": 0,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1720972877,
+    "timeMax": 1720972877,
+    "expectedCount": 1
+  },
+  {
+    "id": "Q05-empty-window",
+    "desc": "覆盖范围内时间窗无记录，返回明确无命中",
+    "station": "北闸 3 号站",
+    "stationId": 0,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1722355200,
+    "timeMax": 1722441599,
+    "expectedCount": 0
+  },
+  {
+    "id": "Q06-multibyte-space-name",
+    "desc": "含空格多字节站名字面匹配 + 时间窗",
+    "station": "北闸 3 号站",
+    "stationId": 0,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1717948800,
+    "timeMax": 1718121600,
+    "expectedCount": 182
+  },
+  {
+    "id": "Q07-combined",
+    "desc": "站名+桩号+时间窗三条件组合",
+    "station": "东堤 一号 闸",
+    "stationId": 1,
+    "stakeMin": 982,
+    "stakeMax": 1419.81005859375,
+    "timeMin": 1718812800,
+    "timeMax": 1718985600,
+    "expectedCount": 165
+  },
+  {
+    "id": "Q08-no-station-time-only",
+    "desc": "仅时间窗跨站查询",
+    "station": null,
+    "stationId": null,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1721491200,
+    "timeMax": 1721494799,
+    "expectedCount": 91
+  },
+  {
+    "id": "Q09-stake-only",
+    "desc": "仅桩号闭区间跨站查询",
+    "station": null,
+    "stationId": null,
+    "stakeMin": 1000,
+    "stakeMax": 4000,
+    "timeMin": null,
+    "timeMax": null,
+    "expectedCount": 75666
+  },
+  {
+    "id": "Q10-no-filter",
+    "desc": "无条件查询命中全量（分页呈现）",
+    "station": null,
+    "stationId": null,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": null,
+    "timeMax": null,
+    "expectedCount": 199919
+  },
+  {
+    "id": "Q11-out-of-coverage-time",
+    "desc": "时间窗位于索引覆盖范围之外",
+    "station": "北闸 3 号站",
+    "stationId": 0,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1726243200,
+    "timeMax": 1726329600,
+    "expectedCount": 0
+  },
+  {
+    "id": "Q12-narrow-stake-window",
+    "desc": "窄桩号区间+窄时间窗",
+    "station": "团结 防洪闸 站",
+    "stationId": 12,
+    "stakeMin": 4348,
+    "stakeMax": 4348,
+    "timeMin": 1719763200,
+    "timeMax": 1720627200,
+    "expectedCount": 448
+  },
+  {
+    "id": "Q13-wide-time-large-hits",
+    "desc": "宽时间窗大命中量，验证分页与内存",
+    "station": null,
+    "stationId": null,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1718035200,
+    "timeMax": 1724947200,
+    "expectedCount": 160023
+  },
+  {
+    "id": "Q14-other-station-isolation",
+    "desc": "邻站在同秒重复窗口内零命中，重复上报不得错归站点",
+    "station": "东堤 一号 闸",
+    "stationId": 1,
+    "stakeMin": null,
+    "stakeMax": null,
+    "timeMin": 1720022900,
+    "timeMax": 1720022900,
+    "expectedCount": 0
+  }
+]
