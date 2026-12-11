@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rootembed"
+version = "1.0.0"
+description = "Append-only continual training for root-observation token embeddings"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+rootembed = "rootembed.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rootembed*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,130 @@
+{
+  "ok": true,
+  "one_shot": {
+    "state": "artifacts/parity_scale/one_shot.npz",
+    "summary": {
+      "raw_samples": 3000,
+      "unique_samples": 3000,
+      "trained_samples": 3000,
+      "merged_samples": 0,
+      "missing_sequence_samples": 0,
+      "missing_sequence_description_counted": 0,
+      "missing_sequence_description_skipped": 0,
+      "empty_description_samples": 0,
+      "new_word_only_description_samples": 0,
+      "word_frequency_samples": 3000,
+      "new_words_this_batch": 1000,
+      "new_vocab_size": 1000,
+      "final_vocab_size": 2000,
+      "old_vocab_size": 1000,
+      "history_samples": 3000,
+      "duplicate_samples_counted_in_word_frequency": 0,
+      "decision_count_sum": 3000
+    }
+  },
+  "two_stage": {
+    "stage_a": {
+      "state": "artifacts/parity_scale/stage_a.npz",
+      "summary": {
+        "raw_samples": 1500,
+        "unique_samples": 1500,
+        "trained_samples": 1500,
+        "merged_samples": 0,
+        "missing_sequence_samples": 0,
+        "missing_sequence_description_counted": 0,
+        "missing_sequence_description_skipped": 0,
+        "empty_description_samples": 0,
+        "new_word_only_description_samples": 0,
+        "word_frequency_samples": 1500,
+        "new_words_this_batch": 500,
+        "new_vocab_size": 500,
+        "final_vocab_size": 1500,
+        "old_vocab_size": 1000,
+        "history_samples": 1500,
+        "duplicate_samples_counted_in_word_frequency": 0,
+        "decision_count_sum": 1500
+      }
+    },
+    "stage_b": {
+      "state": "artifacts/parity_scale/stage_b.npz",
+      "summary": {
+        "raw_samples": 1500,
+        "unique_samples": 1500,
+        "trained_samples": 1500,
+        "merged_samples": 0,
+        "missing_sequence_samples": 0,
+        "missing_sequence_description_counted": 0,
+        "missing_sequence_description_skipped": 0,
+        "empty_description_samples": 0,
+        "new_word_only_description_samples": 0,
+        "word_frequency_samples": 1500,
+        "new_words_this_batch": 500,
+        "new_vocab_size": 1000,
+        "final_vocab_size": 2000,
+        "old_vocab_size": 1000,
+        "history_samples": 3000,
+        "duplicate_samples_counted_in_word_frequency": 0,
+        "decision_count_sum": 1500
+      }
+    }
+  },
+  "verification": {
+    "ok": true,
+    "checks": {
+      "state_loaded": true,
+      "old_rows_finite": true,
+      "all_rows_finite": true,
+      "vocab_unique": true,
+      "old_vocab_size_valid": true,
+      "old_rows_match_archive_1e_6": true,
+      "old_rows_match_archive_3e_4": true,
+      "report_ok": true,
+      "decision_count_matches": true,
+      "decision_indices_cover_corpus": true,
+      "summary_decision_sum": true,
+      "decision_counts_consistent": true,
+      "report_vocab_size_consistent": true,
+      "update_counts_match_state": true,
+      "update_sample_counts_match_state": true,
+      "decision_coverage_ok": true,
+      "old_rows_not_reinitialized": true,
+      "duplicate_word_updates_zero": true,
+      "contamination_zero": true,
+      "parity_mapping_identical": true,
+      "parity_embeddings_1e_5": true,
+      "parity_old_rows_match_archive": true,
+      "archive_alignment": true,
+      "no_errors": true
+    },
+    "metrics": {
+      "vocab_size": 2000,
+      "old_vocab_size": 1000,
+      "new_vocab_size": 1000,
+      "embedding_shape": [
+        2000,
+        48
+      ],
+      "history_samples": 3000,
+      "old_rows_nonfinite": 0,
+      "old_rows_shape": [
+        1000,
+        48
+      ],
+      "archive_vocab_size": 1000,
+      "old_vocab_prefix_equal": true,
+      "old_rows_archive_max_abs_diff": 0.0,
+      "old_rows_frozen_max_abs_diff": 0.0,
+      "report_raw_samples": 3000,
+      "report_decision_counts": {
+        "TRAINED": 3000,
+        "MERGED": 0,
+        "MISSING_SEQUENCE": 0
+      },
+      "parity_mapping_difference_count": 0,
+      "parity_mapping_difference_examples": [],
+      "parity_embedding_max_abs_diff": 0.0,
+      "parity_old_rows_archive_max_abs_diff": 0.0
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "ok": true,
+  "checks": {
+    "generate_sample": {
+      "ok": true,
+      "stderr": ""
+    },
+    "sample_parity": {
+      "ok": true,
+      "stderr": ""
+    },
+    "sample_verify": {
+      "ok": true,
+      "stderr": ""
+    },
+    "pytest": {
+      "ok": true,
+      "stderr": "",
+      "stdout": "..............                                                           [100%]\n"
+    },
+    "full_scale_benchmark": {
+      "ok": true,
+      "summary": {
+        "schema": "rootembed.benchmark/1",
+        "ok": true,
+        "returncode": 0,
+        "samples": 12000,
+        "wall_seconds": 9.68767456900241,
+        "peak_rss_mib": 122.54296875,
+        "allowed": true,
+        "allowed_rule": "rss<=384MiB and wall<=150s",
+        "limits": {
+          "low_memory": {
+            "peak_rss_mib": 384,
+            "wall_seconds": 150
+          },
+          "low_latency": {
+            "wall_seconds": 90,
+            "peak_rss_mib": 640
+          }
+        },
+        "state": "artifacts/bench_full/embeddings.npz",
+        "report": "artifacts/bench_full/report.json",
+        "stderr": "",
+        "report_summary": {
+          "raw_samples": 12000,
+          "unique_samples": 12000,
+          "trained_samples": 12000,
+          "merged_samples": 0,
+          "missing_sequence_samples": 0,
+          "missing_sequence_description_counted": 0,
+          "missing_sequence_description_skipped": 0,
+          "empty_description_samples": 0,
+          "new_word_only_description_samples": 0,
+          "word_frequency_samples": 12000,
+          "new_words_this_batch": 2000,
+          "new_vocab_size": 2000,
+          "final_vocab_size": 5000,
+          "old_vocab_size": 3000,
+          "history_samples": 12000,
+          "duplicate_samples_counted_in_word_frequency": 0,
+          "decision_count_sum": 12000
+        },
+        "report_audit": {
+          "old_rows_max_abs_diff": 0.0,
+          "old_rows_archive_max_abs_diff": 0.0,
+          "old_rows_nonfinite": 0,
+          "old_rows_written_as_new_init": 0,
+          "old_rows_equal_deterministic_init_coincidence": 0,
+          "new_rows_from_samples_without_word": 0,
+          "duplicate_samples_counted_in_word_frequency": 0,
+          "missing_sequence_nan_count": 0,
+          "old_row_changes_from_empty_description": 0,
+          "old_row_changes_from_new_word_only_description": 0,
+          "old_row_changes_from_missing_sequence": 0,
+          "old_row_position_changes": 0,
+          "new_row_nonfinite": 0,
+          "decision_coverage_ok": true,
+          "summary_consistent": true,
+          "word_count_mismatches": 0,
+          "word_count_checked": 5000,
+          "word_count_matched": 5000,
+          "new_word_count_checked": 2000,
+          "new_word_count_matched": 2000
+        },
+        "state_summary": {
+          "vocab_size": 5000,
+          "embedding_dim": 64,
+          "dtype": "float32",
+          "config_fingerprint": "570acd745ed3f3f47c18e74fac73d7de59bb65fcbe0fcfd3eb32688a4c9fd4d0",
+          "history_samples": 12000
+        },
+        "verification_ok": true,
+        "verification": {
+          "ok": true,
+          "checks": {
+            "state_loaded": true,
+            "old_rows_finite": true,
+            "all_rows_finite": true,
+            "vocab_unique": true,
+            "old_vocab_size_valid": true,
+            "old_rows_match_archive_1e_6": true,
+            "old_rows_match_archive_3e_4": true,
+            "report_ok": true,
+            "decision_count_matches": true,
+            "decision_indices_cover_corpus": true,
+            "summary_decision_sum": true,
+            "decision_counts_consistent": true,
+            "report_vocab_size_consistent": true,
+            "update_counts_match_state": true,
+            "update_sample_counts_match_state": true,
+            "decision_coverage_ok": true,
+            "old_rows_not_reinitialized": true,
+            "duplicate_word_updates_zero": true,
+            "contamination_zero": true,
+            "archive_alignment": true,
+            "no_errors": true
+          },
+          "metrics": {
+            "vocab_size": 5000,
+            "old_vocab_size": 3000,
+            "new_vocab_size": 2000,
+            "embedding_shape": [
+              5000,
+              64
+            ],
+            "history_samples": 12000,
+            "old_rows_nonfinite": 0,
+            "old_rows_shape": [
+              3000,
+              64
+            ],
+            "archive_vocab_size": 3000,
+            "old_vocab_prefix_equal": true,
+            "old_rows_archive_max_abs_diff": 0.0,
+            "old_rows_frozen_max_abs_diff": 0.0,
+            "report_raw_samples": 12000,
+            "report_decision_counts": {
+              "TRAINED": 12000,
+              "MERGED": 0,
+              "MISSING_SEQUENCE": 0
+            }
+          },
+          "errors": []
+        }
+      },
+      "stderr": ""
+    },
+    "scale_parity": {
+      "ok": true,
+      "generation_stderr": "",
+      "parity_stderr": "",
+      "verification": {
+        "ok": true,
+        "checks": {
+          "state_loaded": true,
+          "old_rows_finite": true,
+          "all_rows_finite": true,
+          "vocab_unique": true,
+          "old_vocab_size_valid": true,
+          "old_rows_match_archive_1e_6": true,
+          "old_rows_match_archive_3e_4": true,
+          "report_ok": true,
+          "decision_count_matches": true,
+          "decision_indices_cover_corpus": true,
+          "summary_decision_sum": true,
+          "decision_counts_consistent": true,
+          "report_vocab_size_consistent": true,
+          "update_counts_match_state": true,
+          "update_sample_counts_match_state": true,
+          "decision_coverage_ok": true,
+          "old_rows_not_reinitialized": true,
+          "duplicate_word_updates_zero": true,
+          "contamination_zero": true,
+          "parity_mapping_identical": true,
+          "parity_embeddings_1e_5": true,
+          "parity_old_rows_match_archive": true,
+          "archive_alignment": true,
+          "no_errors": true
+        },
+        "metrics": {
+          "vocab_size": 2000,
+          "old_vocab_size": 1000,
+          "new_vocab_size": 1000,
+          "embedding_shape": [
+            2000,
+            48
+          ],
+          "history_samples": 3000,
+          "old_rows_nonfinite": 0,
+          "old_rows_shape": [
+            1000,
+            48
+          ],
+          "archive_vocab_size": 1000,
+          "old_vocab_prefix_equal": true,
+          "old_rows_archive_max_abs_diff": 0.0,
+          "old_rows_frozen_max_abs_diff": 0.0,
+          "report_raw_samples": 3000,
+          "report_decision_counts": {
+            "TRAINED": 3000,
+            "MERGED": 0,
+            "MISSING_SEQUENCE": 0
+          },
+          "parity_mapping_difference_count": 0,
+          "parity_mapping_difference_examples": [],
+          "parity_embedding_max_abs_diff": 0.0,
+          "parity_old_rows_archive_max_abs_diff": 0.0
+        },
+        "errors": []
+      }
+    }
+  },
+  "limits": {
+    "peak_rss_mib_low": 384,
+    "wall_seconds_low": 150,
+    "wall_seconds_latency": 90,
+    "peak_rss_mib_latency": 640
+  }
+}
