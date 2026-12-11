@@ -1,0 +1,5 @@
+if(EXISTS "/home/zsl/feedback/uidfc5909d3-default-44/bitplane/build_rel/bitplane_tests[1]_tests.cmake")
+  include("/home/zsl/feedback/uidfc5909d3-default-44/bitplane/build_rel/bitplane_tests[1]_tests.cmake")
+else()
+  add_test(bitplane_tests_NOT_BUILT bitplane_tests_NOT_BUILT)
+endif()
