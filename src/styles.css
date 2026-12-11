@@ -1,0 +1,391 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "WQYMicroHei", system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+}
+
+@font-face {
+  font-family: "WQYMicroHei";
+  src: url("/fonts/wqy-microhei.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-rows: 132px minmax(0, 1fr) 150px;
+  grid-template-areas:
+    "header header"
+    "canvas panel"
+    "history panel";
+  gap: 10px;
+  padding: 10px;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-height: 0;
+  background: #ffffff;
+  border: 1px solid #d3dce6;
+  border-radius: 10px;
+  padding: 10px 14px;
+  contain: layout;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 170px;
+}
+
+.brand h1 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.status-pill {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  width: max-content;
+  background: #fff4e5;
+  color: #9a6700;
+  border: 1px solid #f0d9a8;
+}
+
+.status-pill.ready {
+  background: #e6f6ec;
+  color: #1c6b3a;
+  border-color: #b5e2c5;
+}
+
+.layer-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.layer-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.layer-tab {
+  border: 1px solid #b8c4d0;
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.layer-tab.active {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.layer-tab:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.layer-indicator {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.preview-strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.preview-card {
+  width: 84px;
+  height: 64px;
+  flex: 0 0 auto;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #fbfdff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+}
+
+.preview-card.active {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
+}
+
+.preview-card svg {
+  width: 60px;
+  height: 40px;
+}
+
+.preview-card span {
+  font-size: 10px;
+  color: #52606d;
+}
+
+.canvas-wrap {
+  grid-area: canvas;
+  min-width: 0;
+  min-height: 0;
+  background: #ffffff;
+  border: 1px solid #d3dce6;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  contain: layout;
+}
+
+.canvas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+}
+
+.canvas-svg.booting {
+  background:
+    linear-gradient(90deg, #eef2f6 25%, #e2e8f0 37%, #eef2f6 63%);
+  background-size: 400% 100%;
+}
+
+.region-polygon {
+  fill: rgba(29, 78, 216, 0.05);
+  stroke: #7b8794;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.placement-node {
+  cursor: grab;
+}
+
+.placement-node:active {
+  cursor: grabbing;
+}
+
+.panel {
+  grid-area: panel;
+  background: #ffffff;
+  border: 1px solid #d3dce6;
+  border-radius: 10px;
+  padding: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.panel h2,
+.history h2 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.panel-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.panel-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  padding: 5px 8px;
+  min-height: 52px;
+  background: #fbfdff;
+}
+
+.panel-item .glyph-box {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+.panel-item .meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.panel-item .meta strong {
+  font-size: 12.5px;
+}
+
+.history {
+  grid-area: history;
+  background: #ffffff;
+  border: 1px solid #d3dce6;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 12px;
+  min-height: 0;
+}
+
+.history-row {
+  padding: 3px 0;
+  border-bottom: 1px solid #eef2f6;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 22px;
+}
+
+.glyph-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.glyph-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.glyph-pending {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  border-top-color: #1d4ed8;
+  animation: spin 0.9s linear infinite;
+}
+
+.glyph-missing,
+.glyph-error {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  padding: 1px;
+}
+
+.glyph-missing {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px dashed #94a3b8;
+}
+
+.glyph-error {
+  background: #fdecec;
+  color: #b42318;
+  border: 1px solid #f3b1ab;
+}
+
+.glyph-label {
+  font-size: 8.5px;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 118px minmax(0, 1fr) 132px 150px;
+    grid-template-areas:
+      "header"
+      "canvas"
+      "panel"
+      "history";
+  }
+
+  .panel {
+    padding: 6px 10px;
+  }
+
+  .panel-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+  }
+
+  .panel-item {
+    flex: 0 0 132px;
+    min-height: 118px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .preview-card {
+    width: 70px;
+    height: 54px;
+  }
+
+  .brand {
+    min-width: 120px;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+  }
+}

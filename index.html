@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>触觉地图设计工作台</title>
+    <script>
+      window.__preboot = window.__preboot || [];
+      window.__prebootReady = false;
+      window.__prebootApi = {
+        dispatch: function (command) {
+          window.__preboot = window.__preboot || [];
+          if (window.__prebootReady && window.__tactileMap) {
+            window.__tactileMap.dispatch(command);
+          } else {
+            window.__preboot.push(command);
+          }
+        },
+        switchLayer: function (layerId) {
+          window.__preboot = window.__preboot || [];
+          if (window.__prebootReady && window.__tactileMap) {
+            window.__tactileMap.switchLayer(layerId);
+          } else {
+            window.__preboot.push({ __type: 'switchLayer', layerId: layerId });
+          }
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
