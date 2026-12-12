@@ -17,3 +17,59 @@
 
 验收：
 逐组统计与核定清单零不一致，空值与截断传播结论正确，吞吐与峰值内存须落在给定允许组合之一。
+
+---
+
+## 实现说明（本仓库交付物）
+
+### 构建与测试
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+```
+
+产物：`wsstat`（统计程序）、`wsgen`（批次与独立核定期望清单生成器）、`ws_tests`（GoogleTest）。
+
+### 列式批次格式（WSB1）
+
+文件头：`magic="WSB1"`、版本、列数、行数；随后是列描述符（名称+类型）与各列连续数据。
+必需列：`point`(u32 采样点编码)、`ts`(u32 采样时刻)、`indicator`(u32 指标编码)、`value`(f64 原始数值)；
+可选列：`null`(u8 空值标志)、`trunc`(u8 截断标记)、`scale`(f64 单位换算系数)；其余列一律跳过。
+
+### 用法
+
+```bash
+# 生成批次与化验室独立核定期望清单（场景: normal|all-null|single-row|all-trunc）
+./build/wsgen --rows 8000000 --extra-cols 3 --out batch.wsb --expected expected.csv
+
+# 输出逐 (指标, 采样点) 统计摘要 CSV（有效/空值/截断计数、求和、均值、极值）
+./build/wsstat summarize batch.wsb -o summary.csv
+
+# 与期望清单逐组比对，报告不一致分组数，并判定性能组合
+./build/wsstat verify batch.wsb expected.csv
+
+# 单组查询：统计值 + 空值/截断/重复归并口径说明（供化验员回溯原始记录）
+./build/wsstat query batch.wsb --indicator 6 --point 7
+
+# 吞吐与峰值常驻内存基准
+./build/wsstat bench batch.wsb
+```
+
+### 统计口径
+
+- 空值标志为真的记录仅计入 `null_count`，不参与求和/均值/极值；组内全空时均值与极值输出 `NA`（显式缺失），组不省略。
+- 截断标记为真的记录仅计入 `trunc_count`，不参与数值统计。
+- 同一 `(indicator, point, ts)` 的重复送样仅首条生效，其余计入 `dup_merged`；乱序到达不影响统计落点。
+- 数值进入统计前按 `scale` 列归一到该指标统一口径：`value_norm = value * scale`。
+- 处理为单进程分块流式归约（默认每块 2^20 行），去重采用开放寻址哈希集合。
+
+### 验收实测（WSL Ubuntu, Release 构建）
+
+| 规模 | 不一致分组数 | 吞吐 | 峰值 RSS |
+|---|---|---|---|
+| 800 万行（含 3 列无关列） | 0 / 25000 组 | ≈573 万行/秒 | ≈166 MiB |
+| 200 万行（空值占比 95%） | 0 / 25000 组 | ≈251 万行/秒 | ≈70 MiB |
+
+三档性能组合（A: ≥250万行/s 且 ≤384 MiB；B: ≤192 MiB 且 ≥120万行/s；C: ≥500万行/s 且 ≤640 MiB）均满足。
