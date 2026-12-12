@@ -1,3 +1,9 @@
+# stageflow
+
+面向无人机地面站分包遥测的 C++17 流式阶段整流内核：按 `(stage_id, segment_seq)` 恢复 1 至 24 段报文，跨包还原字段、中文和转义，显式区分缺段、未闭合与非法转义，并提供逐阶段时间线与隔离查询。构建、运行和实测结果见下方“实现：stageflow”，线格式见 [`docs/PROTOCOL.md`](docs/PROTOCOL.md)。
+
+## 原始题面
+
 无人机地面站的遥测回传链路从整段推送改为按链路能力分包推送：一个飞行阶段被切成 1 至 24 个带段落序号的报文包，包内携带阶段标识、段落序号、字段与值、多字节中文阶段名和转义序列，阶段开始与结束标记也可能被切在两次推送之间。飞行指挥在阶段时间线上逐阶段查看字段原文与起止时刻，据此判断该阶段切换是否合规，并决定是否要求地面站重放缺损阶段。
 
 改成分包推送后，阶段时间线开始给出互相矛盾的结果：某阶段的字段被算进了相邻阶段，跨阶段交错到达的两个阶段在时间线上范围互相重叠，同一段落序号重复到达使该阶段出现两条记录，末尾缺结束标记的阶段整段从时间线上消失；而分包越碎整流越慢，进程常驻内存随阶段数一路上涨。地面站另按飞行记录仪整编了一份逐阶段期望记录清单与应判错片段位置清单，指挥要求阶段时间线能直接对着这份清单说清每一阶段是否可作为阶段切换判定的依据。
@@ -19,3 +25,80 @@
 
 验收：
 阶段记录、归属与缺包状态对期望清单零差异；34 MiB/s 配 96 MiB 与 22 MiB/s 配 224 MiB 两组合任一成立即达标。
+
+---
+
+## 实现：stageflow
+
+本仓库交付一个无外部依赖的 C++17 流式整流内核 `stageflow`。它以任意大小的字节块为唯一输入，按 `(stage_id, segment_seq)` 把 1 至 24 个链路报文包还原为阶段记录；字段、阶段名、开始/结束标记和转义序列均可跨包切断。完整线格式、字节位置口径、状态与查询语义见 [`docs/PROTOCOL.md`](docs/PROTOCOL.md)。
+
+### 构建与测试
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+```
+
+核心构建与 GoogleTest 只依赖 C++17、CMake 和 GoogleTest；下面的语料生成与端到端验收脚本使用本机 Python 3 标准库，不访问网络。生成确定性的功能、8 MiB、28 MiB 与 56 MiB 语料，并执行完整验收：
+
+```bash
+python3 tools/generate_corpus.py --profile min --out-dir work/corpus/min
+python3 tools/acceptance.py
+
+# 或一键构建、单测、生成缺失语料并执行四档验收
+bash tools/run_acceptance.sh
+```
+
+### 单次整流与查询
+
+```bash
+./build/stageflow ingest \
+  --input work/corpus/min/stream.sft \
+  --out-dir work/out-min \
+  --arrival 256k
+
+./build/stageflow query \
+  --input work/corpus/min/stream.sft \
+  --stage-id 100031 \
+  --arrival byte
+```
+
+`--arrival` 支持 `byte`、`32`、`256k`、`bytes:N` 与 `chunk:K`。整流输出：
+
+- `records.jsonl`：按阶段时间排序的完整阶段记录，含字段原文/解码值、起止标记、逻辑与线缆字节区段、可交付时刻和状态。
+- `timeline.jsonl`：逐阶段时间范围、起止线缆位置、缺段与重复段摘要。
+- `findings.jsonl`：`MISSING_SEGMENT`、`UNCLOSED_STAGE`、`ILLEGAL_ESCAPE` 等类别及精确流内字节位置。
+- `summary.json`：规模、状态计数、整流耗时、MiB/s、`VmHWM` 与重叠阶段数。
+
+### 正确性设计
+
+- 阶段状态按 `stage_id` 完全隔离；包记录同时保留控制包绝对偏移、载荷绝对偏移、段内逻辑偏移与阶段逻辑偏移。
+- 同一 `(stage_id, segment_seq)` 只接受首份载荷，重复包计入 `duplicate_segments`，不产生第二条阶段记录；内容冲突的重复包另有显式 finding。
+- 只有 `1..segment_count` 全部到齐后才按序号拼接并解析；中文 UTF-8 和 `\\uXXXX`/`\\UXXXXXXXX` 等转义在拼接后统一处理，因此包边界不会切坏字符或转义。
+- `missing_segments`、`end_marker.present`、`has_illegal_escape` 分别独立记录；缺包与未闭合不会互相替代，阶段状态分别为 `MISSING_SEGMENTS`、`UNCLOSED`、`INVALID_ESCAPE` 或 `COMPLETE`。
+- 阶段时间范围取包内 `BEGIN/END time`，而非到达顺序；因此乱序与交错不会制造相邻阶段互相重叠。完整的阶段记录按 `(start_ns, first_wire_offset, stage_id)` 稳定输出。
+- 查询只按键命中一个阶段；`complete=true` 仅表示该阶段全部段、结束标记和转义均有效，未收齐阶段返回 `complete=false`，不会回退到其他阶段。
+
+### 验收结果
+
+`tools/acceptance.py` 对每档语料执行逐字节、32 B 与 256 KiB 三种到达形态，逐条比较阶段记录、时间线和异常位置，并校验三种形态的 JSONL SHA-256 完全相同。最近一次完整运行 `work/acceptance/report.json` 的关键结果如下：
+
+| 语料 | 大小 | 阶段 | 到达形态 | 吞吐 MiB/s | 峰值 RSS |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `min` | 8.03 MiB | 500 | byte / 32 B / 256 KiB | 45.13 / 57.10 / 53.42 | 38,416 KiB |
+| `mid` | 27.86 MiB | 2,000 | byte / 32 B / 256 KiB | 49.73 / 55.88 / 58.81 | 63,380 KiB |
+| `max` | 55.67 MiB | 4,000 | byte / 32 B / 256 KiB | 47.25 / 60.03 / 64.15 | 98,704 KiB |
+
+`min`/`mid` 满足 `>=34 MiB/s` 且峰值 RSS 低于 96 MiB；`max` 满足 `>=22 MiB/s` 且峰值 RSS 低于 224 MiB。另以 `/usr/bin/time -v` 对 56 MiB、256 KiB 突发做进程级复核，最大常驻集为 98,924 KiB，落在第二组合界限内。语料最大包恰为 262,144 B，单阶段最大段数为 24。
+
+### 目录
+
+```text
+include/stageflow/   wire/types/rectifier/output 公共接口
+src/                 包框定、阶段整流、JSONL 输出与 CLI
+tests/                GoogleTest：切分一致性、乱序交错、去重、缺段/未闭合、非法转义、查询隔离
+tools/generate_corpus.py  确定性语料与独立期望清单生成器
+tools/acceptance.py       四档、三形态零差异、哈希一致与资源阈值验收
+docs/PROTOCOL.md           线格式、文本语法、位置与状态口径
+```
