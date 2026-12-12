@@ -18,3 +18,139 @@
 
 验收：
 逐层分位点与区间覆盖达标，重复次数变化下稳定且不相交，边界样点结论完整，资源落点满足允许组合。
+
+---
+
+## 实现：`soil_carbon_diagnostic`
+
+仓库提供 C++17 单进程诊断程序。核心口径不是把 `repeat_count` 展开成若干条独立
+观测，而是把有限样点视为抽样单元：重复次数只作为该样点的测量权重/精度元数据，
+区间重抽样始终在样点簇上进行。因此重复次数 40→400 不会伪造出额外样本，也不会
+把只有一个样点的分层压成伪窄区间。
+
+### 构建与测试
+
+```bash
+make -j"$(nproc)"
+make test                 # 内置 10 项核心自检
+
+# 或 CMake
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+```
+
+无第三方库；仅使用 C++17 标准库和 Linux `/proc`、`getrusage` 资源度量。
+
+### 一条命令运行
+
+```bash
+./soil_carbon_diagnostic \
+  --input  path/to/ledger.csv \
+  --reference path/to/repeat_reference.csv \
+  --output-dir out
+```
+
+也接受位置参数：`./soil_carbon_diagnostic LEDGER REFERENCE OUT`。不传路径时会在
+当前目录及 `data/`、`input/`、`examples/`、`samples/` 下发现台账和参考文件。
+
+常用参数：
+
+| 参数 | 含义 | 默认 |
+| --- | --- | --- |
+| `--quantile 0.90` / `--p p90` | 业务分位水平；未显式给出时从参考记录推断 | 0.90 |
+| `--confidence 0.99` | 区间置信度 | 0.99 |
+| `--bootstrap 400` | 样点簇 bootstrap 次数 | 400 |
+| `--range-min 0 --range-max 1000` | 默认有效量程；行内量程字段优先 | 0 / 1000 |
+| `--repeat 400` | 用固定重复次数覆盖台账字段，便于 A/B 资源实测 | 使用台账值 |
+| `--weight-mode auto` | `area_repeat/area_only/repeat_only/equal_point`；auto 按参考事实选择 | auto |
+| `--strict` | 任一业务闸门不满足时退出码 3 | 否 |
+
+### 台账格式
+
+CSV/TSV/JSON/JSONL 均可。推荐表头：
+
+```csv
+sample_id,layer_id,area_weight,repeat_count,organic_carbon,status
+L01-P000001,L01,0.001866,40,18.45,
+L01-P000002,L01,0.002011,40,0,
+L02-P000001,L02,0.000910,40,9999,out_of_range
+```
+
+字段别名兼容英文/中文，例如 `layer/stratum/分层标识/土层`、
+`weight/area_weight/层内面积权重`、`repeat_count/重复测量次数`、
+`soc/oc/organic_carbon/有机碳测量值`。可选字段包括 `sample_id`、`range_min`、
+`range_max`、`out_of_range`、`status/quality`、`duplicate`。参考文件支持长表
+（每行一个 repeat/layer 事实）和宽表（`q40/q400/lo40/lo400/hi40/hi400`），也支持
+JSON 中 `repeat_40` / `repeat_400` 的分层嵌套。
+
+### 统计与业务口径
+
+1. **物理样点优先**：同一 `sample_id` 的多条重复报送只保留一条，其余逐条计入
+   `duplicate_report_excluded`；无 ID 时按完整记录键合并。每条原始行都会落到
+   参与、零值参与、超量程排除、无效排除或重复排除之一。
+2. **加权分位点**：层内按样点面积权重和重复次数做加权分位；若参考事实表明业务
+   口径是面积权重、仅重复次数或等权样点，`auto` 会从参考记录中选出误差最小的
+   口径并写入 `summary.json`。分位插值固定为加权 Type-7/线性规则。
+3. **区间**：对唯一物理样点做确定性样点簇 bootstrap，并与分布无关的 order-stat
+   区间取并集；置信度默认 99%。`repeat_count` 不增加独立样本数，因此 40 与 400
+   两档的区间不会因伪重复而互不相交。
+4. **单样点层**：输出分位点，但 `interval_available=false`、`basis_category=
+   single_sample_interval_unavailable`、判定为“不可用”；不以任何窄区间进入
+   出账。该层点估计仍按面积权重进入整体组成，并在 `attribution.csv` 中单独说明。
+5. **零值层**：零测量是有效测量参与该层估计，层级标记
+   `zero_layer_disposition=valid_zero_measurements_included`；不得与超量程排除
+   混淆。全零层区间退化为 `[0,0]`，若参考事实非零则明确列入补采样清单。
+6. **超量程**：行内标记/量程或默认量程任一越界即排除，记录样点标识、原始文件和
+   行号，处置为 `out_of_range_excluded`；同时输出排除前后整体上分位点的绝对变化
+   和相对变化百分比。
+7. **整体估计**：整体分位点为各层分位点按层内面积权重之和的加权组合；整体区间
+   为各层区间按同一权重组合。`attribution.csv` 的贡献项之和可直接核对整体值，
+   组成相对偏差按构造为 0。
+8. **出账判定**：层的 `verdict` 为 `可沿用 / 须补采样 / 不可用`。补采样清单只
+   包含覆盖事实不成立或区间明确不可用的层，逐层给出 `layer_id`、依据类别、当前
+   样点数、建议总样点数和建议增加数；集合与覆盖不足集合一致。
+
+### 产物
+
+| 文件 | 内容 |
+| --- | --- |
+| `summary.json` | 全部闸门、资源、覆盖、稳定性、异常敏感性和整体判定 |
+| `layer_diagnostics.csv` | 逐层分位点、区间、覆盖、判定、依据和建议样点数 |
+| `reference_comparison.csv` | 与重复实验事实逐行比对及覆盖一致性 |
+| `repeat_stability.csv` | 40/400 分位变化、稳定界限、区间交叠 |
+| `sample_dispositions.csv` | 每个物理样点的参与/排除归属及重复报送次数 |
+| `row_dispositions.csv` | 每个原始台账行的逐行处置，用于核对无静默计入/丢弃 |
+| `anomaly_dispositions.csv` | 超量程、全零层及排除前后分位变化 |
+| `attribution.csv` | 层面积权重、归一权重、层分位贡献及整体归属说明 |
+| `quantiles.csv` | 5%–99% 补充分位点和整体组成结果 |
+| `resample_list.csv` | 只列须补采样/不可用层，含依据类别和建议样点数 |
+| `overall.json` / `run_manifest.json` | 整体估计与本次运行清单 |
+
+### 独立验收
+
+`tools/generate_demo.py` 生成确定性 6–14 层台账；`tools/acceptance.py` 独立重读
+台账/参考文件，构造 2,000 与 12,000 点两档，并分别以 40、400 重复次数运行。
+
+```bash
+python3 tools/generate_demo.py --out examples/demo --samples 2000
+./soil_carbon_diagnostic --input examples/demo/ledger_repeat40.csv \
+  --reference examples/demo/repeat_reference.csv --output-dir examples/demo/out
+
+python3 tools/acceptance.py --bootstrap 400 \
+  --work work/acceptance --report work/acceptance/report.json
+```
+
+本机最近一次完整验收（400 次 bootstrap；14 层；含单样点层、全零层、重复报送和
+`9999` 超量程值）结果：
+
+| 规模 | 业务参考覆盖（可评估区间） | 全参考层覆盖 | 40/400 耗时比 | RSS 比 | 耗时 | 峰值 RSS |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,000 点 | 100% | 92.86%（唯一缺项为显式不可用单样点层） | 0.98× | 1.02× | 约 0.19 s | 约 14 MiB |
+| 12,000 点 | 100% | 92.86%（同上） | 0.98× | 1.00× | 约 1.54 s | 约 30 MiB |
+
+两档覆盖率下降 0 个百分点；区间宽度随样点增加而下降；40/400 分位相对变化为 0；
+区间互不相交层数为 0；补采样集合仅包含单样点层；资源组合 A（2,000 点）与组合 B
+（12,000 点/重复 400）均成立。验收机器为 WSL Ubuntu，结果保存在
+`work/acceptance/report.json`，并复制到 `artifacts/soil_acceptance_report.json` 供
+离线复核。

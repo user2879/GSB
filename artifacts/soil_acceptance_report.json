@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "coverage_drop_pp": 0.0,
+  "coverage_drop_ok": true,
+  "interval_width_regressions": [],
+  "datasets": [
+    {
+      "samples": 2000,
+      "coverage": 1.0,
+      "coverage_all_referenced": 0.9285714285714286,
+      "covered_layers": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11",
+        "L12",
+        "L14"
+      ],
+      "uncovered_layers": [
+        "L13"
+      ],
+      "resample_set": [
+        "L13"
+      ],
+      "resources": {
+        "40": {
+          "elapsed_seconds": 0.186254591,
+          "peak_rss_mib": 13.95703125,
+          "external_elapsed_seconds": 0.21858897299989621,
+          "combo_a": true,
+          "combo_b": true,
+          "tight": true
+        },
+        "400": {
+          "elapsed_seconds": 0.181967573,
+          "peak_rss_mib": 14.265625,
+          "external_elapsed_seconds": 0.2138210620000791,
+          "combo_a": true,
+          "combo_b": true,
+          "tight": true
+        }
+      },
+      "repeat_time_ratio": 0.9769830210520823,
+      "repeat_rss_ratio": 1.0221102714805486,
+      "checks": [
+        {
+          "name": "ledger row count",
+          "ok": true,
+          "detail": {
+            "summary": 2018,
+            "independent": 2018
+          }
+        },
+        {
+          "name": "no silently included or dropped samples",
+          "ok": true,
+          "detail": {
+            "rows_read": 2018,
+            "unique_sample_groups": 2000,
+            "accepted_unique_points": 1944,
+            "included_zero_value_points": 120,
+            "invalid_points_excluded": 0,
+            "out_of_range_points_excluded": 56,
+            "duplicate_reports_excluded": 18,
+            "category_reconciliation": 2018,
+            "reconciled": true,
+            "silently_included_or_dropped": 0
+          }
+        },
+        {
+          "name": "every raw ledger row has a disposition",
+          "ok": true,
+          "detail": {
+            "row_dispositions": 2018,
+            "ledger_rows": 2018
+          }
+        },
+        {
+          "name": "per-layer reference coverage >= 90%",
+          "ok": true,
+          "detail": {
+            "coverage": 1.0,
+            "coverage_all_referenced": 0.9285714285714286,
+            "covered": [
+              "L01",
+              "L02",
+              "L03",
+              "L04",
+              "L05",
+              "L06",
+              "L07",
+              "L08",
+              "L09",
+              "L10",
+              "L11",
+              "L12",
+              "L14"
+            ],
+            "uncovered": [
+              "L13"
+            ]
+          }
+        },
+        {
+          "name": "coverage decision mismatch layers == 0",
+          "ok": true,
+          "detail": {
+            "referenced_layers": 14,
+            "evaluated_layers": 14,
+            "interval_evaluable_layers": 13,
+            "unavailable_reference_layers": 1,
+            "covered_layers": 13,
+            "uncovered_layers": 0,
+            "coverage_rate": 1,
+            "coverage_rate_all_referenced": 0.928571428571429,
+            "coverage_percent": 100,
+            "floor": 0.9,
+            "floor_met": true,
+            "coverage_drop_pp": null,
+            "coverage_drop_limit_pp": 3,
+            "coverage_drop_ok": true,
+            "decision_mismatch_layers": 0,
+            "reported_interval_rate": 0.928571428571429
+          }
+        },
+        {
+          "name": "repeat 40/400 stability bounds",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "repeat 40/400 intervals are not disjoint",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "single-sample layers explicitly unavailable",
+          "ok": true,
+          "detail": {
+            "single_layers": [
+              "L13"
+            ],
+            "explicit": [
+              "L13"
+            ]
+          }
+        },
+        {
+          "name": "all-zero layer has a distinct disposition",
+          "ok": true,
+          "detail": [
+            "L14"
+          ]
+        },
+        {
+          "name": "out-of-range sensitivity has an explicit numeric change",
+          "ok": true,
+          "detail": {
+            "layer_id": "__overall__",
+            "out_of_range_unique_points": "56",
+            "out_of_range_reports": "56",
+            "out_of_range_sample_ids": "",
+            "invalid_points": "0",
+            "zero_value_points": "120",
+            "all_zero_layer": "false",
+            "zero_layer_disposition": "aggregate",
+            "anomaly_disposition": "aggregate",
+            "disposition_missing": "false",
+            "overall_upper_quantile_before_exclusion": "25.0735783",
+            "overall_upper_quantile_after_exclusion": "22.9775243",
+            "overall_relative_change": "0.0835961255678",
+            "composed_upper_quantile_before_exclusion": "18.1265316038",
+            "composed_upper_quantile_after_exclusion": "17.0769347199",
+            "composed_relative_change": "0.0579039005825"
+          }
+        },
+        {
+          "name": "every out-of-range report has a disposition",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "resample list equals undercoverage set",
+          "ok": true,
+          "detail": {
+            "resample": [
+              "L13"
+            ],
+            "uncovered": [
+              "L13"
+            ]
+          }
+        },
+        {
+          "name": "resample list carries category and suggested sample count",
+          "ok": true,
+          "detail": [
+            {
+              "layer_id": "L13",
+              "basis_category": "single_sample_interval_unavailable",
+              "verdict": "unusable",
+              "verdict_zh": "不可用",
+              "current_unique_points": "1",
+              "suggested_sample_count": "239",
+              "suggested_additional_samples": "238",
+              "reference_quantile": "20.9023445714",
+              "our_interval_lower": "NA",
+              "our_interval_upper": "NA",
+              "coverage_status": "interval_unavailable",
+              "rationale": "only one unique sample; interval is explicitly unavailable and cannot support accounting"
+            }
+          ]
+        },
+        {
+          "name": "verdicts are coverage-consistent",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "overall estimate equals area-weighted layer composition",
+          "ok": true,
+          "detail": {
+            "relative": 3.2808168230198074e-13,
+            "sum": 17.076934719902,
+            "overall": 17.0769347199076
+          }
+        },
+        {
+          "name": "composition holds with single/zero/excluded-anomaly layers",
+          "ok": true,
+          "detail": {
+            "single": [
+              "L13"
+            ],
+            "zero": [
+              "L14"
+            ]
+          }
+        },
+        {
+          "name": "resource combination satisfied",
+          "ok": true,
+          "detail": {
+            "40": {
+              "elapsed_seconds": 0.186254591,
+              "peak_rss_mib": 13.95703125,
+              "external_elapsed_seconds": 0.21858897299989621,
+              "combo_a": true,
+              "combo_b": true,
+              "tight": true
+            },
+            "400": {
+              "elapsed_seconds": 0.181967573,
+              "peak_rss_mib": 14.265625,
+              "external_elapsed_seconds": 0.2138210620000791,
+              "combo_a": true,
+              "combo_b": true,
+              "tight": true
+            }
+          }
+        },
+        {
+          "name": "repeat resource growth ratios",
+          "ok": true,
+          "detail": {
+            "time_ratio": 0.9769830210520823,
+            "rss_ratio": 1.0221102714805486,
+            "limits": {
+              "coverage_floor": 0.9,
+              "coverage_drop_pp": 3.0,
+              "high_n_support": 500,
+              "high_n_limit": 0.02,
+              "low_n_limit": 0.05,
+              "composition_limit": 0.015,
+              "combo_a_time": 45.0,
+              "combo_a_rss": 192.0,
+              "combo_b_time": 120.0,
+              "combo_b_rss": 384.0,
+              "tight_rss": 256.0,
+              "repeat_time_ratio": 6.0,
+              "repeat_rss_ratio": 2.0
+            }
+          }
+        }
+      ],
+      "ok": true
+    },
+    {
+      "samples": 12000,
+      "coverage": 1.0,
+      "coverage_all_referenced": 0.9285714285714286,
+      "covered_layers": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11",
+        "L12",
+        "L14"
+      ],
+      "uncovered_layers": [
+        "L13"
+      ],
+      "resample_set": [
+        "L13"
+      ],
+      "resources": {
+        "40": {
+          "elapsed_seconds": 1.539278056,
+          "peak_rss_mib": 29.87890625,
+          "external_elapsed_seconds": 1.706626912000047,
+          "combo_a": false,
+          "combo_b": true,
+          "tight": true
+        },
+        "400": {
+          "elapsed_seconds": 1.505096007,
+          "peak_rss_mib": 29.84765625,
+          "external_elapsed_seconds": 1.6758699140000317,
+          "combo_a": false,
+          "combo_b": true,
+          "tight": true
+        }
+      },
+      "repeat_time_ratio": 0.9777934539722952,
+      "repeat_rss_ratio": 0.9989541116485815,
+      "checks": [
+        {
+          "name": "ledger row count",
+          "ok": true,
+          "detail": {
+            "summary": 12099,
+            "independent": 12099
+          }
+        },
+        {
+          "name": "no silently included or dropped samples",
+          "ok": true,
+          "detail": {
+            "rows_read": 12099,
+            "unique_sample_groups": 12000,
+            "accepted_unique_points": 11912,
+            "included_zero_value_points": 720,
+            "invalid_points_excluded": 0,
+            "out_of_range_points_excluded": 88,
+            "duplicate_reports_excluded": 99,
+            "category_reconciliation": 12099,
+            "reconciled": true,
+            "silently_included_or_dropped": 0
+          }
+        },
+        {
+          "name": "every raw ledger row has a disposition",
+          "ok": true,
+          "detail": {
+            "row_dispositions": 12099,
+            "ledger_rows": 12099
+          }
+        },
+        {
+          "name": "per-layer reference coverage >= 90%",
+          "ok": true,
+          "detail": {
+            "coverage": 1.0,
+            "coverage_all_referenced": 0.9285714285714286,
+            "covered": [
+              "L01",
+              "L02",
+              "L03",
+              "L04",
+              "L05",
+              "L06",
+              "L07",
+              "L08",
+              "L09",
+              "L10",
+              "L11",
+              "L12",
+              "L14"
+            ],
+            "uncovered": [
+              "L13"
+            ]
+          }
+        },
+        {
+          "name": "coverage decision mismatch layers == 0",
+          "ok": true,
+          "detail": {
+            "referenced_layers": 14,
+            "evaluated_layers": 14,
+            "interval_evaluable_layers": 13,
+            "unavailable_reference_layers": 1,
+            "covered_layers": 13,
+            "uncovered_layers": 0,
+            "coverage_rate": 1,
+            "coverage_rate_all_referenced": 0.928571428571429,
+            "coverage_percent": 100,
+            "floor": 0.9,
+            "floor_met": true,
+            "coverage_drop_pp": null,
+            "coverage_drop_limit_pp": 3,
+            "coverage_drop_ok": true,
+            "decision_mismatch_layers": 0,
+            "reported_interval_rate": 0.928571428571429
+          }
+        },
+        {
+          "name": "repeat 40/400 stability bounds",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "repeat 40/400 intervals are not disjoint",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "single-sample layers explicitly unavailable",
+          "ok": true,
+          "detail": {
+            "single_layers": [
+              "L13"
+            ],
+            "explicit": [
+              "L13"
+            ]
+          }
+        },
+        {
+          "name": "all-zero layer has a distinct disposition",
+          "ok": true,
+          "detail": [
+            "L14"
+          ]
+        },
+        {
+          "name": "out-of-range sensitivity has an explicit numeric change",
+          "ok": true,
+          "detail": {
+            "layer_id": "__overall__",
+            "out_of_range_unique_points": "88",
+            "out_of_range_reports": "88",
+            "out_of_range_sample_ids": "",
+            "invalid_points": "0",
+            "zero_value_points": "720",
+            "all_zero_layer": "false",
+            "zero_layer_disposition": "aggregate",
+            "anomaly_disposition": "aggregate",
+            "disposition_missing": "false",
+            "overall_upper_quantile_before_exclusion": "22.6992548",
+            "overall_upper_quantile_after_exclusion": "22.3599989",
+            "overall_relative_change": "0.0149456844724",
+            "composed_upper_quantile_before_exclusion": "17.2321767883",
+            "composed_upper_quantile_after_exclusion": "16.9883114082",
+            "composed_relative_change": "0.014151745488"
+          }
+        },
+        {
+          "name": "every out-of-range report has a disposition",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "resample list equals undercoverage set",
+          "ok": true,
+          "detail": {
+            "resample": [
+              "L13"
+            ],
+            "uncovered": [
+              "L13"
+            ]
+          }
+        },
+        {
+          "name": "resample list carries category and suggested sample count",
+          "ok": true,
+          "detail": [
+            {
+              "layer_id": "L13",
+              "basis_category": "single_sample_interval_unavailable",
+              "verdict": "unusable",
+              "verdict_zh": "不可用",
+              "current_unique_points": "1",
+              "suggested_sample_count": "239",
+              "suggested_additional_samples": "238",
+              "reference_quantile": "20.9023445714",
+              "our_interval_lower": "NA",
+              "our_interval_upper": "NA",
+              "coverage_status": "interval_unavailable",
+              "rationale": "only one unique sample; interval is explicitly unavailable and cannot support accounting"
+            }
+          ]
+        },
+        {
+          "name": "verdicts are coverage-consistent",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "overall estimate equals area-weighted layer composition",
+          "ok": true,
+          "detail": {
+            "relative": 4.94376099830453e-13,
+            "sum": 16.988311408178003,
+            "overall": 16.9883114081864
+          }
+        },
+        {
+          "name": "composition holds with single/zero/excluded-anomaly layers",
+          "ok": true,
+          "detail": {
+            "single": [
+              "L13"
+            ],
+            "zero": [
+              "L14"
+            ]
+          }
+        },
+        {
+          "name": "resource combination satisfied",
+          "ok": true,
+          "detail": {
+            "40": {
+              "elapsed_seconds": 1.539278056,
+              "peak_rss_mib": 29.87890625,
+              "external_elapsed_seconds": 1.706626912000047,
+              "combo_a": false,
+              "combo_b": true,
+              "tight": true
+            },
+            "400": {
+              "elapsed_seconds": 1.505096007,
+              "peak_rss_mib": 29.84765625,
+              "external_elapsed_seconds": 1.6758699140000317,
+              "combo_a": false,
+              "combo_b": true,
+              "tight": true
+            }
+          }
+        },
+        {
+          "name": "repeat resource growth ratios",
+          "ok": true,
+          "detail": {
+            "time_ratio": 0.9777934539722952,
+            "rss_ratio": 0.9989541116485815,
+            "limits": {
+              "coverage_floor": 0.9,
+              "coverage_drop_pp": 3.0,
+              "high_n_support": 500,
+              "high_n_limit": 0.02,
+              "low_n_limit": 0.05,
+              "composition_limit": 0.015,
+              "combo_a_time": 45.0,
+              "combo_a_rss": 192.0,
+              "combo_b_time": 120.0,
+              "combo_b_rss": 384.0,
+              "tight_rss": 256.0,
+              "repeat_time_ratio": 6.0,
+              "repeat_rss_ratio": 2.0
+            }
+          }
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "limits": {
+    "coverage_floor": 0.9,
+    "coverage_drop_pp": 3.0,
+    "high_n_support": 500,
+    "high_n_limit": 0.02,
+    "low_n_limit": 0.05,
+    "composition_limit": 0.015,
+    "combo_a_time": 45.0,
+    "combo_a_rss": 192.0,
+    "combo_b_time": 120.0,
+    "combo_b_rss": 384.0,
+    "tight_rss": 256.0,
+    "repeat_time_ratio": 6.0,
+    "repeat_rss_ratio": 2.0
+  }
+}
