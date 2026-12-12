@@ -1,0 +1,20 @@
+{
+  "name": "transformer-manual-exposure-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic, chunk-safe exposure audit and convergence for a static device-manual site",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:demo": "node scripts/build-demo.mjs",
+    "audit:12m": "npm run build && node dist/cli.js audit --host .work/demo/12miB/host --declaration .work/demo/12miB/public-scope.txt --owners .work/demo/12miB/owners.json --out artifacts/audit-12miB --public-out artifacts/public-12miB --chunk-size 262144",
+    "audit:48m": "npm run build && node dist/cli.js audit --host .work/demo/48miB/host --declaration .work/demo/48miB/public-scope.txt --owners .work/demo/48miB/owners.json --out artifacts/audit-48miB --public-out artifacts/public-48miB --chunk-size 262144",
+    "verify": "npm run build && node scripts/verify-demo.mjs",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.7",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
