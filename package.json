@@ -1,0 +1,19 @@
+{
+  "name": "district-heating-tactile-map",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "区域供热管网无障碍触觉地图预览工作台",
+  "scripts": {
+    "gen": "node scripts/generate-data.mjs",
+    "dev": "vite --host 0.0.0.0",
+    "build": "npm run gen && tsc --noEmit && vite build",
+    "preview": "node scripts/serve.mjs",
+    "test": "npm run build && mkdir -p artifacts && node scripts/bundle-report.mjs > artifacts/bundle-report.json && node tests/verify.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.7"
+  }
+}
