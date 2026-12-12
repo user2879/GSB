@@ -1,0 +1,91 @@
+{
+  "precision": "full",
+  "result_count": 6000,
+  "session_count": 30,
+  "undecidable_count": 6,
+  "review_counts": {
+    "all_invalid": 3,
+    "single_valid_frame": 3,
+    "fp16_unstable": 0
+  },
+  "review_total": 6,
+  "session_conflict_count": 0,
+  "comparison_to_full_precision_archive": {
+    "compared": 6000,
+    "missing_reference": 0,
+    "agreement_count": 6000,
+    "agreement_rate": 1.0,
+    "status_mismatches": 0,
+    "class_mismatches": 0,
+    "max_confidence_delta": 4.440892098500626e-16,
+    "mismatch_rows": [],
+    "unstable_items": [],
+    "pass": true
+  },
+  "precision_comparison": {
+    "compared": 6000,
+    "missing_results": 0,
+    "class_mismatches": 0,
+    "class_mismatch_rate": 0.0,
+    "status_mismatches": 0,
+    "max_confidence_delta": 0.00035605549846590145,
+    "numeric_review_delta": 0.02,
+    "unstable_count": 0,
+    "unstable_items": [],
+    "pass": true
+  },
+  "batching_comparison": {
+    "min_batch_and_shuffle": {
+      "compared": 6000,
+      "missing_results": 0,
+      "class_mismatches": 0,
+      "max_confidence_delta": 5.7250261306762695e-05,
+      "new_undecidable": 0,
+      "session_class_count_absolute_difference": 0,
+      "pass": true
+    },
+    "max_batch_and_shuffle": {
+      "compared": 6000,
+      "missing_results": 0,
+      "class_mismatches": 0,
+      "max_confidence_delta": 4.547834396362305e-05,
+      "new_undecidable": 0,
+      "session_class_count_absolute_difference": 0,
+      "pass": true
+    },
+    "pass": true
+  },
+  "length_isolation": {
+    "available": true,
+    "short_record_key": "clip:BENCH-000260|occurrence:0|source:260",
+    "long_record_key": "clip:BENCH-004173|occurrence:0|source:4173",
+    "short_frames": 31,
+    "long_frames": 1200,
+    "length_ratio": 38.70967741935484,
+    "full": {
+      "alone_class": "hello",
+      "mixed_class": "hello",
+      "confidence_delta": 2.220446049250313e-16,
+      "pass": true
+    },
+    "fp16": {
+      "alone_class": "hello",
+      "mixed_class": "hello",
+      "confidence_delta": 0.0,
+      "pass": true
+    },
+    "pass": true
+  },
+  "resource": {
+    "speed_comparison_batch_size": 32,
+    "timing_repeats": 3,
+    "timing_aggregation": "minimum wall time across alternating-order repeats",
+    "full_elapsed_seconds": 8.627680607999991,
+    "fp16_elapsed_seconds": 4.871370856000112,
+    "fp16_speedup_fraction": 0.4353788605151716,
+    "fp16_time_required": true,
+    "fp16_time_pass": true,
+    "peak_rss_mib": 434.7109375
+  },
+  "pass": true
+}

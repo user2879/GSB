@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gestureqc"
+version = "1.0.0"
+description = "Session-aware batch review for fixed-weight sign-language keypoint clips"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.scripts]
+gestureqc = "gestureqc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gestureqc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

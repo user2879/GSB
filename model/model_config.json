@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "model_id": "gesture-action-fixed-20261211",
+  "architecture": "keypoint-frame-projection -> masked-mean-std-pool -> softmax-head",
+  "forward_only": true,
+  "weights_path": "weights.npz",
+  "weights_sha256": "b29666e6a69502cab0b9b6624d1491cc73081eb4bdfb76b8ccf14fac541490fb",
+  "weights_digest": "4cfa5f5469bbebcd6c2e16c94bd58b22acf574634554a53a059b7a2fef0abefd",
+  "seed": 20261211,
+  "joint_count": 21,
+  "input_dim": 63,
+  "input_layout": "xyv",
+  "hidden_dim": 32,
+  "num_classes": 8,
+  "class_names": [
+    "hello",
+    "thank_you",
+    "please",
+    "sorry",
+    "yes",
+    "no",
+    "help",
+    "wait"
+  ],
+  "class_names_zh": [
+    "你好",
+    "谢谢",
+    "请",
+    "抱歉",
+    "是",
+    "否",
+    "帮助",
+    "等待"
+  ],
+  "min_valid_frames": 2,
+  "visibility_threshold": 0.05,
+  "adopt_ratio_threshold": 0.75,
+  "numeric_review_delta": 0.02,
+  "valid_range_semantics": "auto",
+  "mask_semantics": {
+    "normalisation": "per-clip, visible keypoints in the effective range only",
+    "pooling": "masked mean and standard deviation over effective frames only",
+    "padding": "never introduced; batches pack exact valid frames",
+    "invalid_frames": "cropped before feature construction"
+  }
+}
