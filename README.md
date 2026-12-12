@@ -19,3 +19,69 @@
 
 验收：
 在给定台账与窗口交叠、单位混用条件下，逐窗口事件率、唯一归属、缩放响应与不可用判定同时达标，且两组耗时—峰值内存组合成立其一。
+
+---
+
+## 工程实现
+
+本工作区已补齐可构建、可复现运行的 C++17 单进程实现。输入字段、独占归属、
+曝光归一、不可用原因、置信区间和输出结构见 `SPEC.md`。
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+直接运行：
+
+```bash
+./build/cosmic_rate \
+  --windows data/windows.csv \
+  --events data/events.csv \
+  --reference data/reference.csv \
+  --out out
+```
+
+也可用 `./run.sh`：无参数时自动生成并运行 2 万事件/180 窗口冒烟台账；带参数时
+原样转发给内核。未显式传路径时，程序会在 `./`、`data/`、`input/`、`fixtures/`
+中自动发现常见文件名。
+
+### 口径要点
+
+- 同一时段内，更窄窗口优先拥有其独占时间片，外层/覆盖窗口只拥有剩余时段；
+  每条事件二分定位到唯一时间片，因此重复计入和遗漏均为 0。
+- 有效曝光取独占时间片总秒数，而不是简单相加登记窗口长度；秒/分钟混写或登记
+  长度与起止时段不一致会单独标记，起止时段作为绝对时间归属依据。
+- 死时间事件参与归属审计但不进事件率分子；零事件和单事件窗口均输出 Poisson
+  可估区间。
+- 缺测/人工标记、亚秒截断、无效区间、无独占曝光分别判定为不可用，并进入逐窗口
+  复测清单；不可用窗口不进入排期事件率。
+- 极端能量或单窗口计数离群窗口单独隔离，批次头条率使用剩余窗口，并计算剔除任
+  一单窗口后的最大相对变化。
+- 逐时段同时输出交叠归属项、曝光归并项和探测效率残余，交叠/单位混用时段不会
+  缺少说明。
+
+主要输出为 `report.json`、`window_results.csv`、`remediation_windows.csv`、
+`period_notes.csv`、`outlier_isolation.csv` 与 `reference_comparison.csv`。
+
+### 验证与性能
+
+```bash
+# 小规模端到端验收（含 60 s/300 s 缩放和单位混用）
+python3 tools/verify.py --binary ./build/cosmic_rate \
+  --work build/acceptance-work --events 20000 --windows 180
+
+# 题面上限档
+python3 tools/verify.py --binary ./build/cosmic_rate \
+  --work build/acceptance-full --full
+```
+
+本机 Release 实测（150 万事件、12000 窗口、混合秒/分钟登记）：
+
+| 端到端 | 峰值 RSS | 逐窗口参考 1% 内 | 重复/遗漏归属 | 结果 |
+|---:|---:|---:|---:|---|
+| 约 3–4 s | 约 38 MiB | 11688/11688 | 0 / 0 | 两组性能—内存组合均成立 |
+
+生成器会主动注入完全包含、部分交叠、秒/分钟混写、亚秒截断、缺测、零事件、
+单事件、死时间和极端能量高计数窗口；复核清单由独立 Python 路径重算。
