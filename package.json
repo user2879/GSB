@@ -1,0 +1,34 @@
+{
+  "name": "grotto-inscription-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "石窟寺题记对外只读注释页与管理员权限核查台",
+  "scripts": {
+    "gen:corpus": "node scripts/generate-corpus.mjs",
+    "prepare:data": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/prepare-data.ts",
+    "dev": "npm run prepare:data && vite",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run gen:corpus && npm run prepare:data && npm run typecheck && vite build",
+    "test": "vitest run",
+    "audit:release": "node scripts/audit-release.mjs",
+    "serve": "node scripts/serve.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "verify:layout": "node scripts/verify-row-stability.mjs",
+    "verify": "npm run test && npm run build && npm run audit:release && npm run verify:browser && npm run verify:layout"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.0",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.3.4",
+    "playwright-core": "^1.66.0",
+    "typescript": "5.7.3",
+    "vite": "6.1.0",
+    "vitest": "3.0.5"
+  }
+}
