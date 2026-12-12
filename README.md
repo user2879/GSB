@@ -19,3 +19,23 @@
 
 验收：
 逐索引贡献、逐缆位计数、显式结论与可用性判定须同参考清单对齐，并在吞吐与峰值内存的允许组合内共同成立。
+
+---
+
+## 工程交付入口
+
+本工作区最初未随附题面所述的输入与参考文件；当前已补齐确定性固定模型、两套业务
+批次和监测站独立参考清单。实现说明、输入字段和输出结构见 `SOLUTION.md`。
+
+```bash
+python3 bin/build_assets.py
+python3 bin/build_reference.py
+python3 bin/verify.py
+```
+
+单次批处理：
+
+```bash
+python3 bin/run_batch.py --profile-dir data/large \
+    --model data/frozen_model.npz --out-dir output/large
+```
