@@ -1,0 +1,24 @@
+{
+  "name": "volunteer-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "generate": "tsx src/data/generate.ts",
+    "build:internal": "vite build && tsx scripts/sync-editor-assets.ts",
+    "build:public": "tsx scripts/build-public.ts",
+    "build": "npm run generate && vite build && tsx scripts/build-public.ts",
+    "serve:public": "tsx scripts/serve.ts",
+    "verify": "tsx scripts/verify.ts",
+    "dev": "vite",
+    "smoke:editor": "tsx scripts/editor-smoke.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "playwright": "^1.49.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
