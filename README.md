@@ -17,3 +17,61 @@
 
 验收：
 逐记录复现偏差达 99%、切分与截断记录归属全部正确且显式标记，状态结论零差异，两档耗时内存与三种权衡组合共同达标。
+
+---
+
+# `gsb` 实现与使用
+
+本仓库提供一套自洽的 C++17 流式预览内核。字节帧、路径操作码、栅格化规则、
+状态/原因枚举和输出字段已固定在 [SPEC.md](SPEC.md)。
+
+## 构建与测试
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+```
+
+## 生成与运行
+
+```bash
+./build/gsb generate --profile smoke --out-dir data/smoke
+./build/gsb run \
+  --stream data/smoke/stream.gsbv \
+  --reference data/smoke/reference.jsonl \
+  --allowlist data/smoke/allowlist.jsonl \
+  --out data/smoke/out \
+  --io-chunk 32768
+```
+
+`--stream` 也接受逗号分隔的多个物理段，例如
+`--stream part-a.gsbv,part-b.gsbv`；两段按顺序视为同一条无接缝字节流。
+
+`generate` 的预置规模：
+
+| profile | 记录数 | 目标字节 |
+|---|---:|---:|
+| `smoke` | 12 | 含异常与尾截断 |
+| `small` | 400 | 6 MiB |
+| `mid` | 1200 | 22 MiB |
+| `max` | 2400 | 40 MiB 上限内 |
+| `mixed` | 1000 | 含超界增量与需复核记录 |
+
+## 一键验收
+
+```bash
+python3 tools/acceptance.py
+```
+
+脚本构建并运行 GoogleTest，随后分别检查逐字节/小块/大块一致性、400/1200/2400 段复现率、
+清单与状态零差异、尾截断显式状态，以及两档资源和混合负载三种权衡组合。
+详细结果写到 `artifacts/acceptance.json`。
+
+## 关键实现位置
+
+- `src/wire.cpp`：40 字节 CRC 帧、任意读块边界、残帧诊断。
+- `src/path.cpp`：差分 varint、子路径、闭合、省略指令、点数核对与显式状态。
+- `src/raster.cpp`：固定分辨率位图、整数 Bresenham、越界裁剪、包围盒与摘要。
+- `src/kernel.cpp`：乱序分片聚合、参考/清单判定、稳定排序输出。
+- `src/generator.cpp`：确定性多规模语料和独立摘要文件。

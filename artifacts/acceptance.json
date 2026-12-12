@@ -1,0 +1,104 @@
+{
+  "root": "/home/zsl/feedback/uidfc5909d3-default-61",
+  "checks": [
+    {
+      "name": "build-and-google-tests",
+      "ok": true
+    },
+    {
+      "name": "chunk-shape-invariance",
+      "ok": true,
+      "sha256": "394eee4a1ad8eda7aa75736d97bcf7baf8c9e3be606228c0f03c90909d90151e"
+    },
+    {
+      "name": "physical-two-segment-cut",
+      "ok": true,
+      "split_at": 41
+    },
+    {
+      "name": "smoke-special-states-and-truncation",
+      "ok": true
+    },
+    {
+      "name": "mixed-three-resource-combinations",
+      "ok": true
+    }
+  ],
+  "profiles": {
+    "smoke": [
+      {
+        "chunk": 1,
+        "elapsed_ms": 1.381502,
+        "peak_rss_kib": 3804
+      },
+      {
+        "chunk": 7,
+        "elapsed_ms": 0.931363,
+        "peak_rss_kib": 3856
+      },
+      {
+        "chunk": 64,
+        "elapsed_ms": 0.857314,
+        "peak_rss_kib": 3864
+      },
+      {
+        "chunk": 4096,
+        "elapsed_ms": 0.919996,
+        "peak_rss_kib": 3804
+      },
+      {
+        "chunk": 262144,
+        "elapsed_ms": 1.528809,
+        "peak_rss_kib": 4088
+      }
+    ],
+    "small": {
+      "profile": "small",
+      "stream_bytes": 6489387,
+      "records": 400,
+      "elapsed_ms": 392.358276,
+      "peak_rss_kib": 12388,
+      "reproduction_match_ratio": 1,
+      "presentable": 400,
+      "needs_review": 0,
+      "return_to_station": 0,
+      "chunk_shapes_identical": true
+    },
+    "mid": {
+      "profile": "mid",
+      "stream_bytes": 22875000,
+      "records": 1200,
+      "elapsed_ms": 1436.216183,
+      "peak_rss_kib": 33444,
+      "reproduction_match_ratio": 0.999163879599,
+      "presentable": 1195,
+      "needs_review": 1,
+      "return_to_station": 4,
+      "chunk_shapes_identical": true
+    },
+    "mixed": {
+      "profile": "mixed",
+      "stream_bytes": 9377761,
+      "records": 1000,
+      "elapsed_ms": 560.356133,
+      "peak_rss_kib": 16128,
+      "reproduction_match_ratio": 0.995983935743,
+      "presentable": 992,
+      "needs_review": 4,
+      "return_to_station": 4,
+      "chunk_shapes_identical": true
+    },
+    "max": {
+      "profile": "max",
+      "stream_bytes": 41615280,
+      "records": 2400,
+      "elapsed_ms": 2318.625482,
+      "peak_rss_kib": 57224,
+      "reproduction_match_ratio": 0.999163879599,
+      "presentable": 2390,
+      "needs_review": 2,
+      "return_to_station": 8,
+      "chunk_shapes_identical": true
+    }
+  }
+}
