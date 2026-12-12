@@ -1,0 +1,150 @@
+{
+  "schema": "strain_screen.acceptance.v1",
+  "quick": false,
+  "checks": [
+    {
+      "name": "release_build",
+      "ok": true,
+      "detail": "/home/zsl/feedback/uidfc5909d3-default-53/build"
+    },
+    {
+      "name": "unit_tests",
+      "ok": true,
+      "detail": "111.1 ms"
+    },
+    {
+      "name": "tiny_independent_reference",
+      "ok": true,
+      "detail": "VERIFY_OK strains=16 result_sets=1 statuses=normal"
+    },
+    {
+      "name": "tiny_performance",
+      "ok": true,
+      "detail": "batch_ms=5.704 external_wall_ms=10.371 peak_rss_mib=3.859 limits={'batch_ms': 40.0, 'peak_rss_mib': 64.0}"
+    },
+    {
+      "name": "tiny_counts",
+      "ok": true,
+      "detail": "strains=16/16 intervals=128/128"
+    },
+    {
+      "name": "medium_independent_reference",
+      "ok": true,
+      "detail": "VERIFY_OK strains=300 result_sets=1 statuses=normal"
+    },
+    {
+      "name": "medium_performance",
+      "ok": true,
+      "detail": "batch_ms=84.084 external_wall_ms=96.232 peak_rss_mib=8.285 limits={'batch_ms': 4500.0, 'peak_rss_mib': 256.0}"
+    },
+    {
+      "name": "medium_counts",
+      "ok": true,
+      "detail": "strains=300/300 intervals=38400/38400"
+    },
+    {
+      "name": "large_independent_reference",
+      "ok": true,
+      "detail": "VERIFY_OK strains=1200 result_sets=1 statuses=normal"
+    },
+    {
+      "name": "large_performance",
+      "ok": true,
+      "detail": "batch_ms=1273.086 external_wall_ms=1295.123 peak_rss_mib=62.652 limits={'batch_ms': 18000.0, 'peak_rss_mib': 448.0}"
+    },
+    {
+      "name": "large_counts",
+      "ok": true,
+      "detail": "strains=1200/1200 intervals=614400/614400"
+    },
+    {
+      "name": "edge_reference",
+      "ok": true,
+      "detail": "VERIFY_OK strains=8 result_sets=1 statuses=all_duplicate_intervals,duplicate_intervals,empty_intervals,normal,single_interval"
+    },
+    {
+      "name": "edge_statuses",
+      "ok": true,
+      "detail": "got=['all_duplicate_intervals', 'duplicate_intervals', 'empty_intervals', 'normal', 'single_interval']"
+    },
+    {
+      "name": "edge_no_silent_skip",
+      "ok": true,
+      "detail": "processed=8 declared=8"
+    },
+    {
+      "name": "direct_lookup_empty",
+      "ok": true,
+      "detail": "status=empty_intervals cardinality=0"
+    },
+    {
+      "name": "reverse_order_reference",
+      "ok": true,
+      "detail": "VERIFY_OK strains=300 result_sets=1 statuses=normal"
+    },
+    {
+      "name": "reverse_order_byte_identical",
+      "ok": true,
+      "detail": "strains_tsv=31a91d524c0984c1633de3eaae517bf183fe541b23f2248bdf1da6da31b8936e jsonl=8974b81ca176d78fb19a2603ef489aa7683ec8cf41929a3ded9f4cdce2869b81"
+    },
+    {
+      "name": "split_submission_reference",
+      "ok": true,
+      "detail": "VERIFY_OK strains=300 result_sets=3 statuses=normal"
+    },
+    {
+      "name": "split_per_strain_content",
+      "ok": true,
+      "detail": "strains=300"
+    },
+    {
+      "name": "condition_versions_present",
+      "ok": true,
+      "detail": "[{\"medium\": \"MEA-MEDIUM\", \"target_condition_found\": true, \"condition_version\": \"MEA-MEDIUM@condition-v7\", \"target_version\": \"MEA-MEDIUM@target-set-r11\", \"target_interval_count\": 64, \"strain_count\": 150}, {\"medium\": \"PDA-MEDIUM\", \"target_condition_found\": true, \"condition_version\": \"PDA-MEDIUM@condition-v7\", \"target_version\": \"PDA-MEDIUM@target-set-r11\", \"target_interval_count\": 64, \"strain_count\": 150}]"
+    }
+  ],
+  "tiers": {
+    "tiny": {
+      "name": "tiny",
+      "ok": true,
+      "batch_ms": 5.704,
+      "external_wall_ms": 10.371,
+      "peak_rss_mib": 3.859,
+      "limits": {
+        "batch_ms": 40.0,
+        "peak_rss_mib": 64.0
+      },
+      "verification": "VERIFY_OK strains=16 result_sets=1 statuses=normal"
+    },
+    "medium": {
+      "name": "medium",
+      "ok": true,
+      "batch_ms": 84.084,
+      "external_wall_ms": 96.232,
+      "peak_rss_mib": 8.285,
+      "limits": {
+        "batch_ms": 4500.0,
+        "peak_rss_mib": 256.0
+      },
+      "verification": "VERIFY_OK strains=300 result_sets=1 statuses=normal"
+    },
+    "large": {
+      "name": "large",
+      "ok": true,
+      "batch_ms": 1273.086,
+      "external_wall_ms": 1295.123,
+      "peak_rss_mib": 62.652,
+      "limits": {
+        "batch_ms": 18000.0,
+        "peak_rss_mib": 448.0
+      },
+      "verification": "VERIFY_OK strains=1200 result_sets=1 statuses=normal"
+    }
+  },
+  "ok": true,
+  "generated_at": "2026-12-12T13:55:33+0800",
+  "machine": {
+    "platform": "linux",
+    "cpu_count": 16
+  }
+}

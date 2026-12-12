@@ -1,19 +1,139 @@
-食用菌选育分析员每轮要把新到的一批菌株送进栽培试验候选筛选：每个菌株登记了一组基因区间（整型起止、链方向、区间标识）以及所属培养基标注，目标区间集合按培养基条件单独给出，逐株算出该菌株区间与目标区间的交集基数，再按基数排出优先进入栽培试验的菌株。分析员一次提交上百到上千个菌株，每株几十到五百余个基因区间，目标集合也随培养基条件在几十到数百区间之间变化。眼下整批筛查的等待经常拖到当日试验排程之后，空区间菌株与整段重复区间的菌株报出的交集基数和登记组按业务口径核对的结果不一致，个别菌株在候选清单里完全不见踪影，分析员无法判断是基因区间数据缺失还是筛查本身出了问题。随语料另附一份按业务口径独立整理的逐株参考交集基数与候选区间成员清单，供对照使用；每批还需要拿到整批耗时与进程峰值常驻内存，用来判断这批能不能在试验排程前交付。
+# Strain Screen：食用菌选育区间交集筛查内核
 
-运行条件：
-运行环境为 Linux（WSL Ubuntu），g++ 支持 C++17，CMake 与 GoogleTest 可用，可从本地语料文件与本地构建产物完成编译与运行。
-输入来自本地新建工作区：菌株基因区间与培养基标注的语料文件，以及按培养基条件给出的目标区间集合文件；另附按业务口径独立整理的逐株参考交集基数与候选成员清单。
-批规模 1 至 1200 个菌株、每株 8 至 512 个区间，含空区间、整段重复区间、单区间菌株的边界批与全批正常区间的批次；进程峰值常驻内存可按进程自身统计口径取得。
+这是一个可在 Linux/WSL 本机单进程运行的 C++17 批处理内核。它按菌株所属培养基
+加载目标区间集合，计算每株基因区间与目标区间的交集，输出逐株基数、候选目标区间、
+候选菌株区间、边界状态和可回查的批次摘要。
 
-业务要求：
-1. 交付一个整批菌株区间交集筛查内核，可按培养基条件加载目标区间集合并处理含 1 至 1200 个菌株、每株 8 至 512 个基因区间的批次，输出逐株交集基数、候选区间清单与批次汇总，单个菌株的交集基数与随语料提供的独立参考值完全一致。
-2. 在 1200 个菌株、每株 512 个区间、目标集合 256 个区间的上限批上，从批次开始处理到全部候选就绪的整批耗时不超过 18 s，同时该批进程峰值常驻内存不超过 448 MiB；两项须在同一实现上同时成立，不得以放弃内存界限换时限，也不得以放宽时限换内存。
-3. 在 1 至 16 个菌株、每株 8 个区间的极小批上，单批处理耗时不超过 40 ms 且进程峰值常驻内存不超过 64 MiB；允许极小批以启动固定开销为主，但两项上限都不得越过，也不得为了让极小批达标而放宽上限批的 18 s 与 448 MiB 界限。
-4. 在 300 个菌株、每株 128 个区间、目标集合 64 个区间的中等批上，整批耗时不超过 4.5 s 且进程峰值常驻内存不超过 256 MiB；中等批允许相对上下限档位呈现不同的耗时期内，但不得越过各自界限，也不得据此放宽上限批的界限。
-5. 空区间菌株、整段重复区间菌株与单区间菌株须在结果清单中给出各自的显式状态标记并保留逐株交集基数，被静默跳过的菌株数为 0，上述边界菌株的交集基数同样与参考值一致，且其状态标记不因批次中是否混有正常菌株而改变。
-6. 逐株候选区间清单须满足交集基数降序、同基数按菌株标识升序的次序，候选成员集合与参考清单零错配，并且同一批菌株在整批一次提交与拆成多次提交、以及投放顺序变化时给出逐株相同的结果内容。
-7. 分析员可按菌株标识直接取出该菌株的交集基数、候选区间与状态标记，并能在批次汇总中读到本批所用培养基条件版本标识与目标区间集合的版本标注，使每份候选清单都能对回它所依据的条件版本。
-8. 给出版次运行产出中可读的整批耗时与进程峰值常驻内存摘要，其中耗时口径为批次开始到全部候选就绪、内存口径为进程峰值常驻；摘要中的数值须与当前批次实际处理规模相符，且不作为牺牲逐株基数正确性与边界标记的交换条件。
+实现状态：已完成。`ctest` 13 项通过；`tools/acceptance.py` 在独立 Python 参考
+实现上完成极小、中等、上限、边界、反序和三片拆分验收，三档资源界限同时通过。
 
-验收：
-上限、中、极小三档批次的整批耗时与峰值常驻内存须同时达标，逐株基数与候选清单零错配，边界菌株显式标记且无静默跳过。
+## 快速运行
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+
+# 五株冒烟语料：空区间、全重复、部分重复、单区间与正常株
+build/strain_screen screen \
+  --strains examples/smoke/strains.tsv \
+  --intervals examples/smoke/intervals.tsv \
+  --targets examples/smoke/targets.tsv \
+  --out work/results/smoke
+python3 tools/verify_results.py \
+  --results work/results/smoke --reference examples/smoke/reference.tsv
+
+# 生成确定性语料与独立参考清单
+python3 tools/generate_corpus.py --tier large --out work/corpus/large
+
+# 整批筛查
+build/strain_screen screen \
+  --strains work/corpus/large/strains.tsv \
+  --intervals work/corpus/large/intervals.tsv \
+  --targets work/corpus/large/targets.tsv \
+  --out work/results/large
+
+# 用不链接 C++ 内核的独立参考实现逐株核对
+python3 tools/verify_results.py \
+  --results work/results/large \
+  --reference work/corpus/large/reference.tsv
+
+# 按菌株标识直接回查
+build/strain_screen query --results work/results/large --strain-id S000777
+
+# 查看本批耗时、峰值 RSS、条件版本与状态计数
+build/strain_screen summary --results work/results/large
+
+# 完整验收：三档性能、独立参考、边界、反序与拆分
+tools/run_acceptance.sh
+```
+
+## 统计口径
+
+- 坐标是**闭区间**。两个区间相交当且仅当
+  `max(a.start, b.start) <= min(a.end, b.end)`；恰好共享一个端点也算相交。
+- `intersection_cardinality` 默认是**命中的不同目标区间标识数**：一个目标区间只要
+  与菌株任一区间相交就计一次，菌株内重复区间不会把基数抬高。
+- `candidate_interval_ids` 是菌株侧命中的不同区间标识集合；需要以菌株侧成员数排序时
+  使用 `--cardinality-side strain`。
+- 目标标识或菌株区间标识重复时，成员集合按标识去重；逐株基数与候选成员集合均可在
+  同一份结果中核对。
+- 链方向默认不参与相交判定。`--strand-policy same` 与
+  `--strand-policy opposite` 可显式切换；`.` 按通配方向处理。
+- 逐株结果按 `intersection_cardinality` 降序、`strain_id` 升序排列。候选目标标识
+  与候选菌株区间标识各自按标识升序排列。
+
+## 状态与不静默跳过
+
+每个在 `strains.tsv` 中登记的菌株都会产出一行结果，状态只由该菌株自身区间决定：
+
+| 状态 | 含义 |
+| --- | --- |
+| `normal` | 至少两个区间，且坐标/方向组合均不重复 |
+| `empty_intervals` | 登记区间数为 0，仍输出交集基数 0 |
+| `single_interval` | 恰好一个登记区间 |
+| `all_duplicate_intervals` | 至少两个区间，但全部是同一坐标/方向组合 |
+| `duplicate_intervals` | 至少两个区间，存在部分重复 |
+
+培养基在目标文件中找不到时，结果给出 `target_condition_found=false`，保留原状态和
+交集基数 0，不会把菌株从清单中删除。声明区间数与实际区间行数不一致、未知菌株引用、
+重复菌株标识等输入错误会直接失败并给出行号，不做部分成功。
+
+## 批级摘要
+
+`summary.json` 与 `summary.txt` 同时包含：
+
+- `batch_elapsed_ms`：从读入批次开始，到逐株结果和全部候选清单写完并关闭；
+- `peak_rss_mib`：`/proc/self/status` 的 `VmHWM` 峰值常驻内存；
+- 登记/处理菌株数与区间数、`silently_skipped_strain_count`、全部状态计数；
+- `used_conditions` 中每个培养基的 `condition_version` 与 `target_version`；
+- 目标侧/菌株侧候选成员总数及结果 FNV-1a 哈希。
+
+命令还会在标准输出给出单行机器可读摘要，例如：
+
+```text
+STRAIN_SCREEN ok batch_id=large strains=1200 intervals=614400 conditions=3 \
+batch_ms=1273.086 peak_rss_mib=62.652 no_silent_skip=true out=work/results/large
+```
+
+## 实测验收
+
+最近一次 release 构建、独立参考核对与资源结果记录在
+`work/acceptance-result.json`：
+
+| 档位 | 规模 | 整批耗时 | 峰值 RSS | 界限 |
+| --- | --- | ---: | ---: | --- |
+| 极小 | 16 株 × 8 区间，16 个目标 | 5.7 ms（进程外 10.4 ms） | 3.9 MiB | 40 ms / 64 MiB |
+| 中等 | 300 株 × 128 区间，2×64 目标 | 84.1 ms | 8.3 MiB | 4.5 s / 256 MiB |
+| 上限 | 1200 株 × 512 区间，3×256 目标 | 1273.1 ms | 62.7 MiB | 18 s / 448 MiB |
+
+上限批次 614,400 个区间全部处理，空区间/重复/单区间边界批、反序输入和三片拆分母批
+均与独立参考零错配。反序输入的两份逐株主产物按字节完全一致。
+
+## 输入输出
+
+输入是三张带表头的 TSV/CSV/分号分隔表：菌株表、区间表和目标表。完整字段、边界语义
+和全部输出文件见 [docs/FORMAT.md](docs/FORMAT.md)。算法与资源设计见
+[docs/DESIGN.md](docs/DESIGN.md)。
+
+主要输出文件：
+
+- `strains.jsonl`：按排名排列的逐株完整 JSON，可直接供程序和回查使用；
+- `strains.tsv`：同内容的表格视图，候选成员以逗号分隔；
+- `ranking.tsv`：带批内排名的简要候选清单；
+- `candidate_targets.tsv`、`candidate_intervals.tsv`：展开后的成员集合；
+- `strain_index.tsv`：菌株标识到排名/基数/状态的索引；
+- `summary.json`、`summary.txt`：批级耗时、峰值内存、版本和计数。
+
+## 目录
+
+- `include/strain_screen/engine.h`：纯 C++ 筛查接口与结果模型；
+- `include/strain_screen/tsv_io.h`：本地语料加载接口；
+- `src/engine.cpp`：目标索引、区间并集、逐株筛查与稳定排序；
+- `src/tsv_io.cpp`：宽松分隔符、字段校验、显式空菌株与声明数核对；
+- `src/main.cpp`：`screen` / `query` / `summary` CLI、输出与 RSS 统计；
+- `tests/test_engine.cpp`：GoogleTest 单元与加载器测试；
+- `tools/generate_corpus.py`：确定性四档语料与独立参考生成器；
+- `tools/verify_results.py`：独立逐株一致性校验器；
+- `tools/split_corpus.py`：确定性拆分子批工具；
+- `tools/acceptance.py`：完整验收脚本，写出 `work/acceptance-result.json`。
