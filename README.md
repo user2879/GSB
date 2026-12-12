@@ -19,3 +19,100 @@
 
 验收：
 对外路径内部资料命中为 0、缺失引用为 0，检索归属零错配且两视口布局位移达标，首屏字节与可交互时刻按组合成立且翻看时延与常驻内存达标。
+
+---
+
+## 实现说明
+
+本工作区已经实现一套可从源资料重新构建、可审计、可直接只读托管的馆藏图谱回放站点。默认确定性语料包含 420 个卷册、105 个图幅；每幅 4 个卷册，并固定覆盖空卷册说明、卷内重复缩略图引用和实际缺失缩略图。
+
+### 快速运行
+
+```bash
+npm install
+npm run build
+npm run serve
+```
+
+打开 <http://127.0.0.1:4173/>。`npm run serve` 是只读静态服务器，默认只接受 `GET`/`HEAD`，不提供目录列表，并对文本、JSON、脚本与 SVG 缩略图启用 gzip。也可使用任意静态服务器托管 `dist/`。
+
+常用命令：
+
+```bash
+npm test                 # 构建 + 数据归属/缩略图契约测试
+npm run audit:release    # 逐产物发布审计，写 artifacts/release-audit.json
+npm run verify:browser   # Chromium 双视口、限速、CLS、请求边界和翻看验收
+npm run verify           # npm test + 浏览器验收
+VOLUME_COUNT=900 npm run gen:corpus -- --force
+```
+
+### 数据与构建链
+
+源资料默认位于 `data/volumes.source.json`，也兼容 `data/volumes.json`、`data/volumes.source.jsonl`，以及 `volumes`、`records`、`items`、`data` 数组包装。构建链为：
+
+1. `scripts/generate-corpus.mjs`：仅在源文件缺失时生成确定性语料，不会覆盖馆方已有资料。
+2. `scripts/prepare-data.mjs`：逐卷校验图幅编号、卷册号、题名、年代、说明与 0–4 幅缩略图；说明保持原文，空说明显式标记；缩略图按内容哈希改名复制到公开目录，缺失或越界引用只留下缺失状态，不形成坏 URL。
+3. `scripts/build-font.mjs`：从本地中文字体生成仅覆盖当前资料的 WOFF2 子集，避免部署机缺少中文字体时出现方框。
+4. `scripts/prune-release.mjs`：按 `data/release-scope.json` 的公开/内部匹配规则裁剪 Vite 产物。
+5. `scripts/audit-release.mjs`：扫描调试映射、构建机绝对路径、内部底稿、内网地址、外部 URL 与所有 HTML/CSS/JSON 引用，并写出逐文件公开清单 `dist/release-manifest.json`。
+
+源卷册的核心字段如下：
+
+```json
+{
+  "sheetNumber": "LJ-0001",
+  "volumeNumber": "第01册",
+  "title": "东河乡地籍卷册 第01册",
+  "era": "清光绪时期（1882–1890）",
+  "description": "卷册说明原文……",
+  "thumbnails": [
+    { "sourcePath": "thumbnails/atlas-000.svg", "title": "第1幅 界址图" }
+  ]
+}
+```
+
+公开数据被拆成 `data/index.json`（图幅索引与全局卷册顺序）和 `data/sheets/*.json`（命中图幅的卷册分片）。检索时只加载命中图幅，不把全部卷册正文塞进首屏脚本。
+
+### 回放与归属
+
+- 首页直接渲染 8 张卡片，每张都有完整说明文本、年代、题名与缩略图占位；空说明显示“卷册说明为空”，零缩略图与缺失缩略图分别显示可辨认提示。
+- 按图幅编号做 NFKC、去空白、大小写无关的精确检索；唯一前缀也可查询。卷册卡片以稳定 `data-volume-id` 渲染，说明、年代和缩略图只从该卷册对象取值。
+- 卷册详情固定为同尺寸阅读面板。上一卷/下一卷只替换面板内容，不触发布局重排；上一幅/下一幅同时更新图像、题名与缩略图条状态。
+- 运行时图片请求失败会把隐藏占位切换为“缩略图缺失”提示。缩略图容器有固定尺寸，加载、失败或缺失都不会推动说明与年代。
+- 所有检索、分片、字体和缩略图请求均使用同源相对地址；公开脚本、样式、数据和 SVG 均不包含内部目录或构建机路径。
+
+### 最近验收结果
+
+`reports/browser-verification.json` 记录了 1440×900 与 390×844 两视口共 153 项检查，当前全部通过：
+
+| 检查项 | 结果 |
+| --- | ---: |
+| 首屏脚本 + 样式 | 37.4 KiB |
+| 中文字体子集（单独资源） | 27.9 KiB |
+| 两视口首屏可交互 | 66.9–77.8 ms |
+| 1.6 Mbps / 150 ms 下限速可交互 | 461.4 ms |
+| 限速下首次检索完成 | 986.0 ms |
+| 两视口首次检索 CLS | 0 |
+| 翻看重绘中位数 | 12.1 ms |
+| 桌面 / 窄屏 JS 堆使用 | 约 3.7 MiB / 3.1 MiB |
+| 公开网络请求中的外部、失败、发布目录外请求 | 0 / 0 / 0 |
+| 发布映射、内部路径、外部 URL、缺失引用 | 0 / 0 / 0 / 0 |
+
+900 卷册回归时，发布目录为 256 个文件、225 个图幅分片；首屏脚本与样式仍约 37 KiB，首屏 8 卡、检索归属、CLS、零泄露和翻看时延均保持通过。
+
+### 主要目录
+
+```text
+data/volumes.source.json       馆方卷册原始资料
+data/thumbnails/               本地缩略图原件（含故意缺失的引用）
+data/internal/                 内部数字化底稿，不进入 public/dist
+data/debug/                    调试映射样例，不进入 public/dist
+data/release-scope.json        对外/内部匹配规则与调试、内网声明
+src/main.ts                    检索、卡片、详情与翻看交互
+src/style.css                  双视口版式与固定尺寸图片容器
+public/data/                   构建后的公开图幅索引与分片
+public/thumbs/                 内容寻址后的公开缩略图
+dist/                          只读托管产物
+artifacts/                     数据准备、裁剪、发布审计和字体报告
+reports/                       浏览器验收 JSON 与双视口截图
+```

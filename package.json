@@ -1,0 +1,29 @@
+{
+  "name": "district-land-archive-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "区级第二档案馆馆藏图谱回放的只读发布与检索回放工程",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gen:corpus": "node scripts/generate-corpus.mjs",
+    "prepare:data": "node scripts/prepare-data.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "node scripts/generate-corpus.mjs --if-missing && node scripts/prepare-data.mjs && node scripts/build-font.mjs && npm run typecheck && vite build && node scripts/prune-release.mjs dist && node scripts/audit-release.mjs dist --write-manifest",
+    "dev": "node scripts/prepare-data.mjs && vite",
+    "serve": "node scripts/serve.mjs dist 4173",
+    "start": "node scripts/serve.mjs dist 4173",
+    "preview": "node scripts/serve.mjs dist 4173",
+    "audit:release": "node scripts/audit-release.mjs dist",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "verify": "npm test && npm run verify:browser",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "typescript": "5.7.3",
+    "vite": "6.1.0"
+  }
+}

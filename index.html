@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#163a34" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>馆藏图谱回放 · 区第二档案馆</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/src/assets/fonts/atlas-ui.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#results-title">跳到卷册检索结果</a>
+    <header class="site-header">
+      <div class="masthead">
+        <div>
+          <p class="kicker">区第二档案馆 · 数字化组</p>
+          <h1>馆藏图谱回放</h1>
+        </div>
+        <p class="masthead-note">对外只读 · 按图幅编号查阅</p>
+      </div>
+      <form id="search-form" class="search-form" role="search" novalidate>
+        <label for="sheet-input">图幅编号</label>
+        <div class="search-controls">
+          <input
+            id="sheet-input"
+            name="sheetNumber"
+            type="search"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="例如 LJ-0001"
+            aria-describedby="search-help"
+            data-testid="search-input"
+          />
+          <button id="search-button" type="submit" data-testid="search-submit">检索卷册</button>
+        </div>
+        <datalist id="sheet-options"></datalist>
+        <p id="search-help" class="search-help">按图幅编号精确检索；结果按馆方登记的卷册顺序排列。</p>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">正在载入馆藏目录…</p>
+    </header>
+
+    <main id="main">
+      <section id="results" class="results-section" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">馆藏目录</p>
+            <h2 id="results-title" tabindex="-1">卷册检索结果</h2>
+          </div>
+          <p id="result-count" class="result-count">0 册</p>
+        </div>
+        <div id="volume-grid" class="volume-grid" aria-live="polite" aria-busy="true"></div>
+      </section>
+    </main>
+
+    <aside id="reader" class="reader" hidden aria-labelledby="reader-title" data-testid="volume-reader">
+      <div class="reader-head">
+        <p class="reader-kicker">卷册详情</p>
+        <button id="reader-close" class="icon-button" type="button" aria-label="关闭卷册详情">关闭</button>
+      </div>
+      <div class="reader-title-wrap">
+        <h2 id="reader-title" tabindex="-1"></h2>
+      </div>
+      <p id="reader-meta" class="reader-meta"></p>
+      <p id="reader-description" class="reader-description"></p>
+      <div class="reader-stage" id="reader-stage" data-testid="reader-stage"></div>
+      <p id="reader-thumb-title" class="reader-thumb-title"></p>
+      <div id="reader-thumb-strip" class="reader-thumb-strip"></div>
+      <div class="reader-actions">
+        <button id="prev-thumb" type="button">上一幅</button>
+        <button id="next-thumb" type="button">下一幅</button>
+      </div>
+      <div class="reader-vol-actions">
+        <button id="prev-volume" type="button" data-testid="previous-volume">上一卷册</button>
+        <button id="next-volume" type="button" data-testid="next-volume">下一卷册</button>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
