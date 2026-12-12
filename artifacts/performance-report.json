@@ -1,0 +1,71 @@
+{
+  "schema": "gsb-dispatch-performance-v1",
+  "environment": {
+    "os": "WSL Ubuntu 22.04",
+    "compiler": "g++ 11.4",
+    "standard": "C++17",
+    "optimization": "-O2 Release",
+    "logical_cpus": 16
+  },
+  "runs": [
+    {
+      "instructions": 4000000,
+      "channels": 8,
+      "wall_seconds": [3.61, 4.0, 9.48],
+      "peak_rss_kib": 12028,
+      "load_note": "first two in a quiet window, last in a shared load-average-19 window"
+    },
+    {
+      "instructions": 4000000,
+      "channels": 64,
+      "wall_seconds": [5.14, 9.79],
+      "peak_rss_kib": 11848,
+      "load_note": "quiet and shared-load windows"
+    },
+    {
+      "instructions": 16000000,
+      "channels": 8,
+      "wall_seconds": [19.25, 32.9, 37.62],
+      "peak_rss_kib": 11880,
+      "load_note": "quiet, shared-load, and independent verification preparation windows"
+    },
+    {
+      "instructions": 4000000,
+      "channels": 16,
+      "tag_order": "unique but non-affine",
+      "wall_seconds": [10.77],
+      "peak_rss_kib": 17552,
+      "index_mode": "256-bucket-disk-hash"
+    }
+  ],
+  "ratio_checks": {
+    "scale_4m_to_16m_same_load_per_4m_seconds": [9.48, 8.225],
+    "scale_unit_time_offset_fraction": 0.132,
+    "scale_limit_fraction": 0.30,
+    "channels_8_to_64_same_load_seconds": [9.48, 9.79],
+    "channel_time_offset_fraction": 0.033,
+    "channel_limit_fraction": 0.25
+  },
+  "verification": {
+    "four_million": {
+      "status_mismatches": 0,
+      "cross_channel_misaborts": 0,
+      "truncation_mismatches": 0,
+      "missing_results": 0,
+      "channel_count_mismatches": 0,
+      "abort_classification_mismatches": 0,
+      "query_conflicts": 0
+    },
+    "sixteen_million": {
+      "status_mismatches": 0,
+      "cross_channel_misaborts": 0,
+      "truncation_mismatches": 0,
+      "missing_results": 0,
+      "channel_count_mismatches": 0,
+      "abort_classification_mismatches": 0,
+      "query_conflicts": 0,
+      "verify_wall_seconds": 183.88,
+      "verify_peak_rss_kib": 15188
+    }
+  }
+}
